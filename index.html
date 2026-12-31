@@ -572,7 +572,7 @@ var FORMS = {
       fields: [
         { id: 'way', type: 'pick', col: true, first: 'yesno', quiet: true, label: T('Co chcesz wiedzieć?', 'What do you want to know?'), help: T('Pytaj śmiało i konkretnie, także o rzeczy trudne.', 'Difficult, specific questions are welcome.'), options: WAYS.map(function (w) { return [w[0], w[1], w[3], null, w[4]]; }) },
         { id: 'question', type: 'area', rows: 2, max: 300, least: 8, label: T('Twoje pytanie, jednym zdaniem', 'Your question, in one sentence'), touchy: true, locks: true },
-        { id: 'sent_place', type: 'text', max: 100, label: T('Gdzie teraz jesteś?', 'Where are you right now?'), help: T('Miasto lub wieś, w której to piszesz, i kraj.', 'The town or village you\'re writing from, and the country.'), ph: T('np. Warszawa, Polska', 'e.g. Leeds, England'), locks: true }
+        { id: 'sent_place', type: 'text', max: 100, label: T('W jakiej miejscowości teraz jesteś?', 'Which town or village are you in right now?'), help: T('Miasto lub wieś, w której to piszesz, i kraj.', 'The town or village you\'re writing from, and the country.'), ph: T('np. Warszawa, Polska', 'e.g. Leeds, England'), locks: true, check: checkPlace }
       ],
       rules: [T('Możesz pytać też o zdrowie, ciążę, życie intymne, wiarę, politykę i zaginionych. Nie przyjmujemy pytań o śmierć, przestępstwa, giełdę, kryptowaluty i hazard ani pytań zmyślonych.', 'You can also ask about health, pregnancy, intimate life, faith, politics and missing people or animals. We don\'t take questions about death, crime, the stock market, crypto or gambling, or made-up questions.'),
         T('Nie podawaj imion ani szczegółów, po których można kogoś rozpoznać. Zamiast imienia napisz np. „właściciel mieszkania”. Osoby publiczne, partie i ustawy możesz wymienić tylko w pytaniach o politykę.', 'No names, and no details by which somebody could be recognised. Instead of a name write e.g. “my landlord”. Only in questions about politics you may name public persons, parties and laws.'),
@@ -813,6 +813,32 @@ function tidyCode(s, letter) { s = String(s || '').toUpperCase().replace(/[^A-Z0
 
 /* ---------- checks ---------- */
 function dayOnly(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
+/* A country alone is not a place: without a town no reading can be made. Only an entry that is nothing but a country's name is held back.
+   The names come from the browser, without any request; a browser that has none lets everything through.
+   A wrong refusal is worse than a missed one, so names that are also a town or a city state are not in the list (Singapore, Monaco, Luxembourg, Mexico, Panama, Kuwait and so on). */
+var LANDS = 'AF AL DZ AO AG AR AM AU AT AZ BS BH BD BB BY BE BT BO BA BW BR BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KG LA LV LB LS LR LY LI LT MG MW MY MV ML MH MR MU FM MD MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PG PY PE PH PL PT QA RO RU RW KN LC VC WS ST SA SN RS SC SL SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VE VN YE ZM ZW TW XK';
+var ALSO = { US: 'USA,US,Stany,United States of America,Stany Zjednoczone Ameryki', GB: 'UK,Great Britain,Britain,Wielka Brytania,England,Anglia,Scotland,Szkocja,Wales,Walia,Northern Ireland,Irlandia Północna', CZ: 'Czechy,Czech Republic,Republika Czeska', NL: 'Holandia,Niderlandy', AE: 'UAE,ZEA,Emiraty,Zjednoczone Emiraty Arabskie', ZA: 'RPA', KR: 'Korea', MM: 'Myanmar,Mjanma,Burma,Birma', BA: 'Bosnia,Bośnia', CI: 'Ivory Coast,Wybrzeże Kości Słoniowej', TR: 'Turkey,Turkiye', CV: 'Cape Verde', CG: 'Congo,Kongo', DO: 'Dominican Republic,Republika Dominikańska' };
+/* also a village, a town or a district somebody may be writing from */
+var TOWNS_TOO = ['lebanon', 'jamaica'], landNames = null;
+function placeKey(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[.!'’]/g, '').replace(/&/g, ' and ').replace(/[\s,;\/()\-–—]+/g, ' ').trim().replace(/^the /, ''); }
+function lands() {
+  var m = {}, put = function (name, code) { var k = placeKey(name); if (k && TOWNS_TOO.indexOf(k) < 0) m[' ' + k] = code; };
+  try {
+    var asked = ['pl', 'en'].map(function (l) { return new Intl.DisplayNames([l], { type: 'region', fallback: 'none' }); });
+    LANDS.split(' ').forEach(function (c) { asked.forEach(function (d) { var n = d.of(c); if (n && n !== c) put(n, c); }); });
+  } catch (e) { return {}; }
+  for (var c in ALSO) ALSO[c].split(',').forEach(function (n) { put(n, c); });
+  return m;
+}
+/* one country's name, or two names of the same one ("Polska, Poland") */
+function countryOnly(x) {
+  var m = landNames || (landNames = lands()), of = function (s) { return m[' ' + placeKey(s)]; };
+  if (of(x)) return true;
+  var parts = String(x).split(/[,;\/()]/).filter(function (s) { return placeKey(s); }).map(of);
+  return parts.length > 0 && parts.every(function (c) { return c && c === parts[0]; });
+}
+/* once the minute is taken the field is locked, so a form begun earlier is not held up there */
+function checkPlace(x, v) { if (!v.asked_utc && countryOnly(x)) return T('Dopisz miasto lub wieś. Sam kraj nie wystarczy do odczytu.', 'Please add your town or village. A country alone isn\'t enough for a reading.'); }
 function checkDeadline(v, all) {
   var d = real(v); if (!d) return X.badDate;
   var from = all.asked_local ? new Date(all.asked_local.slice(0, 10) + 'T12:00') : dayOnly(new Date()), days = Math.round((d - from) / 864e5);
@@ -1031,7 +1057,7 @@ function problem(fd, v) {
   if (fd.type === 'options') { var c4 = choices(v), low = c4.map(function (s) { return s.toLowerCase(); }); return c4.length < 2 ? T('Podaj co najmniej dwie możliwości.', 'Please give at least two outcomes.') : low.some(function (s, i) { return low.indexOf(s) !== i; }) ? T('Dwie możliwości są takie same.', 'Two of the outcomes are the same.') : low.some(function (s) { return /^(co[śs] innego|something else)[.!]?$/.test(s); }) ? T('„Coś innego” już jest na liście. Podaj inną możliwość.', 'We add “something else” ourselves. Give another outcome here.') : null; }
   if (fd.type === 'pick') { x = x || fd.first; return (!x || !optionsOf(fd, v).some(function (o) { return o[0] === x; }) || (fd.only && !fd.only(v, x))) && !fd.opt ? X.needPick : null; }
   if (fd.type === 'date') { if (fd.opt && (!x || (!x.y && !x.m && !x.d))) return null; if (!x || !x.y || (!fd.loose && ((!x.d && !fd.monthly) || !x.m))) return fd.loose ? T('Podaj przynajmniej rok.', 'Please give at least the year.') : fd.monthly ? T('Podaj miesiąc i rok (cztery cyfry).', 'Please give the month and year (four digits).') : T('Podaj dzień, miesiąc i rok (cztery cyfry).', 'Please give the day, month and year (four digits).'); return fd.check ? fd.check(x, v) || null : null; }
-  x = String(x || '').trim(); if (fd.limit && x.length > fd.limit) return T('Tekst jest za długi o ' + (x.length - fd.limit) + ' zn. Skróć go, bo sami nic nie utniemy.', (x.length - fd.limit) + ' characters too many. Please shorten it; we never cut anything silently.'); return !x && !fd.opt ? X.need : fd.least && x.length < fd.least ? T('To zbyt krótkie.', 'That\'s too short.') : null;
+  x = String(x || '').trim(); if (fd.limit && x.length > fd.limit) return T('Tekst jest za długi o ' + (x.length - fd.limit) + ' zn. Skróć go, bo sami nic nie utniemy.', (x.length - fd.limit) + ' characters too many. Please shorten it; we never cut anything silently.'); return !x && !fd.opt ? X.need : fd.least && x.length < fd.least ? T('To zbyt krótkie.', 'That\'s too short.') : fd.check ? fd.check(x, v) || null : null;
 }
 function stepFields(st) { return (st.fields || []).concat(st.more ? st.more.fields : []); }
 /* the steps this person walks through, as numbers: one on which nothing would be asked (only possible once the topic is known) is left out and not counted */
