@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#13100d">
+<script>/* light only for those who pressed the button; set here, before anything is painted */ try { if (JSON.parse(localStorage.getItem('liu-ren-test-1')).look === 'paper') document.documentElement.dataset.look = 'paper'; } catch (e) {}</script>
+<title>Liu Ren Test</title>
+<meta name="description" content="Formularz do wypełnienia: pytanie, dane urodzenia, wynik.">
+<meta property="og:title" content="Liu Ren Test">
+<meta property="og:description" content="Formularz do wypełnienia: pytanie, dane urodzenia, wynik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23a42a1d'/%3E%3Cg fill='none' stroke='%23fdf4e4' stroke-width='2'%3E%3Cpath d='M5 5h22v22H5z'/%3E%3Ccircle cx='16' cy='16' r='7.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2' fill='%23fdf4e4'/%3E%3C/svg%3E">
+<style>
+/* A sheet to fill in, framed like a page of an old woodblock book, beside the diviner's board. Forms change only the sheet. */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500 700; font-display: swap; src: url(fonts/cormorant-garamond-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500 700; font-display: swap; src: url(fonts/cormorant-garamond-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url(fonts/ibm-plex-sans-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url(fonts/ibm-plex-sans-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+@font-face { font-family: "Board Signs"; font-weight: 600; font-display: swap; src: url(fonts/noto-serif-tc-board.woff2) format("woff2"); unicode-range: U+4E00-9FFF; }
+/* dark: ink and bronze. Links are gold here, because red letters are too dim on ink */
+:root {
+  --paper: #13100d; --sheet: #1c1814; --well: #100d0b; --ink: #f0e7d6; --ink-soft: #bbae99; --rule: #3a3128; --line: #857355;
+  --seal: #b93a28; --seal-hi: #d04b36; --on-seal: #fff5e6; --bronze: #dcb97e; --bronze-line: #97784a; --pick: #d9b679; --on-pick: #1a1510; --frame: #a98850; --warn: #f3a892; --ok: #bfd3a6;
+  --link: var(--bronze);
+  --display: "Cormorant Garamond", "Garamond", "Georgia", serif;
+  --body: "IBM Plex Sans", "Board Signs", "Segoe UI", system-ui, sans-serif;
+  --signs: "Board Signs", "Songti TC", "SimSun", serif;
+  color-scheme: dark;
+}
+/* light: paper and ink */
+html[data-look="paper"] {
+  --paper: #e8dec9; --sheet: #f8f2e5; --well: #fffbf2; --ink: #1f1a16; --ink-soft: #5a4f43; --rule: #cdbfa2; --line: #8c7c62;
+  --seal: #a42a1d; --seal-hi: #86190f; --on-seal: #fdf4e4; --bronze: #6f5320; --bronze-line: #a58750; --pick: #1f1a16; --on-pick: #f8f2e5; --frame: #1f1a16; --warn: #9c1f12; --ok: #3d5a2c;
+  --link: var(--seal);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 16px/1.55 var(--body); overflow-x: hidden; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+p { margin: 0; }
+a { color: var(--link); text-underline-offset: 3px; }
+.zh { font-family: var(--signs); font-weight: 600; font-style: normal; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)); position: relative; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; position: relative; z-index: 3; }
+.name { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font: 600 22px var(--display); color: var(--ink); text-decoration: none; }
+.name span + span { line-height: 1; }
+.name small { display: block; margin-top: 3px; font: 400 15px/1.2 var(--body); color: var(--ink); }
+.chop { display: grid; place-items: center; flex: none; width: 24px; padding: 4px 0; border-radius: 3px; background: var(--seal); color: var(--on-seal); font: 600 15px/1.12 var(--signs); text-align: center; }
+.lang { min-height: 44px; padding: 8px 18px; border: 1px solid var(--ink); border-radius: 4px; background: var(--sheet); font-weight: 600; font-size: 15px; cursor: pointer; }
+.set { display: flex; gap: 8px; flex: none; }
+.look { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 44px; padding-inline: 0; }
+.look svg { width: 20px; height: 20px; }
+.look span { display: none; }
+@media (hover: hover) { .lang:hover { background: var(--ink); color: var(--paper); } }
+
+/* the board: square earth, round heaven, the Dipper in the middle; at rest, so it shows no chart */
+.board { display: block; width: 100%; height: auto; }
+.board * { vector-effect: non-scaling-stroke; }
+.board .earth { fill: var(--sheet); stroke: var(--frame); stroke-width: 3; }
+.board .heaven { fill: var(--well); stroke: var(--frame); stroke-width: 2; }
+.board .ln { fill: none; stroke: var(--bronze-line); stroke-width: 1; }
+.board text { font-family: var(--signs); font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.board .branch { font-size: 35px; fill: var(--ink); }
+.board .stem { font-size: 19px; fill: var(--bronze); }
+.board .gate { font-size: 29px; fill: var(--bronze); }
+.board .mansion { font-size: 21px; fill: var(--ink); }
+.board .month { font-size: 15px; fill: var(--bronze); }
+.board .hour { fill: var(--seal); }
+.board .branch.on { fill: var(--on-seal); }
+.board .path { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.board .star { fill: var(--ink); }
+.side { display: none; }
+.side figure { margin: 0; }
+.side figcaption { text-align: center; color: var(--ink-soft); font-size: 15px; margin-top: 14px; }
+/* on a phone the lower half of the board, cut along the line below 卯 and 酉 */
+.band { position: relative; width: 100%; aspect-ratio: 1 / .44; max-height: 230px; margin: 0 0 -3px; overflow: hidden; pointer-events: none; border-top: 3px solid var(--frame); }
+.band .board { position: absolute; width: 100%; left: 0; bottom: 0; }
+.band .star, .band .path { display: none; }
+
+/* the sheet */
+.sheet { position: relative; background: var(--sheet); border: 3px solid var(--frame); padding: 4px; }
+.sheet > .in-frame { border: 1px solid var(--frame); }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--frame); }
+.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 64px; padding: 6px 4px 7px; color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 14.5px; line-height: 1.2; text-align: center; }
+.tabs a + a { border-left: 1px solid var(--rule); }
+.tabs .zh { font-size: 23px; line-height: 1.15; color: var(--bronze); }
+.tabs a[aria-current] { background: var(--pick); color: var(--on-pick); }
+.tabs a[aria-current] .zh { color: var(--on-pick); }
+@media (hover: hover) { .tabs a:not([aria-current]):hover { color: var(--ink); background: var(--well); } }
+.form { padding: 16px 14px 26px; }
+.where { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; color: var(--ink-soft); font-size: 14.5px; }
+.bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin: 4px 0 18px; }
+.bar i { height: 3px; background: var(--rule); }
+.bar i.on { background: var(--seal); }
+.where + h1 { margin-top: 8px; }
+.form h1 { font-size: clamp(30px, 8vw, 42px); outline: none; }
+.lede { color: var(--ink-soft); margin-top: 8px; max-width: 58ch; }
+.f { margin: 22px 0 0; min-width: 0; border: 0; padding: 0; }
+.f > label, .f > .lbl, .f > legend { display: block; font-weight: 600; font-size: 17px; line-height: 1.35; padding: 0; }
+.optional { font-weight: 400; font-size: 14.5px; color: var(--ink-soft); }
+.help { color: var(--ink-soft); font-size: 15px; margin-top: 3px; max-width: 62ch; }
+.in { display: block; width: 100%; min-height: 50px; margin-top: 9px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 3px; background: var(--well); font-size: 16px; }
+textarea.in { min-height: 78px; resize: vertical; line-height: 1.45; }
+.in::placeholder { color: var(--ink-soft); opacity: .85; }
+.in:disabled { border-color: var(--rule); color: var(--ink); opacity: 1; -webkit-text-fill-color: var(--ink); }
+input[type="time"].in { -webkit-appearance: none; appearance: none; max-width: 190px; font-size: 20px; }
+.d3 { display: grid; grid-template-columns: 62px minmax(0, 1fr) 84px; gap: 8px; }
+.d3 label { font-size: 14px; color: var(--ink-soft); min-width: 0; }
+.d3 .in { margin-top: 3px; padding-inline: 10px; color: var(--ink); }
+.d3 select.in { padding-inline: 8px 2px; text-overflow: ellipsis; }
+.chips + .d3 { margin-top: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.chip span, .tap { display: inline-flex; align-items: center; min-height: 46px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 3px; background: var(--well); font-size: 15.5px; line-height: 1.25; cursor: pointer; }
+.chip input:checked + span, .tap[aria-pressed="true"] { background: var(--pick); border-color: var(--pick); color: var(--on-pick); font-weight: 600; }
+.chip input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.chips.col { display: grid; }
+.chips.col span, .chips.col .tap { width: 100%; text-align: left; }
+.chips .grp { width: 100%; margin: 8px 0 -2px; font-size: 15px; color: var(--bronze); font-weight: 600; }
+.chips.rose { display: grid; grid-template-columns: repeat(3, 1fr); }
+.chips.rose span { width: 100%; height: 100%; justify-content: center; text-align: center; padding-inline: 4px; hyphens: manual; }
+.chips.rose .mid { display: grid; place-items: center; font-weight: 600; color: var(--bronze); }
+.chips.rose .chip:last-child { grid-column: 1 / -1; }
+.chip .two .eg { margin-top: 5px; }
+p.lede.strong { color: var(--bronze); font-weight: 600; }
+.count { font-size: 15px; margin-top: 7px; }
+.chips.num { display: grid; grid-template-columns: repeat(6, 1fr); }
+.chips.num span { width: 100%; justify-content: center; padding-inline: 2px; font-variant-numeric: tabular-nums; }
+.topic { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.chip small { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 400; line-height: 1.35; }
+.chip .two { flex-direction: column; align-items: flex-start; }
+.in.one + .in.one { margin-top: 8px; }
+.err { display: none; color: var(--warn); font-size: 15px; font-weight: 600; margin-top: 7px; }
+.bad .err, .was .err { display: block; }
+.was .err { visibility: hidden; }
+.bad .in { border-color: var(--warn); }
+[data-f="events"].bad .ev:not(:has(+ .err)) .in { border-color: var(--line); }
+.echo { min-height: 1.5em; margin-top: 7px; font-size: 15px; color: var(--bronze); font-weight: 600; }
+.note { margin-top: 20px; padding: 13px 15px; border: 1px solid var(--rule); background: var(--well); font-size: 15px; }
+.small { list-style: none; margin: 22px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 7px; color: var(--ink-soft); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.soft { color: var(--warn); font-size: 15px; margin-top: 8px; }
+.ticks { display: grid; gap: 2px; margin-top: 10px; }
+.tick1 { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; padding: 10px 0; cursor: pointer; line-height: 1.45; }
+.tick1 input { -webkit-appearance: none; appearance: none; display: grid; place-items: center; width: 26px; height: 26px; margin: -1px 0 0; border: 1px solid var(--line); border-radius: 3px; background: var(--well); cursor: pointer; }
+.tick1 input:checked { background: var(--pick); border-color: var(--pick); }
+.tick1 input:checked::after { content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid var(--on-pick); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 24px; border-radius: 4px; border: 1px solid var(--line); background: var(--well); color: var(--ink); font-weight: 600; font-size: 17px; line-height: 1.2; cursor: pointer; text-decoration: none; transition: background-color .15s, transform .1s; }
+.btn:active { transform: scale(.985); }
+.btn.main { background: var(--seal); border-color: var(--seal); color: var(--on-seal); }
+@media (hover: hover) { .btn:hover { border-color: var(--ink); } .btn.main:hover { background: var(--seal-hi); } }
+.clock { margin-top: 26px; color: var(--ink-soft); font-size: 15px; }
+.clock b { display: block; color: var(--ink); font-size: 32px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.clock + .go { margin-top: 8px; }
+.now { margin-top: 12px; color: var(--ink-soft); font-size: 15px; }
+.linkbtn { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.stamp { display: flex; gap: 14px; align-items: center; margin: 0 0 20px; }
+.stamp i { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 4px; background: var(--seal); color: var(--on-seal); font-size: 33px; line-height: 1; box-shadow: inset 0 0 0 3px var(--seal), inset 0 0 0 4px var(--on-seal); }
+.stamp.fresh i { animation: press .32s cubic-bezier(.2, .8, .3, 1) 1; }
+@keyframes press { from { transform: scale(1.35); opacity: 0; } to { transform: none; opacity: 1; } }
+.stamp b { display: block; font: 600 21px/1.15 var(--display); }
+.stamp span { display: block; color: var(--ink-soft); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.trial { position: relative; z-index: 2; padding: 9px 14px; margin-bottom: 14px; border: 1px dashed var(--warn); color: var(--warn); font-size: 15px; background: var(--paper); }
+.ev { border-top: 1px solid var(--rule); padding: 18px 0; }
+.ev:first-of-type { margin-top: 14px; }
+.ev b { display: block; font-weight: 600; font-size: 17px; line-height: 1.35; }
+.ev .tap { padding-inline: 12px; }
+.ev .d3 { margin-top: 12px; grid-template-columns: minmax(0, 1fr) 104px; }
+.ev .sure { margin-top: 14px; font-size: 15px; }
+.d3.my { grid-template-columns: minmax(0, 1fr) 104px; }
+.sum { margin: 18px 0 0; border-top: 1px solid var(--rule); }
+.sum div { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.sum dt { color: var(--ink-soft); font-size: 15px; }
+.sum dd { margin: 1px 0 0; overflow-wrap: anywhere; white-space: pre-line; }
+details { margin-top: 24px; border-block: 1px solid var(--rule); }
+summary { min-height: 50px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--seal); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+details[open] summary::before { transform: rotate(45deg); }
+details > div { padding-bottom: 18px; }
+
+.mine { margin-top: 30px; border-top: 1px solid var(--ink); padding-top: 16px; }
+.mine h2 { font-size: 23px; }
+.mine ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.mine li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.mine .q { flex: 1 1 100%; color: var(--ink-soft); overflow-wrap: anywhere; }
+.code { font-weight: 600; letter-spacing: .05em; white-space: nowrap; }
+.whole { white-space: nowrap; }
+
+/* the third tab and the date to come back */
+.way { border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 18px; }
+.way h2, .back h2 { font-size: 26px; }
+.way > p { margin-top: 6px; }
+.way ul { list-style: none; margin: 0; padding: 0; }
+.due { display: block; color: var(--link); font-size: 18px; margin-top: 4px; }
+.mine .due { color: var(--ink); font-size: 15px; margin-top: 0; }
+.bigdate { font: 600 clamp(40px, 11.5vw, 56px)/1.02 var(--display); font-variant-numeric: lining-nums; }
+.do .bigdate { color: var(--link); margin-top: 2px; }
+.do .back { border: 1px solid var(--frame); background: var(--well); padding: 16px 15px 18px; }
+.back .status { margin-top: 8px; min-height: 0; }
+.note.line { margin-top: 10px; }
+.how { margin-top: 14px; }
+.how ol { margin: 0; padding: 0 0 16px 22px; display: grid; gap: 6px; color: var(--ink-soft); font-size: 15px; }
+.do .ready { color: var(--ink-soft); margin-bottom: -12px; }
+
+/* done */
+.do { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 28px; }
+.do h2 { font-size: 26px; }
+.do p { color: var(--ink-soft); margin-top: 6px; }
+.do .go { margin-top: 14px; gap: 10px; }
+.status { margin-top: 12px; color: var(--ok); min-height: 1.5em; font-weight: 600; }
+.do .status { color: var(--ok); }
+.status.no, .do .status.no { color: var(--warn); }
+.msg { width: 100%; height: 104px; font: 14px/1.45 var(--body); color: var(--ink-soft); word-break: break-all; }
+.text h2 { font-size: 26px; margin-top: 26px; }
+.text p { margin: 8px 0 0; color: var(--ink-soft); }
+.foot { padding-block: 14px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: center; font-size: 15px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }
+main { position: relative; z-index: 1; overflow-x: clip; }
+
+@media (max-width: 389px) { .top { gap: 8px; } .set { gap: 6px; } .set .lang:not(.look) { padding-inline: 11px; } }
+@media (max-width: 359px) { .d3:not(.my) { grid-template-columns: 48px minmax(0, 1fr) 64px; gap: 6px; } .d3 .in { padding-inline: 7px; } .name { gap: 8px; } .name small { font-size: 14px; } }
+@media (min-width: 640px) { .look { padding-inline: 14px 18px; } .look span { display: inline; } .form { padding: 20px 34px 34px; } .wrap { padding-inline: 24px; } .tabs a { font-size: 16px; } }
+@media (min-width: 960px) {
+  .top { padding-block: 20px 18px; }
+  .name { font-size: 26px; } .chop { width: 28px; font-size: 18px; }
+  .stage { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 72px; align-items: start; }
+  .side { display: block; position: sticky; top: 28px; }
+  .band { display: none; }
+  .foot { justify-content: flex-start; }
+}
+@media (min-width: 960px) and (max-width: 1160px) { .stage { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 36px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#"><span class="chop" lang="zh-Hant" aria-hidden="true">六<br>壬</span><span>Liu Ren Test<small id="what">Formularz do wypełnienia</small></span></a>
+    <div class="set">
+      <button type="button" class="lang look" id="look"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg><span></span></button>
+      <button type="button" class="lang" id="lang" lang="en">English</button>
+    </div>
+  </header>
+</div>
+<main id="app"></main>
+<noscript><p style="padding:20px">Ta strona potrzebuje JavaScriptu. / This page needs JavaScript.</p></noscript>
+<script src="settings.js"></script>
+<script>
+(function () {
+'use strict';
+/* Address and public key stand in settings.js. The private half of the key lies only on the PC of the person who runs the test. */
+var SET = window.LRT_SETTINGS || {}, MAIL = SET.mailName && SET.mailHost ? SET.mailName + '@' + SET.mailHost : '';
+var PUBKEY = SET.publicKey || '', KEYID = SET.keyNumber || '', EVKEY = SET.eventsKey || '', EVID = SET.eventsKeyNumber || '';
+
+/* when a reading comes: the wording stands in settings.js. None on health, pregnancy and a missing person */
+var READ = SET.readings[SET.reading];
+function unread(m) { return ['health', 'pregnancy'].indexOf(m.topic) >= 0 || m.picked === 'person-found' || m.sought === 'person' || (m.topic === 'missing' && (m.way === 'direction' || m.way === 'which') && m.picked !== 'animal'); }
+function soon(iso, from) { return !!READ.soon && !!iso && Math.round((new Date(iso + 'T12:00') - new Date(from + 'T12:00')) / 864e5) <= 7; }
+/* ---------- texts (PL, EN) ---------- */
+var T = function (pl, en) { return { pl: pl, en: en }; };
+var X = {
+  what: T('Formularz do wypełnienia', 'A form to fill in'),
+  tabs: [['question', '問', T('Pytanie', 'Question'), T('około 4 minut', 'about 4 minutes')], ['birth', '生', T('Dane urodzenia', 'Birth data'), T('około 5 minut', 'about 5 minutes')], ['outcome', '果', T('Wynik albo opinia', 'Outcome or opinion'), T('około 1 minuty', 'about 1 minute')]],
+  toLight: T('Tryb jasny', 'Light mode'), toDark: T('Tryb ciemny', 'Dark mode'),
+  hour: T('Godzina {z} ({p}): {a}–{b}', 'The hour of {z} ({p}): {a}–{b}'),
+  mineH: T('Twoje formularze w tej przeglądarce', 'Your forms in this browser'),
+  mineSend: T('Wyślij', 'Send'), mineOut: T('Podaj wynik', 'Tell the outcome'), mineSay: T('Napisz opinię', 'Give an opinion'), mineDel: T('Usuń', 'Remove'),
+  mineBirth: T('Dane urodzenia', 'Birth data'), mineOutcome: T('Wynik, kod', 'Outcome, code'), mineOpinion: T('Opinia, kod', 'Opinion, code'),
+  privacyLink: T('Dokąd trafiają odpowiedzi', 'Where your answers go'),
+  back: T('Wstecz', 'Back'), home: T('Wróć do formularza', 'Back to the form'), next: T('Dalej', 'Next'),
+  step: T('Formularz, krok', 'Form, step'), of: T('z', 'of'), optional: T('możesz pominąć', 'optional'),
+  day: T('Dzień', 'Day'), month: T('Miesiąc', 'Month'), year: T('Rok', 'Year'), choose: T('wybierz', 'choose'), unknownM: T('nie pamiętam', 'not sure'),
+  need: T('Uzupełnij to pole.', 'Please fill this in.'), needPick: T('Wybierz jedną odpowiedź.', 'Please choose one answer.'),
+  needAll: T('Zaznacz oba pola. Jeśli któreś zdanie nie jest prawdziwe, nie wysyłaj formularza.', 'Please tick both boxes. If one of them isn\'t true, don\'t send the form.'),
+  badDate: T('Takiej daty nie ma. Sprawdź dzień, miesiąc i rok.', 'That date doesn\'t exist. Check the day, month and year.'),
+  nowIs: T('Teraz jest', 'It is now'), stampH: T('Pytanie zadane', 'Question asked'),
+  lockedQ: T('Godzina jest już zapisana, więc pytania nie można zmienić.', 'The time is already recorded, so the question can\'t be changed.'),
+  anew: T('Chcę zadać inne pytanie', 'I want to submit a different question'),
+  anewAsk: T('Usunąć to pytanie razem z godziną i zacząć od nowa?', 'Delete this question and its minute and start again?'),
+  touchy: T('To chyba jedno z pytań, których nie przyjmujemy. Jeśli tak, zadaj inne. Jeśli nie, pisz dalej.', 'This looks like a topic we don\'t take. If it is, choose another question. If not, just go on.'),
+  seal: T('Przygotuj wiadomość', 'Prepare the message'), sealing: T('Chwila…', 'One moment…'),
+  noCrypto: T('W tej przeglądarce nie da się zaszyfrować odpowiedzi. Otwórz stronę w Chrome, Safari albo Firefoksie i wpisz je tam od nowa.', 'This browser can\'t encrypt your answers. Open the page in Chrome, Safari or Firefox. You will have to enter your answers again there.'),
+  /* the same three lines twice: folded in step 1, as the plan of the last screen */
+  howH: T('Jak to działa', 'How it works'),
+  how: [T('Wypełnij formularz.', 'Fill in the form.'), T('Na końcu wyślij gotowy mail.', 'At the end send the ready-made e-mail.')],
+  how3: { question: T('Potem tylko czekasz. Nie zadawaj tego samego pytania drugi raz. Gdy minie podana data, wróć i zaznacz, jak się skończyło.', 'Go on with your life and don\'t ask the same question here again. Come back after the date you give and mark how it ended.'),
+    birth: T('To już wszystko. Pełny odczyt przyślemy mailem, a potem możesz napisać, co o nim myślisz.', 'That\'s all. We\'ll e-mail you a full reading, and then you can say what you think of it.') },
+  doneH: T('Co dalej', 'What next'),
+  doneL: T('Odpowiedzi są gotowe, ale jeszcze nikt ich nie dostał. Wyślij je teraz.', 'Your answers are ready, but nobody has them yet. Send them now.'),
+  filled: T('1. Formularz jest wypełniony.', '1. The form is filled in.'),
+  noReading: T('Przy takim pytaniu nie wysyłamy odczytu.', 'We don\'t send a reading for this kind of question.'),
+  aloneNone: T('Pełny odczyt przyślemy na adres, z którego przyjdzie Twój mail.', 'We\'ll send a full reading to the address your e-mail comes from.'),
+  sendH: T('Wyślij gotowy mail', 'Send the ready-made e-mail'),
+  sendP: T('Wiadomość jest zaszyfrowana: otworzy ją tylko odbiorca.', 'The message is encrypted: only the receiver can open it.'),
+  mail: T('Otwórz gotowy mail', 'Open the ready-made e-mail'),
+  mailP: T('Otworzy się Twoja poczta, a w niej gotowy mail na adres {m}. Naciśnij „Wyślij”. Treści nie zmieniaj, bo nie da się jej wtedy odczytać.', 'Your mail app opens with a ready-made e-mail to {m}. Press “Send” there. Don\'t change the text, because then it can\'t be read.'),
+  noMail: T('Mail się nie otwiera?', 'The e-mail doesn\'t open?'),
+  chatP: T('Skopiuj tekst, wklej go do maila i wyślij na {m}. Możesz też zapisać plik i wysłać go w załączniku.', 'Copy the text and paste it into an e-mail to {m}, or save the file and attach it to one.'),
+  trial: T('Wersja próbna: brakuje jeszcze adresu mailowego albo klucza. Nie rozsyłać.', 'Trial version: the e-mail address or a key is still missing. Don\'t hand this out.'),
+  share: T('Wyślij z telefonu', 'Send from this phone'), copy: T('Skopiuj tekst', 'Copy the text'), save: T('Zapisz plik', 'Save a file'),
+  copied: T('Skopiowano. Teraz wklej tekst do maila i wyślij na adres {m}.', 'Copied. Now paste it into an e-mail to {m} and send it.'),
+  saved: T('Zapisano plik {f}. Teraz dołącz go do maila i wyślij na adres {m}.', 'Saved as {f}. Now attach it to an e-mail to {m} and send it.'),
+  shared: T('Jeśli wiadomość poszła, to już wszystko. Dziękujemy!', 'If the message went out, that\'s all. Thank you!'),
+  cantCopy: T('Kopiowanie jest tu zablokowane. Przytrzymaj tekst poniżej i skopiuj go ręcznie albo zapisz plik.', 'Copying is blocked here. Press and hold the text below to copy it by hand, or save a file.'),
+  longP: T('Tekst jest długi i może się nie zmieścić w gotowym mailu. Wyślij go w dwóch krokach, wtedy nic nie zginie.', 'You wrote a lot, so the e-mail can\'t take it all by itself. Do it in two steps and nothing gets lost.'),
+  long1: T('1. Skopiuj wiadomość', '1. Copy the message'), long2: T('2. Otwórz mail i wklej', '2. Open the e-mail and paste'),
+  longC: T('Skopiowano. Teraz otwórz mail, wklej tekst i naciśnij „Wyślij”.', 'Copied. Now open the e-mail, paste the text and press “Send”.'),
+  longB: T('Tu wklej skopiowaną wiadomość:', 'Paste the copied message here:'),
+  longM: T('Otworzy się prawie pusty mail na adres {m}. Przytrzymaj palec w miejscu na tekst i wybierz „Wklej”.', 'The e-mail to {m} opens almost empty. Press and hold in the message body and choose “Paste”.'),
+  seeMsg: T('Zobacz tę wiadomość', 'See the message'),
+  seeP: T('Tekst wygląda dziwnie, bo jest zaszyfrowany. Wyślij go w całości.', 'It looks like a jumble of characters because it is encrypted. Send all of it.'),
+  backH: T('3. Wróć po', '3. Come back after'),
+  backP: T('Przed tym dniem wróć tylko wtedy, gdy sprawa już się rozstrzygnie. Do tego czasu nic tu nie musisz robić, tylko nie zadawaj drugi raz tego samego pytania.', 'You can come earlier, but only once the matter is settled. Until then go on with your life and don\'t ask the same question here again.'),
+  backPW: T('Znajdzie się wcześniej? Wróć od razu i zaznacz gdzie. Jeśli się nie znajdzie, wróć po tej dacie i to zaznacz, bo to też ważne. Nie zadawaj tu tego samego pytania drugi raz.', 'Found it sooner? Come back at once and mark where. If not, come back after this date and mark that it wasn\'t found: that matters too. Don\'t ask the same question here again.'),
+  backPD: T('Sprawdź wtedy, czy jest lepiej niż dziś, tak samo czy gorzej. Do tego czasu nic tu nie musisz robić, tylko nie zadawaj drugi raz tego samego pytania.', 'On that day look whether it\'s better, the same or worse than today. Until then go on with your life and don\'t ask the same question here again.'),
+  backC: T('Gdy wrócisz, wybierz u góry „Wynik albo opinia”. Twój kod to {c}. Ta przeglądarka go pamięta.', 'When you\'re back, choose “Outcome or opinion” at the top. Your code is {c}. This browser remembers it.'),
+  cal: T('Dodaj przypomnienie do kalendarza', 'Add a reminder to my calendar'),
+  calOk: T('Otwórz pobrany plik, a kalendarz doda przypomnienie na {d}.', 'Open the downloaded file and your calendar will add a reminder for {d}.'),
+  allH: T('3. To już wszystko', '3. That\'s all'),
+  allP: T('Nie musisz wracać. Gdy przeczytasz odczyt, możesz napisać, co o nim myślisz: wybierz wtedy u góry „Wynik albo opinia”.', 'You needn\'t come back. Once you\'ve read your reading, you can say what you think of it: choose “Outcome or opinion” at the top.'),
+  allY: T('Listę wydarzeń, o którą prosisz, przyślemy mailem raz w roku. Żeby zrezygnować, wystarczy jeden mail.', 'The list of events you asked for comes by e-mail once a year. One e-mail is enough to stop it.'),
+  allC: T('Twój kod to {c}. Przyda się, gdy zechcesz napisać opinię albo usunąć swoje dane. Ta przeglądarka go pamięta.', 'Your code is {c}. You need it for an opinion, or if you want your data deleted. This browser remembers it.'),
+  thanksOpen: T('Dziękujemy. Wróć tu jeszcze raz, gdy sprawa się rozstrzygnie.', 'Thank you. Come back here once more when the matter is settled.'),
+  /* the third tab */
+  waysH: T('Kiedy tu wrócić?', 'When to come back?'),
+  wayQ: T('Z wynikiem pytania', 'A question: wait'),
+  wayQP: T('Wróć dopiero wtedy, gdy sprawa się rozstrzygnie albo minie podany termin. Wcześniej nie ma tu nic do zrobienia.', 'Come back only when the matter is settled or your date has passed. Before that there is nothing to do here.'),
+  due: T('Wróć po {d}.', 'Come back after {d}.'), duePast: T('Termin minął {d}. Podaj wynik.', 'Your date ({d}) has passed. Tell the outcome.'),
+  lockNote: T('Sprawdź jeszcze raz. Gdy naciśniesz „Dalej”, wyniku nie da się już zmienić.', 'Please check once more: when you press “Next”, the outcome is saved and can\'t be changed.'),
+  foundIt: T('Już się znalazło', 'It has been found'),
+  longer: T('Dłuższy tekst też dojdzie. Na końcu skopiujesz wiadomość i wkleisz ją do maila.', 'A longer text gets through too. At the end you copy the message and paste it into an e-mail.'),
+  already: T('Sprawa już się rozstrzygnęła', 'The matter is already settled'),
+  byCode: T('Wpisz kod i wynik', 'Tell the outcome with a code'),
+  wayB: T('Z opinią o odczycie', 'With your opinion on the reading'),
+  wayBP: T('Po wysłaniu danych nie musisz nic robić: odczyt z daty urodzenia przyjdzie mailem. Gdy go przeczytasz, możesz napisać, co o nim myślisz.', 'The reading from your date of birth comes by e-mail. Got it already? Say what you think of it. Not yet? Once your data is sent there is nothing more to do.'),
+  early: T('Jeszcze za wcześnie', 'It\'s still too early'),
+  earlyP: T('Termin mija {d}. Do tego czasu nie musisz nic robić. Potem wróć i podaj wynik.', 'Your date is {d}. Until then there is nothing to do. Come back after it and tell the outcome.'),
+  earlyNo: T('Jeszcze za wcześnie. Wróć, gdy sprawa się rozstrzygnie albo minie podany termin. Do tego czasu nie musisz nic robić.', 'It\'s still too early. Come back when your date has passed or the matter is settled. Until then there is nothing to do.'),
+  thanksO: T('To wszystko. Dziękujemy.', 'That\'s all. Thank you.'),
+  msgLine: T('Liu Ren Test, kod {c}. Proszę nic nie zmieniać w tekście poniżej.', 'Liu Ren Test, code {c}. Please don\'t change anything in the text below.'),
+  icsSum: T('Liu Ren Test: podaj wynik, kod {c}', 'Liu Ren Test: tell the outcome, code {c}'),
+  confirmDel: T('Usunąć ten formularz z tej przeglądarki? Jeśli wiadomość nie została wysłana, przepadnie.', 'Remove this form from this browser? If the message hasn\'t been sent, it will be lost.'),
+  wipe: T('Skasuj zapis w tej przeglądarce', 'Delete the copy in this browser'),
+  wiped: T('Skasowane. Wysłane wiadomości też usuniemy, gdy podasz nam swój kod.', 'Deleted. The receiver will delete what you have already sent, once you give them your code.'),
+  openQ: T('Masz tu pytanie, które czeka na wynik. Zanim zadasz następne, najlepiej poczekaj na ten wynik i go podaj.', 'A question of yours is still waiting for its outcome. It\'s best to ask the next one once you\'ve told us that outcome.'),
+  openQs: T('Masz tu pytania, które czekają na wyniki. Zanim zadasz następne, najlepiej poczekaj na te wyniki i je podaj.', 'Some of your questions are still waiting for their outcomes. It\'s best to ask the next one once you\'ve told us those outcomes.')
+};
+var MONTHS = {
+  pl: ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+var MONTHN = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+
+/* Nine fixed events, the same for everybody, with the tested wording of 30.12.2026. Nobody chooses which event to tell, and "didn't happen" counts as much as a date. */
+var EVENTS = [
+  ['move1', T('Pierwsza przeprowadzka do innej miejscowości', 'First move to another town'), T('Po 16. urodzinach i na co najmniej trzy miesiące, np. na studia albo do pracy.', 'After your 16th birthday and for at least three months, e.g. to study or to work.')],
+  ['move2', T('Ostatnia taka przeprowadzka', 'Last such move'), T('Była tylko jedna? Jest już wyżej, więc tu zaznacz „nie było”.', 'If there was only one, choose “didn\'t happen” here: this is about a later one.')],
+  ['job1', T('Początek pierwszej pracy zarobkowej', 'Start of your first paid job'), T('Chodzi o pracę po 16. urodzinach, na co najmniej trzy miesiące. Własna firma też się liczy.', 'After your 16th birthday, one that lasted at least three months. Your own business counts too.')],
+  ['job2', T('Ostatnia zmiana pracodawcy', 'Last change of employer'), T('Podaj, kiedy zaczęła się nowa praca. Przejście na własną firmę też się liczy. Jeśli pracodawca był tylko jeden, zaznacz „nie było”.', 'The date from which the new job starts. Going self-employed or freelance counts too. If you\'ve had only one employer, choose “didn\'t happen”.')],
+  ['study', T('Koniec nauki', 'End of your education'), T('Ostatni egzamin w ostatniej szkole albo na ostatnich studiach, np. matura, egzamin zawodowy, obrona. Kursy się nie liczą. Jeśli jeszcze chodzisz do szkoły albo studiujesz, zaznacz „nie było”.', 'The last exam at your last school or university, e.g. a school-leaving, vocational or degree exam. Courses don\'t count. If you\'re still at school or university, choose “didn\'t happen”.')],
+  ['marriage', T('Pierwszy ślub', 'First wedding'), T('Jeśli były dwie ceremonie, podaj datę wcześniejszej.', 'If there were two ceremonies, give the date of the earlier one.')],
+  ['child1', T('Narodziny pierwszego dziecka', 'Birth of your first child'), T('Sam miesiąc i rok, bez imienia.', 'Only month and year, no name.')],
+  ['child2', T('Narodziny ostatniego dziecka', 'Birth of your last child'), T('Tylko jedno dziecko? Jest już wyżej, więc tu zaznacz „nie było”. Bliźnięta? Podaj tę samą datę drugi raz.', 'If there is one child, choose “didn\'t happen” here: this is about a later one. Twins? Give the same date again.')],
+  ['abroad', T('Pierwszy wyjazd za granicę na dłużej niż miesiąc', 'Start of your first stay abroad of more than a month'), T('Po 16. urodzinach: praca, nauka albo podróż.', 'After your 16th birthday: work, study or travel.')]
+];
+var LAST = { move1: 'move2', job1: 'job2', child1: 'child2' };
+var STATES = [['happened', T('podam datę', 'I\'ll give the date')], ['never', T('nie było', 'didn\'t happen')], ['forgot', T('było, nie pamiętam kiedy', 'happened, I don\'t remember when')], ['skip', T('pomijam', 'skip')]];
+var SURE = [['sure', T('pewna', 'sure')], ['nearly', T('prawie pewna', 'nearly sure')], ['about', T('na oko', 'roughly')]];
+function hourKnown(v) { return v.knows_hour === 'yes'; }
+function bornYM(v) { return v.birth_date || {}; }
+
+/* What a yes means: topics and sentences from the tested question form of 30.12.2026, the difficult ones from ORDER-3.md. 'any': ask whom it is about; 'other': it is never the person asking.
+   The last entry of a topic is one line that appears when it is chosen. */
+var DOCTOR = T('To nie jest porada medyczna. Jeśli coś Ci dolega, idź do lekarza i nie odkładaj wizyty. Przy pytaniach o zdrowie i ciążę nie wysyłamy odczytu.', 'This is not medical advice. If you have symptoms, see a doctor and don\'t wait for this test. We don\'t send a reading for questions about health and pregnancy.');
+var PUBLIC = T('Osoby publiczne, partie i ustawy możesz wymienić. Osób prywatnych nie wymieniaj.', 'You may name public persons, parties and laws. Don\'t name private people.');
+var NONAMES = T('Bez imienia i szczegółów, po których można tę osobę rozpoznać.', 'No name, and no details by which this person could be recognised.');
+var KINDS = [
+  ['work', T('Praca i nauka', 'Work and study'), [
+    ['job-get', T('Dostanę tę pracę, zlecenie albo awans', 'I get the job, the contract or the promotion'), 'any'],
+    ['job-keep', T('Zachowam obecną pracę', 'I keep my present job'), 'any'],
+    ['job-lose', T('Stracę obecną pracę', 'I lose my present job'), 'any'],
+    ['job-return', T('Wrócę na dawne stanowisko', 'I get my old post back'), 'any'],
+    ['exam', T('Zdam egzamin albo test', 'I pass the exam or test'), 'any'],
+    ['contest', T('Wygram konkurs, przetarg albo zawody', 'I win the contest, tender or competition'), 'any'],
+    ['school', T('Dostanę się na studia, kurs albo do szkoły', 'I get a place at the school or on the course'), 'any'],
+    ['event', T('To, co organizuję, dojdzie do skutku (kurs, wydarzenie, projekt)', 'What I\'m organising goes ahead (a course, an event, a project)'), 'any'],
+    ['hire-get', T('Znajdę pracownika lub wykonawcę, którego szukam', 'I find the employee or tradesman I\'m looking for')],
+    ['hire-good', T('Ten pracownik lub wykonawca się sprawdzi', 'This employee or tradesman does the job well')],
+    ['partner-business', T('Współpraca ze wspólnikiem się ułoży', 'Working with my business partner goes well')]
+  ]],
+  ['money', T('Pieniądze', 'Money'), [
+    ['repaid', T('Dostanę należne pieniądze od osoby, firmy lub ubezpieczyciela', 'A person, firm or insurer pays me what they owe')],
+    ['repaid-state', T('Pracodawca albo urząd wypłaci mi pieniądze', 'My employer or a public office pays me the money')],
+    ['loan', T('Bank albo ktoś inny da mi kredyt lub pożyczkę', 'A bank or somebody else gives me the loan')],
+    ['grant', T('Dostanę dotację, stypendium albo zasiłek', 'I get the grant, scholarship or benefit')],
+    ['money-get', T('Zbiorę albo zarobię tyle, ile potrzebuję', 'I raise or earn the sum I need'), 'any'],
+    ['profit', T('Mój biznes albo projekt przyniesie zysk', 'My business or project makes a profit'), 'any'],
+    ['money-keep', T('Zatrzymam pieniądze, których żąda ode mnie ktoś inny', 'I keep the money somebody else claims from me'), 'any']
+  ]],
+  ['buysell', T('Kupno, sprzedaż, mieszkanie', 'Buying, selling, home'), [
+    ['sell', T('Sprzedam tę rzecz (auto, meble, sprzęt)', 'I sell the thing (a car, furniture, equipment)'), 'any'],
+    ['buy', T('Kupię tę rzecz', 'I buy the thing'), 'any'],
+    ['good-buy', T('Mój zakup okaże się udany', 'What I\'m buying turns out to be good'), 'any'],
+    ['genuine', T('Ta rzecz okaże się oryginalna', 'The thing turns out to be genuine')],
+    ['house-sell', T('Sprzedam dom, mieszkanie albo działkę', 'I sell the house, flat or land'), 'any'],
+    ['house-buy', T('Kupię dom, mieszkanie albo działkę', 'I buy the house, flat or land'), 'any'],
+    ['house-rent', T('Wynajmę (jako najemca lub właściciel)', 'The letting goes through (as tenant or owner)'), 'any'],
+    ['tenants', T('Lokatorzy będą w porządku', 'The tenants turn out fine')]
+  ]],
+  ['love', T('Związki i bliscy', 'Relationships'), [
+    ['together', T('Zostaniemy parą albo weźmiemy ślub', 'We become a couple or marry'), 'any'],
+    ['lasts', T('Ten związek przetrwa do ustalonej daty', 'The relationship lasts until the date I give'), 'any'],
+    ['breakup', T('Rozstaniemy się', 'We break up'), 'any'],
+    ['agree', T('Pogodzimy się i będzie między nami dobrze', 'We make up and get on well'), 'any'],
+    ['ex-returns', T('Mój były partner lub moja była partnerka do mnie wróci', 'My ex comes back to me')],
+    ['friend', T('Zaprzyjaźnimy się albo odnowimy przyjaźń', 'We become friends, or friends again')],
+    ['kin', T('Pogodzę się z kimś z rodziny', 'I\'m on good terms with my relative again'), 'other']
+  ]],
+  ['intimate', T('Życie osobiste i intymne', 'Personal and intimate life'), [
+    ['feelings', T('Ta osoba odwzajemnia moje uczucie', 'This person feels the same for me')],
+    ['faithful', T('Ta osoba jest mi wierna', 'This person is faithful to me')],
+    ['intimacy', T('Nasze życie intymne się poprawi', 'Our intimate life gets better')]
+  ], NONAMES],
+  ['health', T('Zdrowie', 'Health'), [
+    ['recover', T('Wyzdrowieję albo wyraźnie mi się poprawi', 'I recover or get clearly better'), 'any'],
+    ['test-good', T('Wynik badania będzie dobry', 'The test result is good'), 'any'],
+    ['treatment', T('Leczenie, zabieg albo operacja się uda', 'The treatment, procedure or operation works'), 'any'],
+    ['surgery', T('Potrzebny będzie zabieg albo operacja', 'A procedure or operation will be needed'), 'any'],
+    ['treatment-on', T('Zabieg albo wizyta odbędzie się w terminie', 'The procedure or appointment takes place as planned'), 'any']
+  ], DOCTOR],
+  ['pregnancy', T('Ciąża', 'Pregnancy'), [
+    ['pregnant-now', T('Jestem w ciąży', 'I\'m pregnant'), 'any'],
+    ['pregnant-by', T('Zajdę w ciążę do ustalonej daty', 'I get pregnant by the date I give'), 'any'],
+    ['birth-by', T('Dziecko urodzi się do ustalonej daty', 'The baby is born by the date I give'), 'any'],
+    ['girl', T('To będzie dziewczynka (okaże się na USG albo przy porodzie)', 'It\'s a girl (a scan or the birth will show)'), 'any']
+  ], DOCTOR],
+  ['dispute', T('Spory i sprawy urzędowe', 'Disputes and official matters'), [
+    ['win', T('Wygram ja albo moja drużyna (mecz, spór, proces)', 'I or my team win (a match, a dispute, a case)'), 'any'],
+    ['settle', T('Dojdzie do ugody', 'We reach a settlement'), 'any'],
+    ['judge', T('Sąd lub urząd rozstrzygnie po mojej myśli', 'The court or office decides in my favour'), 'any'],
+    ['permit', T('Dostanę zgodę, wizę albo pozwolenie', 'I get the permission, visa or permit'), 'any']
+  ]],
+  ['lost', T('Zguby', 'Lost things'), [
+    ['found', T('Znajdę zgubioną rzecz', 'I find the thing I lost'), 'any']
+  ]],
+  ['missing', T('Zaginiona osoba lub zwierzę', 'Missing person or animal'), [
+    ['person-found', T('Zaginiona osoba się odnajdzie albo odezwie', 'The missing person is found or gets in touch'), 'other'],
+    ['animal', T('Zaginione zwierzę się znajdzie', 'The missing animal is found')]
+  ], T('Ktoś zaginął? Najpierw zgłoś to policji (112). My nikogo nie szukamy, a przy pytaniu o zaginioną osobę nie wysyłamy odczytu. Nie przyjmujemy pytań o kogoś, kto zerwał kontakt i nie chce, żeby go szukano.', 'Is someone missing? Report it to the police first (112 in Europe). This form doesn\'t look for anybody, and we don\'t send a reading about a missing person. We don\'t take questions about somebody who broke off contact and doesn\'t want to be found.')],
+  ['news', T('Wiadomości i wizyty', 'Messages and visits'), [
+    ['reply', T('Odezwie się do mnie albo odpisze', 'They contact me or write back')],
+    ['news-good', T('Odpowiedź, na którą czekam, będzie dobra', 'The answer I\'m waiting for is good')],
+    ['news-true', T('Ta wiadomość okaże się prawdziwa', 'What I\'ve heard turns out to be true')],
+    ['arrives', T('Ta osoba przyjdzie albo przyjedzie', 'The person comes or arrives'), 'other'],
+    ['parcel', T('Przesyłka dotrze na czas', 'The parcel arrives in time')]
+  ]],
+  ['travel', T('Podróże', 'Travel'), [
+    ['trip', T('Daleki wyjazd dojdzie do skutku', 'The long journey happens'), 'any'],
+    ['trip-well', T('Daleki wyjazd uda się bez większych kłopotów', 'The long journey goes without serious trouble'), 'any'],
+    ['short-trip', T('Krótki wyjazd dojdzie do skutku i będzie udany', 'The short trip happens and goes well'), 'any']
+  ]],
+  ['faith', T('Wiara i duchowość', 'Faith and spiritual matters'), [
+    ['accepted', T('Przyjmą mnie (do wspólnoty, zakonu, na inicjację)', 'I\'m accepted (a community, an order, an initiation)'), 'any'],
+    ['retreat', T('Odosobnienie, pielgrzymka albo obrzęd dojdzie do skutku', 'The retreat, pilgrimage or ceremony takes place'), 'any'],
+    ['practice', T('Moja praktyka da do ustalonej daty to, na co liczę', 'My practice brings what I\'m hoping for by the date I give')]
+  ]],
+  ['politics', T('Polityka i państwo', 'Politics and countries'), [
+    ['vote', T('Ta osoba albo partia wygra', 'This person or party wins')],
+    ['law', T('Ta ustawa albo decyzja przejdzie', 'This law or decision goes through')],
+    ['office', T('Ta osoba utrzyma stanowisko', 'This person stays in office')],
+    ['state', T('W tym kraju stanie się to, o co pytam', 'What I\'m asking about happens, in a matter of a country or state')]
+  ], PUBLIC],
+  ['worry', T('Obawy i wrogowie', 'Worries and opponents'), [
+    ['fear', T('Stanie się to, czego się obawiam', 'What I\'m afraid of happens')],
+    ['harm', T('Ta osoba mi zaszkodzi', 'This person does me harm')]
+  ]],
+  ['other', T('Inna sprawa', 'Something else'), [
+    ['hope', T('Spełni się to, na co liczę', 'What I\'m hoping for comes true'), 'any'],
+    ['other', T('Stanie się to, o co pytam', 'What I\'m asking about happens'), 'any']
+  ]]
+];
+var PEOPLE = [['me', T('mnie', 'me')], ['partner', T('partnera, partnerki, męża lub żony', 'my partner, husband or wife')], ['child', T('dziecka', 'my child')], ['mother', T('matki', 'my mother')], ['father', T('ojca', 'my father')], ['sibling', T('brata lub siostry', 'my brother or sister')], ['friend', T('przyjaciela lub przyjaciółki', 'a friend')], ['boss', T('szefa lub szefowej', 'my boss')], ['employee', T('pracownika', 'an employee')], ['other', T('kogoś innego', 'somebody else')]];
+
+/* Follow-up questions that fit the topic, asked only after the minute is fixed. The second entry says for which topics or sentences.
+   Keys and values are fixed: read_answers.py takes no others, STATE.md lists them, and the check compares all three. */
+var ASKS = [
+  ['stage', 'work', T('Na jakim etapie jest ta sprawa?', 'How far has the matter got?'), [['thinking', T('na razie tylko o tym myślę', 'I\'m only thinking about it')], ['applied', T('pierwszy krok zrobiony, np. zgłoszenie wysłane', 'the first step is taken, e.g. I\'ve applied')], ['talked', T('po rozmowie albo spotkaniu', 'there has been a talk or a meeting')], ['waiting', T('czekam na decyzję lub wynik', 'I\'m waiting for the decision or result')]]],
+  ['depends_on', 'money other', T('Od kogo to głównie zależy?', 'Who does it mainly depend on?'), [['me', T('ode mnie', 'on me')], ['person', T('od osoby prywatnej', 'on a private person')], ['family', T('od kogoś z rodziny', 'on somebody in the family')], ['employer', T('od pracodawcy', 'on my employer')], ['firm', T('od firmy', 'on a firm')], ['bank', T('od banku lub ubezpieczyciela', 'on a bank or insurer')], ['office', T('od urzędu lub sądu', 'on a public office or court')], ['clients', T('od klientów', 'on customers')]]],
+  ['other_party', 'buysell', T('Czy jest już ktoś chętny: kupujący, sprzedający, najemca?', 'Is there already somebody on the other side: a buyer, seller, tenant?'), [['none', T('jeszcze nikogo nie ma', 'nobody yet')], ['interested', T('ktoś jest zainteresowany', 'somebody is interested')], ['agreed', T('tak, jesteśmy umówieni', 'yes, we have an agreement')]]],
+  ['bond', 'love intimate', T('Co Was teraz łączy?', 'What is the relationship now?'), [['together', T('związek lub małżeństwo', 'a couple or married')], ['separated', T('po rozstaniu', 'separated')], ['friends', T('przyjaźń lub koleżeństwo', 'friends')], ['barely', T('prawie się nie znamy', 'hardly know each other')], ['no_contact', T('brak kontaktu', 'no contact')], ['family', T('rodzina', 'family')]]],
+  ['started_by', 'dispute', T('Kto to zaczął?', 'Who started it?'), [['my_side', T('moja strona', 'my side')], ['other_side', T('druga strona', 'the other side')], ['nobody', T('nikt albo obie strony', 'nobody, or both sides')]]],
+  ['ruled_by', 'dispute', T('Kto to rozstrzygnie?', 'Who will settle it?'), [['court', T('sąd', 'a court')], ['office', T('urząd', 'a public office')], ['referee', T('sędzia sportowy, jury albo komisja', 'a referee, jury or panel')], ['parties', T('same strony, przez ugodę', 'the two sides, by agreement')]]],
+  ['thing', 'lost', T('Co to za rzecz?', 'What sort of thing is it?'), [['valuables', T('biżuteria lub coś cennego', 'jewellery or something valuable')], ['money', T('pieniądze, karty, portfel', 'money, cards, a wallet')], ['papers', T('dokumenty', 'papers')], ['keys', T('klucze', 'keys')], ['device', T('telefon lub inny sprzęt', 'a phone or other device')], ['clothes', T('ubranie lub torba', 'clothes or a bag')], ['other', T('coś innego', 'something else')]]],
+  ['last_seen', 'lost', T('Gdzie była ostatnio?', 'Where was it last?'), [['home', T('w domu', 'at home')], ['outside', T('na zewnątrz', 'outside')], ['vehicle', T('w aucie, autobusie lub pociągu', 'in a car, bus or train')], ['work', T('w pracy lub szkole', 'at work or school')], ['building', T('w innym budynku, np. w sklepie', 'in another building, e.g. a shop')]]],
+  ['animal', 'animal', T('Jakie to zwierzę?', 'What animal is it?'), [['cat', T('kot', 'a cat')], ['dog', T('pies', 'a dog')], ['bird', T('ptak', 'a bird')], ['small', T('inne małe, np. królik', 'another small one, e.g. a rabbit')], ['large', T('duże, np. koń', 'a large one, e.g. a horse')]]],
+  ['gone_since', 'lost missing', T('Kiedy to się stało?', 'When did it happen?'), [['today', T('dzisiaj', 'today')], ['days', T('wczoraj lub kilka dni temu', 'yesterday or a few days ago')], ['weeks', T('kilka tygodni temu', 'a few weeks ago')], ['longer', T('dawniej', 'longer ago')]]],
+  ['ill_since', 'health', T('Od kiedy to trwa?', 'How long has it lasted?'), [['days', T('od kilku dni', 'a few days')], ['weeks', T('od kilku tygodni', 'a few weeks')], ['months', T('od kilku miesięcy', 'a few months')], ['years', T('od roku lub dłużej', 'a year or longer')], ['checkup', T('nic nie dolega, to kontrola', 'nothing is wrong, it\'s a check-up')]]],
+  ['care', 'health', T('Na jakim to jest etapie?', 'How far has it got?'), [['undiagnosed', T('jeszcze nie ma diagnozy', 'no diagnosis yet')], ['diagnosed', T('jest diagnoza', 'there is a diagnosis')], ['planned', T('leczenie lub zabieg jest w planach', 'a treatment or procedure is planned')], ['treated', T('leczenie już trwa', 'treatment has begun')]]],
+  ['trying_since', 'pregnant-now pregnant-by', T('Od kiedy trwają starania?', 'How long have you been trying?'), [['none', T('nie było starań', 'not trying')], ['short', T('najwyżej trzy miesiące', 'three months at most')], ['months', T('od 4 do 11 miesięcy', '4 to 11 months')], ['years', T('od roku lub dłużej', 'a year or longer')]]],
+  ['months_along', 'birth-by girl', T('Który to miesiąc ciąży?', 'Which month of the pregnancy is it?'), [['early', T('od 1 do 3', '1 to 3')], ['middle', T('od 4 do 6', '4 to 6')], ['late', T('od 7 do 9', '7 to 9')]]],
+  ['country', 'law office state', T('Jakiego kraju to dotyczy?', 'Which country is it about?'), [['poland', T('Polski', 'Poland')], ['europe', T('innego kraju w Europie', 'another country in Europe')], ['usa', T('Stanów Zjednoczonych', 'the United States')], ['elsewhere', T('innego kraju poza Europą', 'another country outside Europe')]]],
+  ['support', 'vote law office', T('Czy jesteś za?', 'Are you in favour?'), [['yes', T('tak', 'yes')], ['no', T('nie, jestem przeciw', 'no, I\'m against it')], ['neutral', T('ani za, ani przeciw', 'neither for nor against')]]],
+  ['in_power', 'vote', T('Kto teraz rządzi albo sprawuje ten urząd?', 'Who is in power or holds the office now?'), [['this_side', T('osoba lub partia, o którą pytam', 'the person or party I\'m asking about')], ['other_side', T('jej rywal', 'their rival')], ['nobody', T('nikt z nich', 'neither')]]],
+  ['faith_about', 'faith', T('O co w tym głównie chodzi?', 'What is it mainly about?'), [['community', T('o wspólnotę lub zakon', 'a community or an order')], ['practice', T('o modlitwę, medytację lub inną praktykę', 'prayer, meditation or another practice')], ['journey', T('o odosobnienie lub pielgrzymkę', 'a retreat or pilgrimage')], ['rite', T('o obrzęd lub święcenia', 'a ceremony or ordination')]]],
+  ['agreed', 'health pregnancy faith', T('Czy ta osoba wie o tym pytaniu i zgadza się na nie?', 'Does this person know about this question and agree to it?'), [['yes', T('tak', 'yes')], ['no', T('nie', 'no')]]],
+  ['purpose', 'travel', T('Jaki jest cel wyjazdu?', 'What is the journey for?'), [['holiday', T('wypoczynek', 'a holiday')], ['work', T('praca', 'work')], ['study', T('nauka', 'study')], ['family', T('rodzina lub bliscy', 'family or friends')], ['health', T('leczenie', 'treatment')], ['moving', T('przeprowadzka', 'moving house')], ['other', T('coś innego', 'something else')]]],
+  ['fear_about', 'fear', T('Czego dotyczy ta obawa?', 'What is this worry about?'), [['health', T('zdrowia', 'health')], ['work', T('pracy lub nauki', 'work or school')], ['money', T('pieniędzy lub mieszkania', 'money or a home')], ['relation', T('relacji z kimś', 'a relationship')], ['office', T('urzędu lub sądu', 'a public office or court')], ['other', T('czegoś innego', 'something else')]]],
+  ['comes_from', 'news harm', T('O kogo tu chodzi?', 'Who is it about?'), [['family', T('partner, partnerka lub rodzina', 'partner or family')], ['friend', T('ktoś znajomy', 'a friend or acquaintance')], ['work', T('ktoś z pracy', 'somebody from work')], ['firm', T('firma', 'a firm')], ['office', T('urząd', 'a public office')], ['stranger', T('ktoś obcy', 'a stranger')], ['nobody', T('nikt konkretny', 'nobody in particular')]]],
+  /* Three plain facts about the matter: may be skipped, and are asked only where the questions above don't already ask the same, so that nobody gets more than three. FACTS says for which ways to ask. */
+  ['date_set', 'work money sell buy house-sell house-buy house-rent tenants dispute news travel other', T('Czy jest już ustalony jakiś termin?', 'Is a date already set?'), [['day', T('tak, znany jest dzień', 'yes, the day is known')], ['about', T('tylko mniej więcej', 'only roughly')], ['none', T('nie, nic nie ustalono', 'no, nothing is set')]]],
+  ['next_step', 'love travel worry', T('Od kogo zależy, co będzie dalej?', 'Who does the next step depend on?'), [['me', T('ode mnie', 'on me')], ['someone', T('od kogoś innego', 'on somebody else')], ['course', T('od nikogo, to toczy się samo', 'on nobody, it takes its own course')], ['still', T('teraz od nikogo, nic się nie dzieje', 'on nobody for now, nothing is going on')]]],
+  ['before', 'work money love news worry other', T('Czy to, o co pytasz, zdarzyło się już wcześniej?', 'Has what you\'re asking about happened before?'), [['often', T('tak, nieraz', 'yes, more than once')], ['once', T('tak, raz', 'yes, once')], ['missed', T('nie, choć była taka możliwość', 'no, though there was a chance')], ['first', T('nie, to pierwszy raz', 'no, this is the first time')]]]
+];
+var FACTS = { date_set: ['yesno', 'which'], next_step: ['yesno', 'direction', 'which'], before: ['yesno'] };
+/* one example that fits the topic; no topic, no example */
+var FACT_HELP = {
+  date_set: { work: T('Np. dzień rozmowy, egzaminu albo decyzji.', 'E.g. the day of an interview, an exam or the decision.'), money: T('Np. dzień wypłaty albo zwrotu.', 'E.g. the day of a payment.'), buysell: T('Np. dzień podpisania umowy.', 'E.g. the day the contract is signed.'), dispute: T('Np. dzień rozprawy albo decyzji.', 'E.g. the day of a hearing or a decision.'), news: T('Np. dzień dostawy albo umówionej rozmowy.', 'E.g. the day of a delivery or an agreed call.'), travel: T('Np. dzień wyjazdu.', 'E.g. the day you leave.') },
+  before: { work: T('Np. udało się już kiedyś dostać podobną pracę albo zdać podobny egzamin.', 'E.g. getting a job like this or passing an exam like this.'), money: T('Np. ta osoba albo firma już kiedyś oddała pieniądze.', 'E.g. this person or firm has paid money back before.'), love: T('Np. po rozstaniu był już kiedyś powrót.', 'E.g. you\'ve split up before and got back together.'), news: T('Np. ta osoba już kiedyś odpisała.', 'E.g. this person has written back before.'), worry: T('Np. taka obawa już kiedyś się sprawdziła.', 'E.g. a worry like this has come true before.') } };
+/* Whether somebody agreed is asked only about somebody else */
+function asks(a, v) { var w = a[1].split(' '); if (way(v) === 'where') return !!v.sought && (a[0] === 'gone_since' || (a[0] === 'last_seen' && v.sought === 'person')); if (FACTS[a[0]] && FACTS[a[0]].indexOf(way(v)) < 0) return false; return !!kindOf(v) && (w.indexOf(v.topic) >= 0 || (way(v) === 'yesno' && w.indexOf(v.picked) >= 0) || (a[0] === 'country' && v.topic === 'politics' && way(v) !== 'yesno')) && (a[0] !== 'agreed' || (!!v.picked_whose && v.picked_whose !== 'me')); }
+/* Three ways to ask. The first is the tested form and sends exactly what it always sent; the other two have codes of their own (D-, W-), so that nothing of them can slip into its count. */
+var WAYS = [['yesno', T('Czy to się stanie?', 'Will it happen?'), 'Q', T('Odpowiedź brzmi „tak” albo „nie”.', 'The answer is yes or no.'), T('„Czy dostanę tę pracę?” „Czy sprzedam samochód w tym miesiącu?” „Czy ta partia wygra wybory?”', '“Will I get this job?” “Will I sell my car this month?” “Will this party win the election?”')],
+  ['direction', T('Jak to się potoczy?', 'Which way will it go?'), 'D', T('Będzie lepiej, gorzej albo tak samo.', 'Better, worse or no change.'), T('„Jak ułoży mi się w nowej pracy?” „Czy między nami będzie lepiej?”', '“How will my new job go?” “Will things get better between us?”')],
+  ['which', T('Która z kilku możliwości?', 'Which of these will it be?'), 'W', T('Podasz od dwóch do czterech możliwości.', 'You\'ll list two to four possible outcomes.'), T('„Które mieszkanie dostaniemy?” „Kto z nas dostanie tę pracę?” „Kto wygra finał?”', '“Which flat will we get?” “Which of us will get the job?” “Who will win the final?”')],
+  ['where', T('Gdzie to jest?', 'Where is it?'), 'G', T('Zgubiona rzecz, zwierzę albo zaginiona osoba.', 'A lost thing, an animal or a missing person.'), T('„Gdzie jest mój pierścionek?” „Gdzie jest nasz kot?”', '“Where is my ring?” “Where is our cat?”')]];
+/* Where is it: what is looked for, and which topic and sentence of the first way it belongs to */
+var SOUGHT = [['thing', T('rzecz', 'a thing')], ['animal', T('zwierzę', 'an animal')], ['person', T('zaginiona osoba', 'a missing person')]], SOUGHT_AS = { thing: ['lost', 'found'], animal: ['missing', 'animal'], person: ['missing', 'person-found'] };
+var UNSURE = T('nie wiem', 'I don\'t know');
+var ASKED_AT = [['home', T('w domu', 'at home')], ['work', T('w pracy lub szkole', 'at work or school')], ['way', T('na dworze albo w drodze', 'outdoors or on the way')], ['elsewhere', T('gdzie indziej', 'somewhere else')]];
+/* the way a map lies: north at the top */
+var ROSE = [['nw', T('północny zachód', 'north-west')], ['n', T('północ', 'north')], ['ne', T('północny wschód', 'north-east')], ['w', T('zachód', 'west')], ['e', T('wschód', 'east')], ['sw', T('południowy zachód', 'south-west')], ['s', T('południe', 'south')], ['se', T('południowy wschód', 'south-east')], ['unsure', UNSURE]];
+/* How far and what sort of place: what William Lilly names for things lost and strayed (1647; page by page in STATE.md), in today's words */
+var FAR = [['room', T('w tym samym pokoju', 'in the same room')], ['building', T('w tym samym budynku', 'in the same building')], ['beside', T('tuż obok: podwórko, ogród, ulica przed domem', 'right beside it: yard, garden, the street in front')], ['near', T('blisko, do 1 km', 'near, up to 1 km (half a mile)')], ['town', T('dalej, ale w tej samej miejscowości', 'further, but in the same town or village')], ['beyond', T('poza nią, do 20 km', 'outside it, up to 20 km (12 miles)')], ['far', T('dalej niż 20 km', 'further than 20 km')], ['unsure', UNSURE]];
+var INSIDE = T('W budynku', 'Indoors'), OUTSIDE = T('Na zewnątrz', 'Outdoors'), WITH = T('U kogoś', 'With somebody'), REST = T('Inne', 'Otherwise');
+var PLACES = [['living', T('tam, gdzie najczęściej się siedzi', 'where people spend most of their time, e.g. the living room'), INSIDE], ['high', T('wysoko: półka, na szafie, strych, dach', 'high up: shelf, top of a cupboard, attic, roof'), INSIDE], ['low', T('nisko: podłoga, pod meblem, piwnica', 'low down: floor, under furniture, cellar'), INSIDE], ['wet', T('przy wodzie: łazienka, kuchnia, pralnia', 'near water: bathroom, kitchen, laundry'), INSIDE], ['warm', T('przy cieple: piec, kuchenka, kaloryfer', 'near heat: stove, cooker, radiator'), INSIDE], ['between', T('przy drzwiach, za czymś albo w szparze', 'by a door, behind something or in a gap'), INSIDE], ['closed', T('w zamknięciu: szuflada, schowek, komórka lokatorska', 'shut away: drawer, closet, shed'), INSIDE], ['books', T('między książkami albo papierami', 'among books or papers'), INSIDE], ['clothes', T('w ubraniu, torbie albo szafie z ubraniami', 'in clothes, a bag or a wardrobe'), INSIDE],
+  ['water', T('nad wodą albo na mokradle', 'by water or on wet ground'), OUTSIDE], ['open', T('otwarty teren: pole, łąka, trawnik', 'open ground: field, meadow, lawn'), OUTSIDE], ['wood', T('las, krzaki, zarośla', 'wood, bushes, undergrowth'), OUTSIDE], ['hill', T('wzgórze albo skarpa', 'a hill or a slope'), OUTSIDE], ['dug', T('budowa albo skopana ziemia', 'a building site or dug-up ground'), OUTSIDE], ['farm', T('stajnia, obora, stodoła', 'a stable, cowshed or barn'), OUTSIDE], ['public', T('tam, gdzie jest dużo ludzi: sklep, targ, lokal', 'where many people come: shop, market, pub'), OUTSIDE],
+  ['someone', T('u kogoś prywatnie', 'at somebody\'s home or in their hands'), WITH], ['held', T('w urzędzie, schronisku, szpitalu, biurze rzeczy znalezionych', 'at an office, shelter, hospital or lost-property office'), WITH], ['vehicle', T('w samochodzie albo innym pojeździe', 'in a car or another vehicle'), REST], ['other', T('inne miejsce', 'another place'), REST], ['unsure', UNSURE, REST]];
+/* of a missing person only the rough sort of place, never what somebody could be found by */
+var FOR_PERSON = 'water open wood hill public someone held other unsure'.split(' ');
+function sought(v) { var m = v.code || v.nocode ? askedHere(v) : null; return m && m.sought ? m.sought : v.sought; }
+/* the same three questions twice: one's own guess before, and what was true afterwards */
+function spot(pre, words, when, redo) { return [
+  { id: pre + '_direction', type: 'pick', rose: true, when: when, redo: redo, label: words[0], help: words[1], options: ROSE },
+  { id: pre + '_distance', type: 'pick', col: true, when: when, redo: redo, label: words[2], help: words[3], options: FAR },
+  { id: pre + '_place', type: 'pick', col: true, when: when, redo: redo, label: words[4], help: words[5], options: PLACES.map(function (x) { return [x[0], x[1], null, x[2]]; }), only: function (v, o) { return sought(v) !== 'person' || FOR_PERSON.indexOf(o) >= 0; } }]; }
+var MOVES = [['better', T('lepiej', 'better')], ['same', T('tak samo', 'the same')], ['worse', T('gorzej', 'worse')]], ELSE = T('coś innego', 'something else');
+function way(v) { return v.way || 'yesno'; }
+function isWay(w) { return function (v) { return way(v) === w; }; }
+function choices(v) { return (v.options || []).map(function (x) { return String(x || '').trim(); }).filter(Boolean); }
+function listed(a) { return a.map(function (x, i) { return [String(i + 1), x]; }).concat([['else', ELSE]]); }
+var FOLLOW = ASKS.map(function (a) { return { id: 'ask_' + a[0], type: 'pick', label: a[2], help: a[0] === 'agreed' ? T('Za dziecko poniżej 18 lat zgadza się rodzic lub opiekun.', 'For a child under 18 a parent or guardian agrees.') : FACTS[a[0]] ? function (v) { return (FACT_HELP[a[0]] || {})[v.topic] || null; } : null, opt: !!FACTS[a[0]], when: function (v) { return asks(a, v); }, options: a[3].concat([['unsaid', FACTS[a[0]] ? T('pomijam', 'skip') : a[0] === 'agreed' ? T('nie wiem', 'I don\'t know') : T('nie wiem / wolę nie mówić', 'I don\'t know / I\'d rather not say')]]) }; });
+/* A question about somebody else's health, pregnancy or faith is taken only with that person's yes */
+var NOYES = T('Bez zgody tej osoby nie możemy przyjąć tego pytania. Zapytaj ją najpierw o zgodę albo zadaj inne pytanie, na przykład o siebie.', 'We can\'t take this question without that person\'s yes, so please ask them first, or ask something else, for example about a matter of your own.');
+FOLLOW.filter(function (f) { return f.id === 'ask_agreed'; }).forEach(function (f) { f.stop = { when: function (v) { return !!v.ask_agreed && v.ask_agreed !== 'yes' && f.when(v); }, text: NOYES, go: T('Zadaj inne pytanie', 'Ask something else'), clear: true }; });
+
+var FORMS = {
+  question: { letter: 'Q', name: T('Pytanie', 'Question'), steps: [
+    { title: T('Jakie jest Twoje pytanie?', 'What is your question?'),
+      /* two first sentences; settings.js says which one stands (firstSentence: 'A' or 'B'); not chosen yet */
+      lede: SET.firstSentence === 'A' ? T('Zapytaj, jak skończy się sprawa, która wyjaśni się w ciągu 60 dni.', 'Ask how something will turn out, as long as it will be clear within 60 days.')
+        : T('Zapytaj o coś, co wyjaśni się w ciągu 60 dni: czy to się stanie, jak się potoczy, co z tego wyjdzie albo gdzie jest zguba.', 'Ask whether something will happen, how it will go, which way it will end, or where a lost thing is. The answer has to be known within 60 days.'),
+      fields: [
+        { id: 'way', type: 'pick', col: true, first: 'yesno', quiet: true, label: T('Co chcesz wiedzieć?', 'What do you want to know?'), help: T('Pytaj śmiało i konkretnie, także o rzeczy trudne.', 'Difficult, specific questions are welcome.'), options: WAYS.map(function (w) { return [w[0], w[1], w[3], null, w[4]]; }) },
+        { id: 'question', type: 'area', rows: 2, max: 300, least: 8, label: T('Twoje pytanie, jednym zdaniem', 'Your question, in one sentence'), touchy: true, locks: true },
+        { id: 'sent_place', type: 'text', max: 100, label: T('Gdzie teraz jesteś?', 'Where are you right now?'), help: T('Miasto lub wieś, w której to piszesz, i kraj.', 'The town or village you\'re writing from, and the country.'), ph: T('np. Warszawa, Polska', 'e.g. Leeds, England'), locks: true }
+      ],
+      rules: [T('Możesz pytać też o zdrowie, ciążę, życie intymne, wiarę, politykę i zaginionych. Nie przyjmujemy pytań o śmierć, przestępstwa, giełdę, kryptowaluty i hazard ani pytań zmyślonych.', 'You can also ask about health, pregnancy, intimate life, faith, politics and missing people or animals. We don\'t take questions about death, crime, the stock market, crypto or gambling, or made-up questions.'),
+        T('Nie podawaj imion ani szczegółów, po których można kogoś rozpoznać. Zamiast imienia napisz np. „właściciel mieszkania”. Osoby publiczne, partie i ustawy możesz wymienić tylko w pytaniach o politykę.', 'No names, and no details by which somebody could be recognised. Instead of a name write e.g. “my landlord”. Only in questions about politics you may name public persons, parties and laws.'),
+        T('Od 18 lat. Zadawaj jedno pytanie naraz, najlepiej o coś, co nie zależy tylko od Ciebie.', 'Aged 18 or older. One question at a time, ideally one whose outcome doesn\'t depend only on you.')] },
+    { title: function (v) { return { yesno: T('Co znaczy „tak”?', 'What does “yes” mean?'), direction: T('Dziś i później', 'What will you compare?'), which: T('Co może z tego wyjść?', 'How could it turn out?'), where: T('Czego szukasz?', 'What are you looking for?') }[way(v)]; },
+      fields: [
+        { id: 'sought', type: 'pick', when: isWay('where'), label: T('Co się zgubiło albo kto zaginął?', 'What or who is missing?'), options: SOUGHT, hint: function (v) { return v.sought === 'person' ? KINDS.filter(function (k) { return k[0] === 'missing'; })[0][3] : null; } },
+        { id: 'picked', type: 'kind', when: function (v) { return way(v) !== 'where'; }, label: function (v) { return way(v) === 'yesno' ? T('Co musi się stać, żeby było „tak”?', 'What has to happen for a “yes”?') : T('Jaki to temat?', 'What is the topic?'); }, help: function (v) { return way(v) !== 'yesno' ? T('Gdy nic nie pasuje, wybierz „Inna sprawa”.', 'If nothing fits, choose “Something else”.') : T('Wybierz temat, a potem zdanie najbliższe Twojej sprawie. Nie musi pasować co do słowa. Pytasz o kogoś innego? Wybierz zdanie, które ta osoba powiedziałaby o sobie. Gdy nic nie pasuje, wybierz „Inna sprawa”.', 'Pick a topic, then the sentence closest to your matter. It needn\'t fit word for word. Asking about somebody else? Choose the sentence that person would say. If nothing fits, choose “Something else”.'); } },
+        { id: 'picked_whose', type: 'pick', label: function (v) { return way(v) !== 'where' ? T('Kogo to dotyczy?', 'Who is it about?') : v.sought === 'person' ? T('Kogo szukasz?', 'Who are you looking for?') : T('Czyja to rzecz?', 'Who does it belong to?'); }, redo: ['picked', 'sought'], help: function (v) { return way(v) === 'where' ? (v.sought === 'person' ? T('Wybierz, kim jest dla Ciebie zaginiona osoba.', 'Choose who the missing person is to you.') : null) : v.picked === 'person-found' ? T('Wybierz, kim jest dla Ciebie zaginiona osoba.', 'Choose who the missing person is to you.') : kindOf(v) && kindOf(v)[2] === 'other' ? null : T('Jeśli to Ty masz coś dostać, stracić albo zrobić, wybierz „mnie”, także gdy decyduje ktoś inny.', 'If you are the one to get, lose or do something, choose “me”, even if somebody else decides.'); }, hint: function (v) { return v.picked_whose && v.picked_whose !== 'me' ? NONAMES : null; }, options: function (v) { return way(v) === 'where' && v.sought !== 'person' ? [['me', T('moja', 'me')]].concat(PEOPLE.slice(1)) : PEOPLE; }, when: function (v) { return kindOf(v) && kindOf(v)[2]; }, only: function (v, o) { return o !== 'me' || !kindOf(v) || kindOf(v)[2] !== 'other'; } },
+        { id: 'item', type: 'text', max: 80, least: 3, when: function (v) { return way(v) === 'where' && !!v.sought && v.sought !== 'person'; }, label: T('Opisz to krótko', 'Describe it briefly'), help: T('Np. „srebrny pierścionek z niebieskim kamieniem” albo „szary kot, boi się obcych”.', 'E.g. “silver ring with a blue stone” or “grey cat, afraid of strangers”.') },
+        { id: 'last_seen_at', type: 'text', max: 160, opt: true, when: function (v) { return way(v) === 'where' && !!v.sought && v.sought !== 'person'; }, label: T('Gdzie było ostatnio?', 'Where was it last seen?'), help: T('Np. „w kuchni, na blacie” albo „na przystanku”. Bez dokładnego adresu.', 'E.g. “on the kitchen worktop” or “at a bus stop”. No exact address.') },
+        { id: 'asked_at', type: 'pick', when: isWay('where'), label: T('W jakim miejscu zadajesz to pytanie?', 'What sort of place are you asking from?'), help: T('Zapamiętaj miejsce, w którym teraz jesteś, bo od niego liczymy potem kierunek i odległość.', 'The place where you pressed the button. Direction and distance are measured from there later, so remember it.'), options: ASKED_AT },
+        { id: 'about', type: 'text', max: 80, least: 3, when: isWay('direction'), label: T('Co może się poprawić albo pogorszyć?', 'What could get better or worse?'), help: T('Jedna rzecz, np. „mój sen” albo „atmosfera w pracy”.', 'One thing, e.g. “my sleep” or “the mood at work”.') },
+        { id: 'baseline', type: 'area', rows: 2, max: 120, least: 5, when: isWay('direction'), label: T('Jak to wygląda dzisiaj?', 'How is it today?'), help: T('Napisz tak, żeby dało się potem porównać, np. „śpię około 5 godzin” albo „kłócimy się prawie codziennie”. Pokażemy Ci to, gdy tu wrócisz.', 'Write it so that you can compare later, e.g. “I sleep about 5 hours” or “a row almost every day”. We\'ll show it to you when you come back.') },
+        { id: 'went_well', type: 'area', rows: 2, max: 100, least: 3, when: isWay('direction'), label: T('Po czym poznasz, że poszło dobrze?', 'What would have to be true for you to say: it went well?'), help: T('Podaj jedną rzecz, którą da się sprawdzić, np. „przesypiam siedem godzin”. Zapytamy o nią osobno.', 'One thing that can be checked, e.g. “I sleep seven hours a night”. We\'ll ask about it separately, beside “better” or “worse”.') },
+        { id: 'options', type: 'options', max: 50, when: isWay('which'), label: T('Jakie są możliwości?', 'What are the possible outcomes?'), help: T('Podaj od dwóch do czterech. Spełnić może się tylko jedna. „Coś innego” dodamy do listy.', 'Two to four. Only one of them can come true. We add “something else” ourselves.') },
+        { id: 'hoped', type: 'pick', col: true, redo: ['options'], when: function (v) { return way(v) === 'which' && choices(v).length > 1; }, label: T('Na co masz nadzieję?', 'Which of them do you hope for?'), options: function (v) { return listed(choices(v)).slice(0, -1).concat([['none', T('na nic szczególnego', 'none in particular')]]); } },
+        { id: 'criterion', type: 'area', rows: 2, max: 200, least: 5, when: isWay('yesno'), label: T('Po czym to poznasz?', 'How will you be able to tell?'), help: T('Napisz coś, co da się sprawdzić, np. „mam ofertę na piśmie”. Jeśli chodzi o pieniądze, podaj kwotę, np. „całe 500 zł jest na koncie”.', 'Something that can be checked, e.g. “I have a written offer”. If it\'s about money, say how much, e.g. “the whole £500 is in my account”.') },
+        { id: 'deadline', type: 'date', quick: true, label: function (v) { return way(v) === 'where' ? T('Do kiedy szukasz?', 'How long will you keep looking?') : way(v) === 'direction' ? T('Kiedy to sprawdzisz?', 'When will you compare?') : T('Kiedy najpóźniej będzie wiadomo?', 'When will you know at the latest?'); }, help: function (v) { return way(v) === 'where' ? T('Najdalej za 60 dni. Znajdzie się wcześniej? Wróć tu od razu i zaznacz gdzie. Jeśli nie, wróć po tej dacie.', 'Found it sooner? Come back at once and mark where. If not, come back after this date. At most 60 days from today.') : way(v) === 'direction' ? T('Najdalej za 60 dni. Po tej dacie wrócisz tu i zaznaczysz, czy tego dnia było lepiej niż dziś, tak samo czy gorzej.', 'After this date you come back here and mark whether on that day it was better, the same or worse than today. At most 60 days from today.') : T('Najdalej za 60 dni. Po tej dacie wrócisz tu i zaznaczysz, jak się skończyło. Gdy nie znasz daty, wybierz najbardziej prawdopodobną.', 'After this date you come back here and mark how it ended. At most 60 days from today. If you don\'t know the date, give the likeliest one.'); }, check: checkDeadline },
+        { id: 'context', type: 'area', rows: 5, limit: 2000, opt: true, label: T('Opowiedz o tej sprawie', 'Tell us about the matter'), help: function (v) { return way(v) !== 'where' && v.topic === 'politics'
+          ? T('Napisz, co się dotąd działo, kogo to dotyczy i co jest w tym ważne. Pomoże nam to zrozumieć pytanie. Osoby publiczne, partie i ustawy możesz wymienić. Osób prywatnych nie wymieniaj.', 'Details, people, things that matter, what happened before. It helps us to understand your question. You may name public persons, parties and laws. Don\'t name private people.')
+          : T('Napisz, co się dotąd działo, kogo to dotyczy i co jest w tym ważne. Pomoże nam to zrozumieć pytanie. Bez imion i szczegółów, po których można kogoś rozpoznać.', 'Details, people, things that matter, what happened before. It helps us to understand your question. No names, and no details by which somebody could be recognised.'); }, redo: ['picked'] }
+      ] },
+    { title: T('Jak to teraz wygląda?', 'How do things stand now?'),
+      fields: FOLLOW },
+    { title: T('Twoje zdanie', 'Your own view'),
+      fields: [
+        { id: 'since', type: 'pick', when: function (v) { return way(v) !== 'where'; }, label: T('Od kiedy o tym myślisz?', 'How long has it been on your mind?'), options: [['today', T('od dzisiaj', 'since today')], ['days', T('od kilku dni', 'for a few days')], ['weeks', T('od kilku tygodni', 'for a few weeks')], ['longer', T('dłużej', 'longer')]] },
+        { id: 'own_estimate', type: 'pick', num: true, when: isWay('yesno'), label: T('Jaka jest według Ciebie szansa na „tak”?', 'How likely do you think a “yes” is?'), help: T('0 = na pewno nie, 100 = na pewno tak. Oceń na wyczucie.', '0 = certainly not, 100 = certainly yes. A feeling is enough.'), options: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(function (n) { return [String(n), T(String(n), String(n))]; }) },
+        { id: 'own_guess', type: 'pick', col: true, when: function (v) { return way(v) === 'direction' || way(v) === 'which'; }, label: function (v) { return way(v) === 'which' ? T('Co według Ciebie jest najbardziej prawdopodobne?', 'Which do you think is most likely?') : T('Jak będzie według Ciebie?', 'How do you think it will be?'); }, help: T('Oceń na wyczucie.', 'A feeling is enough.'), options: function (v) { return way(v) === 'which' ? listed(choices(v)) : MOVES; } },
+      ].concat(spot('guess', [T('W której stronie to jest według Ciebie?', 'In which direction do you think it is?'), T('Patrząc z miejsca, w którym zadajesz pytanie. Północ jest u góry, jak na mapie. Oceń na wyczucie.', 'From the place where you asked. North is at the top, as on a map. A feeling is enough.'), T('Jak daleko według Ciebie?', 'How far away do you think it is?'), null, T('W jakim miejscu według Ciebie?', 'In what sort of place, do you think?'), null], isWay('where')), [
+        { id: 'prior_reading', type: 'pick', label: T('Czy ktoś Ci już na to odpowiedział (astrolog, tarot)?', 'Has anyone already answered this for you (astrologer, tarot)?'), options: [['no', T('nie', 'no')], ['yes', T('tak', 'yes')]] }
+      ]) },
+    { title: T('Sprawdź i wyraź zgodę', 'Check and agree'), review: true,
+      ticks: [
+        ['sincere', T('Naprawdę chcę to wiedzieć, sprawa jeszcze trwa i nie znam wyniku. Napiszę, jak się skończyło, także gdy skończy się inaczej, niż chcę.', 'I really want to know, the matter is open and I don\'t know the outcome. I\'ll say how it ended, also if it\'s not what I hoped for.')],
+        ['consent', T('Mam ukończone 18 lat i wyraźnie zgadzam się na użycie moich odpowiedzi, tych z formularza i tej późniejszej o wyniku, także gdy piszę w nich o zdrowiu, wierze, poglądach i życiu intymnym. Służą tylko do przygotowania odczytu i do sprawdzenia, jak często trafia horoskop.', 'I\'m 18 or older and explicitly agree to the use of my answers: these here and the later one about the outcome, including any about health, faith, political views and intimate life. They serve only to prepare the reading and to check how often a horoscope is right.')]
+      ] }
+  ] },
+  birth: { letter: 'B', name: T('Dane urodzenia', 'Birth data'), steps: [
+    { title: T('Godzina, data i miejsce urodzenia', 'Time, date and place of birth'),
+      rules: [T('Chcesz sprawdzić godzinę? Jest w odpisie zupełnym aktu urodzenia i często w książeczce zdrowia dziecka. Wpisane odpowiedzi poczekają w tej przeglądarce.', 'Want to check the time? It\'s often in a baby book or in hospital papers. What you\'ve entered is kept in this browser.'),
+        T('Od 18 lat. Podaj tylko własne dane. Po wysłaniu formularza dostaniesz mailem pełny odczyt: o Tobie, miłości, pracy, pieniądzach i rodzinie, o najbliższym roku i o następnych dziesięciu latach.', 'Aged 18 or older, only your own data. Once you\'ve sent the form, you get a full reading by e-mail: about you, love, work, money and family, the year ahead and the next ten years.'),
+        T('Kilku przepowiedni w nim nie będzie: zostawiamy je na potrzeby testu w zamkniętej kopercie i prześlemy Ci je, jeśli o nie poprosisz.', 'A few forecasts won\'t be in it: we keep them in a sealed envelope for the test and will send them to you if you ask.')],
+      fields: [
+        { id: 'knows_hour', type: 'pick', quiet: true, label: T('Czy znasz godzinę urodzenia?', 'Do you know your time of birth?'), help: T('Godzinę wyliczył astrolog? Wtedy zaznacz „nie”.', 'Was the time worked out by an astrologer? Then choose “no”.'), options: [['yes', T('tak', 'yes')], ['no', T('nie', 'no')]],
+          stop: { when: function (v) { return v.knows_hour === 'no'; }, text: T('Dziękujemy, ale bez godziny nie możemy przyjąć danych urodzenia. Szukaj jej w odpisie zupełnym aktu urodzenia. Wróć tu, gdy ją znajdziesz, albo zadaj pytanie, bo do tego godzina urodzenia nie jest potrzebna.', 'Thank you, but without the time we can\'t take birth data. It often stands in the full copy of a birth certificate, in a baby book or in hospital papers. Come back when you\'ve found it, or ask a question: that needs no time of birth.'), go: T('Zadaj pytanie', 'Ask a question') } },
+        { id: 'birth_time', type: 'time', when: hourKnown, label: T('Godzina urodzenia', 'Time of birth'), help: T('Od tej godziny zależy odczyt. Jeśli jest błędna, odczyt też będzie błędny. Wpisz ją tak, jak ją znasz. Nie przeliczaj jej na czas letni ani zimowy.', 'The reading depends on this hour. If it\'s wrong, the reading will be wrong too. Enter it as you know it. Don\'t convert it for summer or winter time.') },
+        { id: 'birth_date', type: 'date', when: hourKnown, label: T('Data urodzenia', 'Date of birth'), check: checkBirth },
+        { id: 'birth_place', type: 'text', max: 80, least: 2, when: hourKnown, label: T('Miejscowość urodzenia', 'Town of birth'), help: T('Ta, w której był szpital albo dom. Jeśli jest mała, dopisz najbliższe miasto. Jeśli leży za granicą, dopisz też kraj.', 'The town you were actually born in, and the country. If it\'s small, add the nearest city.'), ph: T('np. Warszawa', 'e.g. Leeds, England') },
+        { id: 'sex', type: 'pick', when: hourKnown, label: T('Płeć', 'Sex'), options: [['female', T('kobieta', 'woman')], ['male', T('mężczyzna', 'man')], ['not_given', T('nie podaję', 'I\'d rather not say')]] }
+      ] },
+    { title: T('Daty z Twojego życia', 'Dates from your life'),
+      lede: T('Pytamy o dziewięć wydarzeń po 16. urodzinach. Wystarczy miesiąc i rok. Nie pamiętasz miesiąca? Taka odpowiedź też jest na liście. Jeśli czegoś nie było, zaznacz „nie było”. Każde możesz pominąć.', 'Nine events after your 16th birthday. Month and year are enough. Don\'t remember the month? Choose that in the list. If something never happened, choose “didn\'t happen”. You can skip any of them.'),
+      fields: [{ id: 'events', type: 'events', label: T('Wydarzenia', 'Events') }] },
+    { title: T('Sprawdź i wyraź zgodę', 'Check and agree'), review: true,
+      ticks: [
+        ['own_data', T('Podaję dane tylko o sobie.', 'I give details only about myself.')],
+        ['consent', T('Mam ukończone 18 lat i wyraźnie zgadzam się na użycie tych danych i mojej późniejszej opinii, jeśli ją wyślę, także gdy napiszę w niej o zdrowiu, wierze, poglądach albo życiu intymnym. Służą tylko do przygotowania odczytu i do sprawdzenia, jak często trafia horoskop.', 'I\'m 18 or older and explicitly agree to the use of this data and of my later opinion, if I send one, also when I write in it about health, faith, political views or intimate life. They serve only to prepare the reading and to check how often a horoscope is right.')]
+      ],
+      /* a wish of its own: never ticked beforehand, never needed for the reading; goes along as yearly_list */
+      wish: { id: 'yearly', head: T('Jeśli chcesz', 'If you like'), label: T('Tak, raz w roku przyślijcie mi krótką listę wydarzeń do zaznaczenia.', 'Yes, once a year send me a short list of events to tick.'),
+        help: T('Zaznaczysz na niej, co się wydarzyło. To kilka minut, a odpowiadać nie trzeba. Lista służy tylko do sprawdzenia, jak często trafia horoskop. Jeśli ją zamówisz, Twój adres, dane z tego formularza, odczyt i opinię o nim zachowamy dłużej: do 31 grudnia 2029 r., a nie do 14 maja 2028 r. Żeby zrezygnować z listy, wystarczy jeden mail. Odczyt dostaniesz także bez niej.', 'You tick on it what has happened. It takes a few minutes, and you don\'t have to answer. The list serves only to check how often a horoscope is right. If you ask for it, we keep your address, the data from this form, the reading and your opinion on it longer: until 31 December 2029, not 14 May 2028. One e-mail is enough to stop the list. You get the reading without it too.') },
+      once: T('Wyślij ten formularz tylko raz. Późniejszy nie poprawi ani nie zastąpi pierwszego, a jeśli wycofasz się już po podliczeniu wyników, zostaną one bez zmian.', 'Send this form only once. A later one can\'t correct or replace it, and if you withdraw after a count, that count stays as it is.') }
+  ] },
+  outcome: { letter: 'R', name: T('Jak się skończyło', 'How it ended'), steps: [
+    { title: T('Jak się skończyło?', 'How did it end?'), strong: true,
+      lede: T('Zaznacz, co się naprawdę stało, także jeśli odczyt mówił co innego.', 'Mark what really happened, even if the reading said otherwise.'),
+      fields: [].concat([
+        { id: 'code', type: 'code', letter: 'Q', label: T('Kod Twojego pytania', 'The code of your question') },
+        { id: 'asked_way', type: 'pick', col: true, first: 'yesno', when: function (v) { return !askedHere(v) && (v.nocode || bare(v)); }, label: T('Jaki to był rodzaj pytania?', 'Which kind of question was it?'), options: WAYS.map(function (w) { return [w[0], w[1]]; }) },
+        { id: 'sought', type: 'pick', when: function (v) { return !askedHere(v) && told(v) === 'where' && !!(v.nocode || askCode(v)); }, redo: ['code', 'asked_way'], label: T('Co się zgubiło albo kto zaginął?', 'What or who was missing?'), options: SOUGHT },
+        { id: 'early', type: 'early', when: function (v) { return !!askedHere(v) && before(v) === 'wait'; }, redo: ['code', 'already'] },
+        { id: 'date_passed', type: 'pick', col: true, when: function (v) { return !askedHere(v) && !!(v.nocode || askCode(v)); }, redo: ['code', 'asked_way'], only: function (v, o) { return o !== 'settled' || told(v) !== 'direction'; }, label: T('Czy data podana przy pytaniu już minęła?', 'Has the date given with the question passed?'), options: [['passed', T('tak, minęła', 'yes, it has')], ['settled', T('nie, ale sprawa już się rozstrzygnęła', 'no, but the matter is already settled')], ['waiting', T('nie i sprawa jeszcze trwa', 'no, and the matter is still open')], ['unsure', T('nie pamiętam daty', 'I don\'t remember the date')]], hint: function (v) { return v.date_passed === 'waiting' ? X.earlyNo : null; } },
+        { id: 'outcome', type: 'pick', col: true, when: mayTell, redo: ['code', 'already', 'date_passed', 'asked_way'], only: function (v, o) { return o !== 'open' || before(v) !== 'yes'; }, label: function (v) { return { yesno: askedHere(v) ? T('Czy to się stało?', 'Did what you meant by “yes” happen?') : T('Czy stało się to, co miało oznaczać „tak”?', 'Did what you meant by “yes” happen?'), direction: T('Jak było w porównaniu z dniem pytania?', 'How was it, compared with the day you asked?'), which: T('Co z tego wyszło?', 'Which of them was it?'), where: T('Czy udało się znaleźć?', 'Was it found?') }[told(v)]; }, help: function (v) { var w = told(v), m = askedHere(v);
+          if (w === 'direction') return m ? T('Chodzi o dzień {d}, a nie o dziś.'.replace('{d}', dateIn('pl', m.deadline)), 'This is about {d}, not about today.'.replace('{d}', dateIn('en', m.deadline))) : T('Chodzi o podany wtedy dzień, a nie o dziś.', 'This is about the day you gave as the date, not about today.');
+          if (w === 'where') return before(v) === 'yes' ? T('Termin jeszcze nie minął, więc zaznacz „nie” tylko wtedy, gdy już na pewno się nie znajdzie.', 'Your date hasn\'t passed yet, so choose “no” only if it can\'t be found any more.') : null;
+          if (w === 'which') return before(v) === 'yes' ? null : T('Sprawa się przeciąga? Zaznacz „jeszcze nie wiadomo” i wróć tu, gdy się skończy.', '“Not known yet” if it drags on: come back here once it\'s over.');
+          return before(v) === 'yes' ? T('Termin jeszcze nie minął, więc zaznacz „nie” tylko wtedy, gdy to już na pewno się nie stanie. Jeśli stało się to tylko w części, zaznacz „częściowo”.', 'Your date hasn\'t passed yet, so choose “no” only if it can\'t happen any more. “Partly” if only some of it did.')
+          : T('Zaznacz „częściowo”, gdy stało się to tylko w części, np. przyszła połowa pieniędzy. Sprawa się przeciąga? Wybierz „jeszcze nie wiadomo” i wróć tu, gdy się skończy.', '“Partly” if only some of it did, e.g. part of the money came. “Not known yet” if it drags on: come back here once it\'s over.'); }, options: function (v) { var w = told(v), m = askedHere(v), open = ['open', T('jeszcze nie wiadomo', 'not known yet')];
+          if (w === 'direction') return MOVES.concat([['cant_tell', T('nie umiem ocenić', 'I can\'t tell')]]);
+          if (w === 'where') return [['found', T('tak', 'yes')], ['found_private', T('tak, ale wolę nie mówić gdzie', 'yes, but I\'d rather not say where')], ['not_found', T('nie', 'no')]];
+          if (w === 'which') return (m ? listed(m.options) : [['named', T('jedna z podanych wtedy możliwości', 'one of the outcomes I listed then')], ['else', ELSE]]).concat([open]);
+          return [['yes', T('tak', 'yes')], ['partly', T('częściowo', 'partly')], ['no', function (v) { return before(v) === 'no' ? T('nie', 'no') : T('nie i już na pewno się nie stanie', 'no, and it can\'t happen any more'); }], open]; } },
+      ], spot('found', [T('W jakim kierunku od miejsca, w którym padło pytanie?', 'In which direction from where you asked?'), T('Północ jest u góry, jak na mapie. Możesz to sprawdzić na mapie w telefonie.', 'North is at the top, as on a map. The map on your phone can help.'), T('Jak daleko od tego miejsca?', 'How far from where you asked?'), null, T('Co to za miejsce?', 'What sort of place was it?'), T('Wybierz to, co najbardziej pasuje.', 'Choose what comes closest.')], wasFound, ['code', 'sought', 'asked_way']), [
+        { id: 'at_home', type: 'pick', redo: ['code', 'sought', 'asked_way'], when: function (v) { return wasFound(v) && sought(v) === 'thing'; }, label: T('Czy było to w domu właściciela tej rzeczy?', 'Was it in the home of the person who lost it?'), options: [['yes', T('tak', 'yes')], ['no', T('nie', 'no')], ['unsaid', T('wolę nie mówić', 'I\'d rather not say')]] },
+        { id: 'found_words', type: 'area', rows: 2, max: 200, opt: true, redo: ['code', 'sought', 'asked_way'], when: function (v) { return wasFound(v) && !!sought(v) && sought(v) !== 'person'; }, label: T('Gdzie dokładnie? Własnymi słowami', 'Where exactly? In your own words'), help: T('Np. „za pralką” albo „w piwnicy sąsiada”. Bez adresu.', 'E.g. “behind the washing machine” or “in a neighbour\'s cellar”. No address.') },
+        { id: 'outcome_words', type: 'area', rows: 2, max: 200, least: 2, when: function (v) { return over(v) && told(v) === 'which' && v.outcome === 'named'; }, label: T('Która? Napisz ją własnymi słowami.', 'Which one? Write it in your own words.'), help: T('Najlepiej tak, jak przy pytaniu.', 'Best as you wrote it with the question.') },
+        { id: 'well_true', type: 'pick', redo: ['code'], when: function (v) { return over(v) && told(v) === 'direction'; }, label: function (v) { var m = askedHere(v); return m ? T('Czy tego dnia było też tak: „' + m.went_well + '”?', 'Was this true on that day too: “' + m.went_well + '”?') : T('Czy stało się też to, co miało pokazać, że poszło dobrze?', 'Was what you described as “it went well” true on that day too?'); }, options: [['yes', T('tak', 'yes')], ['no', T('nie', 'no')], ['unsure', T('nie wiem', 'I don\'t know')]] },
+        { id: 'happened_on', type: 'date', loose: true, opt: true, label: T('Kiedy?', 'When?'), help: T('Dzień, w którym sprawa się wyjaśniła. Może być mniej więcej.', 'The day on which it was clear. A rough date is fine.'), when: function (v) { return over(v) && told(v) !== 'direction' && v.outcome !== 'not_found'; }, check: checkPast },
+        { id: 'decided_by', type: 'pick', label: T('Kto albo co głównie o tym zdecydowało?', 'Who or what mainly decided it?'), options: [['me', T('ja', 'I did')], ['someone', T('ktoś inny', 'somebody else')], ['office', T('firma lub urząd', 'a firm or office')], ['chance', T('przypadek albo okoliczności', 'chance or circumstances')]], when: overNotWhere },
+        { id: 'differently', type: 'area', max: 300, label: T('Co wyszło inaczej, niż można się było spodziewać?', 'What turned out differently from what you expected?'), help: T('Jedno lub dwa zdania. Jeśli nic, napisz „nic”.', 'One or two sentences. If nothing did, write “nothing”.'), when: overNotWhere },
+        { id: 'found_where', type: 'text', max: 200, opt: true, label: T('Tylko dla zgubionej rzeczy lub zwierzęcia: gdzie się znalazło?', 'Only for a lost thing or animal: where was it?'), help: T('W innych sprawach pomiń.', 'Skip this for anything else.'), when: function (v) { var m = askedHere(v); return over(v) && told(v) === 'yesno' && (!m || m.picked === 'found' || m.picked === 'animal'); } }
+      ]),
+      after: T('Bez imion innych osób. Zgoda dana przy pytaniu obejmuje też ten formularz.', 'No names of other people. The consent you gave with your question covers this form too.') },
+    /* only after the facts are locked: what the reading said never counts as an outcome */
+    { title: T('A odczyt?', 'And the reading?'),
+      lede: T('Wynik jest już zapisany. To, co napiszesz o odczycie, niczego w nim nie zmieni.', 'The outcome is saved and doesn\'t change here. What you say about the reading doesn\'t count as an outcome.'),
+      fields: [
+        { id: 'had_reading', type: 'pick', col: true, label: T('Czy udało Ci się przeczytać odczyt, zanim sprawa się skończyła?', 'Did you read your reading before you knew how it ended?'), options: [['before', T('tak', 'yes')], ['after', T('nie, odczyt przyszedł, gdy było już po wszystkim', 'no, it came when it was already over')], ['no', T('nie mam odczytu', 'I have no reading')]] },
+        { id: 'reading_fit', type: 'pick', when: function (v) { return v.had_reading === 'before' || v.had_reading === 'after'; }, label: T('Czy było tak, jak w odczycie?', 'Did it go as the reading said?'), options: [['yes', T('tak', 'yes')], ['partly', T('częściowo', 'partly')], ['no', T('nie', 'no')]] }
+      ] }
+  ] },
+  /* what somebody thinks of a reading from the birth data; only with a B- code, because the life events have to be locked before the reading is heard */
+  opinion: { letter: 'O', name: T('Opinia o odczycie', 'Opinion on a reading'), steps: [
+    { title: T('Co myślisz o odczycie?', 'What do you think of the reading?'),
+      lede: T('Chodzi o odczyt z Twojej daty urodzenia. Tu nie trzeba czekać.', 'This is about a reading from your date of birth. No need to wait here.'),
+      fields: [
+        { id: 'code', type: 'code', letter: 'B', label: T('Kod Twoich danych urodzenia', 'The code of your birth data'), help: T('Zaczyna się od B-. Znajdziesz go też w temacie maila z danymi urodzenia. Bez tego kodu nie możemy przyjąć opinii.', 'It starts with B-. It\'s also in the subject of the e-mail that took your birth data. We can\'t take an opinion without this code.') },
+        { id: 'reading_month', type: 'date', monthly: true, label: T('Z kiedy jest odczyt?', 'When was the reading?'), help: T('Miesiąc i rok wystarczą.', 'Month and year are enough.'), check: checkPast },
+        { id: 'how_much_right', type: 'pick', col: true, label: T('Ile się w nim zgadzało?', 'How much of it was right?'), options: [['almost_all', T('prawie wszystko', 'almost all of it')], ['most', T('większość', 'most of it')], ['half', T('mniej więcej połowa', 'about half')], ['little', T('niewiele', 'little of it')], ['almost_nothing', T('prawie nic', 'almost nothing')]] },
+        { id: 'fitted_best', type: 'area', rows: 2, max: 300, opt: true, label: T('Co pasowało najlepiej?', 'What fitted best?') },
+        { id: 'was_wrong', type: 'area', rows: 2, max: 300, opt: true, label: T('Co się nie zgadzało?', 'What was wrong?') }
+      ],
+      after: T('Bez imion innych osób. Zgoda dana przy danych urodzenia obejmuje też ten formularz.', 'No names of other people. The consent you gave with your birth data covers this form too.') }
+  ] }
+};
+/* asked about the reading: once the matter is over, and not where no reading is sent */
+function asksReading(v) { var m = askedHere(v); return mayTell(v) && !!v.outcome && v.outcome !== 'open' && !(m && unread(m)) && !(told(v) === 'where' && sought(v) === 'person'); }
+function wasFound(v) { return over(v) && told(v) === 'where' && v.outcome === 'found'; }
+function overNotWhere(v) { return over(v) && told(v) !== 'where'; }
+/* with the topic missing the other ways also ask whether it is a person or an animal: a person gets no reading */
+var MISSING = [['person-found', T('Zaginiona osoba', 'A missing person')], ['animal', T('Zaginione zwierzę', 'A missing animal')]];
+/* the other ways ask for the topic only, and whom it is about, except where that is plain */
+function kindOf(v) { if (way(v) === 'where') { var so = SOUGHT_AS[v.sought]; return so ? KINDS.filter(function (x) { return x[0] === so[0]; })[0][2].filter(function (x) { return x[0] === so[1]; })[0] : null; }
+  if (way(v) !== 'yesno') { var g = KINDS.filter(function (x) { return x[0] === v.topic; })[0]; if (g && g[0] === 'missing') return MISSING.filter(function (x) { return x[0] === v.picked; })[0] || null; return g ? [g[0], g[1], ['intimate', 'politics'].indexOf(g[0]) < 0 && 'any'] : null; }
+  for (var i = 0; i < KINDS.length; i++) for (var j = 0; j < KINDS[i][2].length; j++) if (KINDS[i][2][j][0] === v.picked) return KINDS[i][2][j]; return null; }
+function over(v) { return mayTell(v) && v.outcome && v.outcome !== 'open' && v.outcome !== 'cant_tell'; }
+/* a question may be reported once its date has passed, or earlier if the person says that the matter is settled.
+   before(v): 'no' the date has passed, 'yes' settled before the date, 'unknown' the person doesn't remember the date, 'wait' too early, '' not said yet */
+function passed(d) { return dayOnly(new Date()) > new Date(d + 'T12:00'); }
+function askedHere(v) { return v.nocode ? null : known(v.code); }
+function before(v) {
+  var m = askedHere(v); if (m) return passed(m.deadline) ? 'no' : v.already === m.code ? 'yes' : 'wait';
+  return v.nocode || askCode(v) ? { passed: 'no', settled: 'yes', unsure: 'unknown', waiting: 'wait' }[v.date_passed] || '' : '';
+}
+function mayTell(v) { return ['no', 'yes', 'unknown'].indexOf(before(v)) >= 0; }
+function tidyAsk(s) { return tidyCode(s, 'Q') || tidyCode(s, 'D') || tidyCode(s, 'W') || tidyCode(s, 'G'); }
+/* a code without its letter doesn't say which way was asked: then the page asks */
+function bare(v) { return String(v.code || '').replace(/[^A-Za-z0-9]/g, '').length === 6 && !!tidyAsk(v.code); }
+function letterOf(w) { return WAYS.filter(function (x) { return x[0] === w; })[0][2]; }
+function askCode(v) { var c = tidyAsk(v.code), m = c && known(v.code); return m ? m.code : c && bare(v) ? letterOf(v.asked_way || 'yesno') + c.slice(1) : c; }
+/* the way of the question whose outcome is being told */
+function told(v) { var m = askedHere(v); if (m) return m.way || 'yesno'; var c = askCode(v); return v.nocode || bare(v) || !c ? v.asked_way || 'yesno' : WAYS.filter(function (x) { return x[2] === c[0]; })[0][0]; }
+function known(code) { var c = tidyAsk(code), b = bare({ code: code }); return S.mine.filter(function (m) { return m.form === 'question' && (b ? m.code.slice(1) === c.slice(1) : m.code === c); })[0]; }
+
+var PRIVACY = {
+  title: T('Dokąd trafiają Twoje odpowiedzi', 'Where your answers go'),
+  parts: [
+    [T('Kto prowadzi ten test?', 'Who runs this test?'),
+      SET.responsible
+      ? T('Ten test prowadzi {r}. Ta sama osoba odpowiada za Twoje dane. Możesz do niej napisać: {m}.', 'This test is run by {r}, who is also responsible for your data. You can write to {m}.')
+      : T('Ten test prowadzi osoba, od której masz ten link. Ta sama osoba odpowiada za Twoje dane. Możesz do niej napisać: {m}.', 'This test is run by the person who gave you this link. That person is also responsible for your data. You can write to {m}.'),
+      SET.responsible && SET.fullNameOnRequest ? T('Napisz na ten adres, a podamy Ci imię i nazwisko tej osoby.', 'Write to this address and you\'ll get that person\'s full name.') : null],
+    [T('Co o mnie wiecie?', 'What do you know about me?'),
+      T('To, co wpiszesz w formularzach. Jeśli napiszesz coś o zdrowiu, ciąży, wierze, poglądach albo życiu intymnym, to też zapiszemy.', 'What you fill in on the forms. If you write something about health, pregnancy, faith, political views or intimate life, we keep that too.'),
+      T('Zapisujemy, kiedy zadajesz pytanie: dzień, godzinę i strefę czasową. Zapisujemy też, ile trwało wypełnianie formularza, i losowy numer Twojej przeglądarki. Dzięki temu widzimy, kiedy dwa formularze wysłała ta sama osoba, a kiedy ktoś odpowiada dla żartu.', 'We record when you ask a question: the date, time and time zone. We also record how long filling in took and a random number for this browser. This shows us when two forms come from the same person and when somebody answers as a joke.'),
+      T('Gdy pytasz, gdzie coś jest, później zapisujemy, gdzie się znalazło. Będzie to kierunek, odległość, rodzaj miejsca i Twój krótki opis (jeśli go dodasz), bez adresu. O adres nie pytamy.', 'If you ask where something is, we later record where it was found. That means direction, distance, kind of place and your own short description (if you add one), without an address. We don\'t ask for the address.'),
+      T('Przy danych urodzenia możesz zamówić coroczną listę wydarzeń. Raz w roku przyślemy Ci wtedy krótki spis, a Ty zaznaczysz, co się wydarzyło. Te odpowiedzi też zapiszemy.', 'On the birth form you can ask for a yearly list of events. Once a year we then send you a short list, and you tick what has happened. We keep those answers too.')],
+    [T('Czego nie wpisywać?', 'What should I leave out?'),
+      T('O Twoje imię nie pytamy. Nie wpisuj też imion innych osób ani szczegółów, po których można kogoś rozpoznać. Osoby publiczne możesz wymienić, gdy pytasz o politykę.', 'We don\'t ask for your name. Please don\'t write other people\'s names either, or details by which someone could be recognised. You may name public persons when you ask about politics.')],
+    [T('Po co wam moje dane?', 'What do you need my data for?'),
+      T('Żeby przygotować odczyt i sprawdzić, jak często horoskop trafia. Do niczego innego ich nie używamy. Robimy to za Twoją wyraźną zgodą (art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO).', 'To prepare the reading and to check how often a horoscope is right. We use it for nothing else. We do this with your explicit consent (GDPR Art. 6(1)(a) and Art. 9(2)(a)).')],
+    [T('Kto zobaczy moje odpowiedzi?', 'Who will see my answers?'),
+      T('Strona sama niczego nie wysyła. Układa z Twoich odpowiedzi zaszyfrowaną wiadomość, a wysyłasz ją Ty.', 'This page doesn\'t send anything by itself. It turns your answers into an encrypted message, and you are the one who sends it.'),
+      T('Wiadomość otwiera na swoim komputerze osoba, która prowadzi ten test. Korzysta przy tym z usług zewnętrznej firmy informatycznej. Ta firma dostaje odszyfrowaną treść, a Twoje dane mogą przy tym trafić poza Europę.', 'The person who runs this test opens the message on their own computer. They use the services of an outside IT company for this. That company receives the decrypted text, and your data may go outside Europe.'),
+      T('Jeśli wyślesz wiadomość mailem, zostanie ona w naszej skrzynce. Zostanie tam też Twój adres i nazwa nadawcy, a w niej często Twoje nazwisko. Skrzynkę prowadzi Google (Gmail), a dostęp do niej ma też ta sama firma informatyczna.', 'If you send the message by e-mail, it stays in our mailbox. Your address and sender name stay there too, and the sender name often includes your surname. The mailbox is run by Google (Gmail), and the same IT company has access to it.'),
+      T('W zapiskach testu nie ma ani Twojego adresu, ani nazwy nadawcy.', 'The test\'s records contain neither your address nor your sender name.'),
+      T('Poza tą firmą informatyczną i Google nikomu niczego nie przekazujemy.', 'Apart from that IT company and Google, we pass nothing on to anyone.')],
+    [T('Po co wam mój adres mailowy?', 'What do you need my e-mail address for?'),
+      T('Na ten adres wysyłamy odczyt. Sprawdzamy też po nim, czy ktoś nie wysłał danych urodzenia dwa razy. Potrzebujemy go również, gdy prosisz o coś w sprawie swoich danych, na przykład o ich usunięcie.', 'We send the reading to this address. We also use it to see whether somebody has sent birth data twice. And we need it for requests about your data, such as deleting it.'),
+      T('Jeśli zamówisz coroczną listę wydarzeń, ona też przyjdzie na ten adres. Do niczego więcej go nie używamy.', 'If you ask for the yearly list of events, it comes to this address too. We don\'t use the address for anything else.'),
+      T('Wysyłasz wiadomość inaczej niż mailem? Odczyt dostaniesz tą samą drogą.', 'Sending your message some other way? The reading comes back the same way.')],
+    [T('Czym jest odczyt?', 'What is the reading?'),
+      T('Odczyt powstaje tradycyjną metodą, która jest w fazie testów. To nie porada: może być błędny, więc nie podejmuj na jego podstawie decyzji.', 'The reading comes from a traditional method that is still being tested. It is not advice: it may be wrong, so don\'t base decisions on it.'),
+      T('Przy pytaniach o zdrowie, ciążę i zaginioną osobę odczytu nie wysyłamy.', 'For questions about health, pregnancy or a missing person we don\'t send a reading.'),
+      READ.why],
+    [T('Jak przechowujecie moje odpowiedzi?', 'How do you keep my answers?'),
+      T('Twoje odpowiedzi zapisujemy pod kodem. Strona pokaże Ci ten kod po wypełnieniu formularza.', 'We keep your answers under a code. The page shows you this code once you have filled in the form.'),
+      T('W formularzu z danymi urodzenia pytamy też o wydarzenia z Twojego życia. Trzymamy je osobno od danych urodzenia i szyfrujemy drugim kluczem. Otwieramy je dopiero wtedy, gdy odczyty są już napisane.', 'The birth form also asks about events from your life. We keep these events apart from your birth data and lock them with a second key. We open them only once the readings are written down.')],
+    [T('Kiedy moje dane znikną?', 'When will my data be gone?'),
+      T('Twoich danych używamy najdłużej do 14 maja 2028 r. Potem usuniemy wiadomości i zapiski.', 'We use your data until 14 May 2028 at the latest. Then we delete messages and records.'),
+      T('Jest jeden wyjątek. Jeśli zamówisz coroczną listę wydarzeń, do 31 grudnia 2029 r. zachowamy Twój adres mailowy, formularz z danymi urodzenia, odczyt, opinię o nim i zaznaczenia na liście. Twoich pytań ten wyjątek nie obejmuje, usuniemy je po 14 maja 2028 r.', 'There is one exception. If you ask for the yearly list of events, we keep your e-mail address, the birth form, the reading, your opinion on it and what you tick on the list until 31 December 2029. This doesn\'t cover your questions: we delete them after 14 May 2028.'),
+      T('Gdy zrezygnujesz z listy, usuniemy wszystko po 14 maja 2028 r., tak jak bez niej. Jeśli ten dzień już minął, usuniemy wszystko najpóźniej w ciągu miesiąca od rezygnacji.', 'If you stop the list, we delete everything after 14 May 2028, just as without it. If that day has already passed, we delete everything within a month of your e-mail at the latest.')],
+    [T('Jak skasować moje dane wcześniej?', 'How do I get my data deleted sooner?'),
+      T('Zgodę możesz cofnąć w każdej chwili. Napisz na adres {m} słowo „usuń” i swój kod. Najpóźniej w ciągu miesiąca usuniemy Twoje odpowiedzi i wiadomości i wyślemy Ci potwierdzenie.', 'You can withdraw your consent at any time. Write “delete” and your code to {m}. Within a month at the latest we delete your answers and messages and send you a confirmation.'),
+      T('Nie masz już kodu? Napisz z tego samego adresu, z którego poszła Twoja wiadomość.', 'No longer have the code? Write from the address you sent your message from.'),
+      T('Chcesz zrezygnować tylko z corocznej listy? Napisz to w jednym mailu, to wystarczy.', 'Want to stop only the yearly list? One e-mail saying so is enough.'),
+      T('Możesz nas też poprosić o wgląd w swoje dane, o ich poprawienie albo przeniesienie. Możesz zażądać, żebyśmy ograniczyli ich używanie. Skargę możesz złożyć do Prezesa Urzędu Ochrony Danych Osobowych (UODO).', 'You can also ask to see, correct or transfer your data. You can ask us to restrict its use. You can complain to the Polish data protection office (UODO).')],
+    [T('Co zostaje w tej przeglądarce?', 'What stays in this browser?'),
+      T('Przeglądarka pamięta Twój kod, treść i datę pytania oraz zaszyfrowaną wiadomość, żeby Ci je potem przypomnieć. Pamięta też wybrany język i tryb, jasny albo ciemny.', 'The browser keeps your code, your question, its date and the encrypted message, to remind you of them later. It also keeps the language and the mode you chose, light or dark.'),
+      T('Dane urodzenia i wydarzenia z życia znikają z przeglądarki, gdy tylko wiadomość jest gotowa.', 'Your birth data and life events disappear from the browser as soon as the message is ready.'),
+      T('Przyciskiem poniżej skasujesz wszystko, co ta przeglądarka zapamiętała. Wiadomości już wysłanych do nas ten przycisk nie usunie.', 'The button below deletes everything this browser has kept. It doesn\'t delete messages you have already sent to us.')]
+  ]
+};
+
+/* topics we don't take: a gentle hint only, never a block */
+var TOUCHY = /(umr[zęe]|umar[łl]|zmar[łl]|śmierć|śmierci|smierc|zgon|samob[óo]j|wi[ęe]zieni|przest[ęe]p|morder|zab[óo]jstw|kradzie[żz]|z[łl]odziej|gie[łl]d|krypto|bitcoin|lotto|totolot|bukmach|hazard|kasyn|\bdie\b|\bdeath|suicid|\bprison|\bcrime|\bmurder|\btheft|\bthief|stock market|\bshares\b|crypto|lottery|gambl|casino|\bbet\b)/i;
+
+/* ---------- state ---------- */
+var KEY = 'liu-ren-test-1';
+var S = { lang: null, draft: { question: {}, birth: {}, outcome: {}, opinion: {} }, mine: [], words: 3 };
+try { var old = JSON.parse(localStorage.getItem(KEY)); if (old && old.draft) S = old; } catch (e) {}
+/* ticks set under an older wording of the consent don't count */
+if (S.words !== 4) { for (var dk in S.draft) delete S.draft[dk].ticks; S.words = 4; } S.draft.opinion = S.draft.opinion || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var want = (location.search.match(/[?&]lang=(pl|en)/) || [])[1];
+/* always Polish, until somebody presses the button; then this browser remembers it. ?lang=en opens English once. */
+S.lang = want || S.chosen || 'pl';
+var L = function () { return S.lang; };
+var t = function (o, r) { var s = typeof o === 'string' ? o : o[S.lang]; for (var k in r || {}) s = s.split('{' + k + '}').join(r[k]); return s.split('{m}').join(MAIL || (S.lang === 'pl' ? '[tu będzie adres]' : '[the address will be here]')).split('{r}').join(SET.responsible || ''); };
+var $app = document.getElementById('app'), flash = '';
+
+/* ---------- small helpers ---------- */
+function h(tag, a) {
+  var e = document.createElement(tag);
+  for (var k in a || {}) { var v = a[k]; if (v === null || v === undefined || v === false) continue;
+    if (k === 'on') for (var n in v) e.addEventListener(n, v[n]); else if (k === 'class') e.className = v; else if (k === 'value') e.value = v; else if (k === 'checked') e.checked = !!v; else e.setAttribute(k, v === true ? '' : v); }
+  for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+  return e;
+}
+function add(e, c) { if (c === null || c === undefined || c === false) return; if (Array.isArray(c)) c.forEach(function (x) { add(e, x); }); else e.appendChild(c.nodeType ? c : document.createTextNode(String(c))); }
+function zh(c, cls) { return h('i', { class: 'zh' + (cls ? ' ' + cls : ''), lang: 'zh-Hant', 'aria-hidden': 'true' }, c); }
+var p2 = function (n) { return String(n).padStart(2, '0'); };
+function iso(v) { if (!v || !v.y) return ''; return v.y + (v.m ? '-' + p2(v.m) + (v.d ? '-' + p2(v.d) : '') : ''); }
+function real(v) { var y = +v.y, m = +v.m, d = +v.d; if (!/^\d{4}$/.test(v.y || '')) return null; var x = new Date(y, m - 1, d, 12); return x.getFullYear() === y && x.getMonth() === m - 1 && x.getDate() === d ? x : null; }
+function dateIn(l, s) { var a = s.split('-'); return +a[2] + ' ' + MONTHS[l][+a[1] - 1] + ' ' + a[0]; }
+function longDate(s) { var a = s.split('-'); var mm = a[1] ? (a[2] ? MONTHS[L()][+a[1] - 1] : (L() === 'pl' ? MONTHN[+a[1] - 1] : MONTHS.en[+a[1] - 1])) : ''; return [a[2] ? +a[2] : '', mm, a[0]].filter(Boolean).join(' '); }
+function clock() { var d = new Date(); d.setSeconds(0, 0); var off = -d.getTimezoneOffset(), z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  return { asked_local: d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()), asked_utc: d.toISOString().slice(0, 16) + 'Z', tz: z, utc_offset_min: off }; }
+function when(local) { return longDate(local.slice(0, 10)) + ', ' + local.slice(11); }
+
+/* codes: five random characters and a check character, none that look alike */
+var ABC = '23456789ACDEFGHJKMNPQRTUVWXYZ';
+function checkChar(s) { var n = 0; for (var i = 0; i < s.length; i++) n = (n * 3 + ABC.indexOf(s[i]) + 1) % 29; return ABC[n]; }
+function newCode(letter) { var r = crypto.getRandomValues(new Uint32Array(5)), s = ''; for (var i = 0; i < 5; i++) s += ABC[r[i] % 29]; return letter + '-' + s + checkChar(s); }
+function tidyCode(s, letter) { s = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (s.length === 7 && s[0] === letter) s = s.slice(1); return s.length === 6 && s.split('').every(function (c) { return ABC.indexOf(c) >= 0; }) && checkChar(s.slice(0, 5)) === s[5] ? letter + '-' + s : ''; }
+
+/* ---------- checks ---------- */
+function dayOnly(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
+function checkDeadline(v, all) {
+  var d = real(v); if (!d) return X.badDate;
+  var from = all.asked_local ? new Date(all.asked_local.slice(0, 10) + 'T12:00') : dayOnly(new Date()), days = Math.round((d - from) / 864e5);
+  if (days < 0) return T('Ta data już minęła.', 'That date has already passed.');
+  if (!days && way(all) === 'direction') return T('Wybierz późniejszy dzień niż dziś.', 'Choose a day later than today.');
+  if (days > 60) return T('To więcej niż 60 dni. Wybierz wcześniejszą datę albo zadaj inne pytanie.', 'That is more than 60 days away. Choose an earlier date or another question.');
+}
+function checkBirth(v) {
+  var d = real(v), n = new Date(); if (!d || +v.y < 1900 || d > n) return X.badDate;
+  if (new Date(+v.y + 18, v.m - 1, +v.d) > n) return T('Formularz jest tylko dla osób, które mają ukończone 18 lat.', 'This form is only for people aged 18 or older.');
+}
+function checkPast(v) {
+  if (!/^\d{4}$/.test(v.y || '') || +v.y < 1900 || (v.d && !v.m) || (v.m && !real({ y: v.y, m: v.m, d: v.d || 1 }))) return X.badDate;
+  if (new Date(+v.y, (v.m || 1) - 1, +(v.d || 1)) > new Date()) return T('Ta data jeszcze nie nadeszła.', 'That date is in the future.');
+}
+
+/* ---------- the diviner's board (shi pan) ----------
+   Decoration only: it lies at rest, every sign over its own branch, so it is nobody's chart. The one thing that moves is the red seal on the present double hour.
+   South is at the top and north at the bottom, as on the old boards; the branches run clockwise, the mansions the other way; the signs stand with their feet outwards.
+   Order and places: Liu Ren Da Quan, vol. 2; Tai Bai Yin Jing, vol. 10; the bronze board in Montreal (tests/signs.json compares every sign). */
+var BOARD = {
+  branches: '子丑寅卯辰巳午未申酉戌亥', pinyin: 'zi chou yin mao chen si wu wei shen you xu hai'.split(' '),
+  months: '神后 大吉 功曹 太衝 天罡 太乙 勝光 小吉 傳送 從魁 河魁 登明'.split(' '),
+  stems: { 15: '癸', 75: '甲', 105: '乙', 165: '丙', 195: '丁', 255: '庚', 285: '辛', 345: '壬' }, corners: { 45: '艮', 135: '巽', 225: '坤', 315: '乾' },
+  mansions: '角亢氐房心尾箕斗牛女虛危室壁奎婁胃昴畢觜參井鬼柳星張翼軫',
+  dipper: [[59.6, 51.5], [79.9, 24.9], [44.4, -13.1], [18.4, -0.2], [-14.7, -13.7], [-42.3, -21.6], [-68.8, -54.9]] };
+function doubleHour(local) { return Math.floor(((+local.slice(11, 13) + 1) % 24) / 2); }
+function board() {
+  var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), now = doubleHour(clock().asked_local);
+  svg.setAttribute('viewBox', '-300 -300 600 600'); svg.setAttribute('class', 'board'); svg.setAttribute('data-hour', now); svg.setAttribute('lang', 'zh-Hant'); svg.setAttribute('aria-hidden', 'true');
+  function s(tag, a, txt) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; }
+  /* angles are counted from the bottom (north), clockwise */
+  function at(c, r) { var a = c * Math.PI / 180; return [(-r * Math.sin(a)).toFixed(2), (r * Math.cos(a)).toFixed(2)]; }
+  function ray(c, r1, r2) { var a = at(c, r1), b = at(c, r2); s('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], 'class': 'ln' }); }
+  function sign(c, r, txt, cls) { var p = at(c, r); return s('text', { transform: 'translate(' + p[0] + ' ' + p[1] + ') rotate(' + c + ')', 'class': cls }, txt); }
+  s('rect', { x: -297, y: -297, width: 594, height: 594, 'class': 'earth' }); s('rect', { x: -288, y: -288, width: 576, height: 576, 'class': 'ln' });
+  s('circle', { r: 280, 'class': 'ln' }); for (var c = 7.5; c < 360; c += 15) ray(c, 222, 280);
+  for (c in BOARD.corners) sign(+c, 346, BOARD.corners[c], 'gate'); for (c in BOARD.stems) sign(+c, 251, BOARD.stems[c], 'stem');
+  var p = at(now * 30, 251); s('rect', { x: -23, y: -23, width: 46, height: 46, rx: 3, transform: 'translate(' + p[0] + ' ' + p[1] + ') rotate(' + now * 30 + ')', 'class': 'hour' });
+  for (var i = 0; i < 12; i++) sign(i * 30, 251, BOARD.branches[i], 'branch' + (i === now ? ' on' : ''));
+  s('circle', { r: 222, 'class': 'heaven' }); s('circle', { r: 184, 'class': 'ln' }); s('circle', { r: 134, 'class': 'ln' });
+  for (i = 0; i < 28; i++) { var m = (10 - i) * 360 / 28; ray(m + 180 / 28, 184, 222); sign(m, 203, BOARD.mansions[i], 'mansion'); }
+  for (i = 0; i < 12; i++) { sign(i * 30, 151, BOARD.months[i][0], 'month'); sign(i * 30, 168, BOARD.months[i][1], 'month'); }
+  s('polyline', { points: BOARD.dipper.map(function (x) { return x.join(','); }).join(' '), 'class': 'path' }); BOARD.dipper.forEach(function (x) { s('circle', { cx: x[0], cy: x[1], r: 6, 'class': 'star' }); });
+  return svg;
+}
+function hourWords() { var n = doubleHour(clock().asked_local); return t(X.hour, { z: BOARD.branches[n], p: BOARD.pinyin[n], a: p2((n * 2 + 23) % 24) + ':00', b: p2(n * 2 + 1) + ':00' }); }
+
+/* ---------- locking: only the holder of the private key can open the message ---------- */
+var enc = new TextEncoder();
+function b64(u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/=+$/, ''); }
+function unb64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+function join() { var n = 0, a = [].slice.call(arguments); a.forEach(function (x) { n += x.length; }); var o = new Uint8Array(n); n = 0; a.forEach(function (x) { o.set(x, n); n += x.length; }); return o; }
+async function sealed(obj, pub, head) {
+  var C = crypto.subtle, raw = enc.encode(JSON.stringify(obj)), body = join(new Uint8Array([0]), raw);
+  if (window.CompressionStream) try { var z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); body = join(new Uint8Array([1]), z); } catch (e) {}
+  var theirs = await C.importKey('raw', unb64(pub), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  var pair = await C.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  var mine = new Uint8Array(await C.exportKey('raw', pair.publicKey));
+  var secret = await C.importKey('raw', await C.deriveBits({ name: 'ECDH', public: theirs }, pair.privateKey, 256), 'HKDF', false, ['deriveKey']);
+  var key = await C.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: mine, info: enc.encode('liu-ren-test-1') }, secret, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  return b64(join(mine, iv, new Uint8Array(await C.encrypt({ name: 'AES-GCM', iv: iv, additionalData: enc.encode(head) }, key, body))));
+}
+/* two locks with two keys: whoever opens the birth details still can't see the events */
+async function lock(o) {
+  if (o.events) { o.events_locked = EVID + '-' + await sealed({ v: 1, packet: o.packet, events: o.events }, EVKEY, 'LRT1-' + o.packet + '-' + EVID + '-events'); delete o.events; }
+  var head = 'LRT1-' + o.packet + '-' + KEYID; return head + '-' + await sealed(o, PUBKEY, head) + '-END';
+}
+function person() { if (!S.person) S.person = newCode('P').slice(2); return S.person; }
+function pack(kind) {
+  var v = S.draft[kind], letter = kind === 'question' ? letterOf(way(v)) : FORMS[kind].letter, code = newCode(letter), o = { v: 1, form: kind, packet: code, code: kind === 'outcome' ? askCode(v) : kind === 'opinion' ? (v.code || '') : code, person_code: person(), lang: L(), sent_utc: new Date().toISOString().slice(0, 16) + 'Z', filled_sec: Math.max(0, Math.round((Date.now() - (v.begun || Date.now())) / 1000)) };
+  var tx = function (k) { return String(v[k] || '').trim(); };
+  if (kind === 'question') { ['asked_local', 'asked_utc', 'tz', 'utc_offset_min'].forEach(function (k) { o[k] = v[k]; }); ['sent_place', 'question', 'picked', 'criterion', 'since', 'context', 'prior_reading'].forEach(function (k) { o[k] = tx(k); }); o.picked_whose = kindOf(v)[2] ? tx('picked_whose') : 'me'; o.context_answers = {}; ASKS.forEach(function (a) { if (asks(a, v)) o.context_answers[a[0]] = v['ask_' + a[0]] || (FACTS[a[0]] ? 'unsaid' : undefined); }); o.deadline = iso(v.deadline); o.consent = v.ticks;
+    if (way(v) === 'where') { o.way = 'where'; o.sought = v.sought; o.topic = SOUGHT_AS[v.sought][0]; o.asked_at = v.asked_at; o.since = ''; if (v.sought !== 'person') { o.item = tx('item'); o.last_seen_at = tx('last_seen_at'); } ['direction', 'distance', 'place'].forEach(function (k) { o['guess_' + k] = v['guess_' + k]; }); delete o.picked; delete o.criterion; }
+    else if (way(v) === 'yesno') o.own_estimate = v.own_estimate / 100;
+    else { o.way = way(v); o.topic = v.topic; o.own_guess = v.own_guess; if (v.topic !== 'missing') delete o.picked; delete o.criterion; if (o.way === 'which') { o.options = choices(v); o.hoped = v.hoped; } else { o.went_well = tx('went_well'); o.about = tx('about'); o.baseline = tx('baseline'); } } }
+  if (kind === 'birth') { o.sent = clock().asked_local.slice(0, 10); o.birth_date = iso(v.birth_date); o.consent = v.ticks; o.yearly_list = v.yearly ? 'yes' : 'no'; o.events = {}; ['birth_time', 'birth_place', 'sex'].forEach(function (k) { o[k] = tx(k); });
+    EVENTS.forEach(function (e) { var x = v.events[e[0]]; o.events[e[0]] = x.s === 'happened' ? [evIso(x.d), x.sure] : x.s; }); }
+  if (kind === 'opinion') { o.reading_month = iso({ y: v.reading_month.y, m: v.reading_month.m }); ['how_much_right', 'fitted_best', 'was_wrong'].forEach(function (k) { if (tx(k)) o[k] = tx(k); }); }
+  if (kind === 'outcome') { if (asksReading(v)) { o.had_reading = v.had_reading; if (v.had_reading !== 'no') o.reading_fit = v.reading_fit; } o.before_date = before(v); var tw = told(v); if (tw !== 'yesno') o.way = tw; if (over(v) && tw === 'which' && v.outcome === 'named') o.outcome_words = tx('outcome_words'); if (over(v) && tw === 'direction') o.well_true = v.well_true; if (tw === 'where') { o.sought = sought(v); if (wasFound(v)) ['found_direction', 'found_distance', 'found_place'].concat(o.sought === 'thing' ? ['at_home'] : [], o.sought === 'person' ? [] : ['found_words']).forEach(function (k) { if (tx(k)) o[k] = tx(k); }); } ['outcome', 'question_hint'].concat(overNotWhere(v) ? ['decided_by', 'differently'].concat(tw === 'yesno' ? ['found_where'] : []) : []).forEach(function (k) { if (tx(k)) o[k] = tx(k); }); if (over(v) && tw !== 'direction' && v.outcome !== 'not_found' && iso(v.happened_on)) o.happened_on = iso(v.happened_on); if (v.nocode) o.code = ''; else delete o.question_hint; }
+  return o;
+}
+
+/* ---------- fields ---------- */
+function field(fd, v, onchange) {
+  var id = 'f-' + fd.id, box, set = function (val) { v[fd.id] = val; save(); if (box.classList.contains('bad')) box.classList.replace('bad', 'was'); if (onchange) onchange(fd.id); };
+  var said = typeof fd.help === 'function' ? fd.help(v) : fd.help, err = h('p', { class: 'err', id: id + '-e', role: 'alert' }), helpId = said ? id + '-h' : null, frozen = fd.locks && v.asked_utc;
+  var lab = [fd.label ? t(labelOf(fd, v)) : '', fd.opt ? h('span', { class: 'optional' }, ' (' + t(X.optional) + ')') : null], help = said ? h('p', { class: 'help', id: helpId }, t(said)) : null;
+  var desc = [helpId, id + '-e'].filter(Boolean).join(' ');
+  if (fd.type === 'text' || fd.type === 'area' || fd.type === 'time') {
+    var echo = fd.type === 'time' ? h('p', { class: 'echo', 'aria-live': 'polite' }) : null, soft = fd.touchy ? h('p', { class: 'soft', hidden: true, role: 'status' }, t(X.touchy)) : null;
+    var tell = function (val) { if (echo) echo.textContent = val ? timeWords(val) : ''; if (soft) soft.hidden = !TOUCHY.test(val || ''); };
+    var count = fd.limit ? h('p', { class: 'count', role: 'status' }) : null, plain = tell; if (count) tell = function (val) { plain(val); var n = String(val || '').trim().length; count.textContent = n < 500 ? '' : n + ' / ' + fd.limit + (n > 700 ? '. ' + t(X.longer) : ''); };
+    var inp = h(fd.type === 'area' ? 'textarea' : 'input', { class: 'in', id: id, type: fd.type === 'area' ? null : fd.type, maxlength: fd.max, placeholder: fd.ph ? t(fd.ph) : null, 'aria-describedby': desc, autocomplete: 'off', disabled: !!frozen, rows: fd.type === 'area' ? fd.rows || 3 : null, value: v[fd.id] || '', on: { input: function () { set(inp.value); tell(inp.value); } } });
+    tell(v[fd.id]);
+    box = h('div', { class: 'f', 'data-f': fd.id }, h('label', { for: id }, lab), help, inp, count, echo, soft, err);
+  } else if (fd.type === 'pick') {
+    var group = null, hint = fd.hint ? h('p', { class: 'help', role: 'status', style: 'margin-top:9px' }) : null, remind = function () { if (hint) { var w = fd.hint(v); hint.textContent = w ? t(w) : ''; } }; remind();
+    box = h('fieldset', { class: 'f', 'data-f': fd.id }, h('legend', null, lab), help, h('div', { class: 'chips' + (fd.rose ? ' rose' : fd.col ? ' col' : fd.num ? ' num' : '') }, optionsOf(fd, v).map(function (o, i, list) {
+      if (fd.only && !fd.only(v, o[0])) return null;
+      var head = o[3] && o[3] !== group ? h('p', { class: 'grp' }, t(o[3])) : null; group = o[3];
+      return [head, fd.rose && o[0] === 'e' ? h('b', { class: 'mid' }, t(T('Ty', 'you'))) : null, h('label', { class: 'chip' }, h('input', { type: 'radio', name: id, value: o[0], checked: (v[fd.id] || fd.first) === o[0], on: { change: function () { set(o[0]); remind(); } } }), h('span', { class: o[2] ? 'two' : null }, t(typeof o[1] === 'function' ? o[1](v) : o[1]), o[2] ? h('small', null, t(o[2])) : null, o[4] ? h('small', { class: 'eg' }, t(o[4])) : null))]; })), hint, err);
+  } else if (fd.type === 'date') {
+    var cur = v[fd.id] || {}, d3 = dateBoxes(id, cur, function () { set(cur); lit(); }, !!fd.loose, desc, !!fd.monthly);
+    var ahead = function (n) { var d = v.asked_local ? new Date(v.asked_local.slice(0, 10) + 'T12:00') : dayOnly(new Date()); d.setDate(d.getDate() + n); return d; };
+    var late = fd.quick ? h('p', { class: 'help', role: 'status' }) : null;
+    var lit = function () { var now = real(cur); if (late) late.textContent = now && !unread(v) && soon(iso(cur), v.asked_local ? v.asked_local.slice(0, 10) : iso({ y: ahead(0).getFullYear(), m: ahead(0).getMonth() + 1, d: ahead(0).getDate() })) ? t(READ.soon) : ''; box.querySelectorAll('[data-days]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!now && +now === +ahead(+b.dataset.days))); }); };
+    box = h('fieldset', { class: 'f', 'data-f': fd.id }, h('legend', null, lab), help, fd.quick ? h('div', { class: 'chips' }, [[7, T('za tydzień', 'in a week')], [14, T('za 2 tygodnie', 'in 2 weeks')], [30, T('za miesiąc', 'in a month')], [60, T('za 60 dni', 'in 60 days')]].map(function (q) {
+      return h('button', { type: 'button', class: 'tap', 'data-days': q[0], on: { click: function () { var d = ahead(q[0]); cur.d = String(d.getDate()); cur.m = String(d.getMonth() + 1); cur.y = String(d.getFullYear()); d3.fill(); set(cur); lit(); } } }, t(q[1])); })) : null, d3, late, err); lit();
+  } else if (fd.type === 'options') {
+    var all4 = v.options = v.options || ['', '', '', ''];
+    box = h('fieldset', { class: 'f', 'data-f': fd.id }, h('legend', null, lab), help, [0, 1, 2, 3].map(function (i) { return h('input', { class: 'in one', id: id + '-' + (i + 1), type: 'text', maxlength: fd.max, autocomplete: 'off', 'aria-label': t(T('Możliwość', 'Outcome')) + ' ' + (i + 1), 'aria-describedby': desc, placeholder: (i + 1) + '. ' + t([T('np. przeprowadzka do miasta', 'e.g. we move to the city'), T('np. zostajemy, gdzie jesteśmy', 'e.g. we stay where we are'), X.optional, X.optional][i]), value: all4[i], on: { input: function () { all4[i] = this.value; set(all4); } } }); }), err);
+  } else if (fd.type === 'events') box = eventsField(fd, v, set, err);
+  else if (fd.type === 'code') box = codeField(fd, v, set, help, err, id);
+  else if (fd.type === 'early') box = earlyField(fd, v, err, onchange);
+  else if (fd.type === 'kind') box = kindField(fd, v, set, h('fieldset', { class: 'f', 'data-f': fd.id }, h('legend', null, lab), help), err, id);
+  return box;
+}
+function labelOf(fd, v) { return typeof fd.label === 'function' ? fd.label(v) : fd.label; }
+function optionsOf(fd, v) { return typeof fd.options === 'function' ? fd.options(v) : fd.options; }
+function timeWords(s) { var hh = +s.slice(0, 2), w = hh < 4 ? T('w nocy', 'at night') : hh < 9 ? T('rano', 'in the morning') : hh < 12 ? T('przed południem', 'before noon') : hh < 18 ? T('po południu', 'in the afternoon') : hh < 22 ? T('wieczorem', 'in the evening') : T('w nocy', 'at night');
+  var en12 = (hh % 12 || 12) + s.slice(2, 5) + (hh < 12 ? ' am' : ' pm'); return L() === 'pl' ? s.slice(0, 5) + ', ' + w.pl : en12 + ', ' + w.en; }
+function dateBoxes(id, cur, changed, loose, desc, noDay) {
+  var n = function (k, len, label) { var i = h('input', { class: 'in', id: id + '-' + k, type: 'text', inputmode: 'numeric', maxlength: len, autocomplete: 'off', 'aria-describedby': desc, value: cur[k] || '', on: { input: function () { cur[k] = i.value.replace(/\D/g, ''); if (i.value !== cur[k]) i.value = cur[k]; changed(); } } }); return [h('label', null, label, i), i]; };
+  var d = n('d', 2, t(X.day)), y = n('y', 4, t(X.year));
+  var m = h('select', { class: 'in', id: id + '-m', 'aria-describedby': desc, on: { change: function () { cur.m = m.value; changed(); } } }, h('option', { value: '' }, t(loose ? X.unknownM : X.choose)), MONTHN.map(function (x, i) { return h('option', { value: String(i + 1) }, L() === 'pl' ? x : MONTHS.en[i]); })); m.value = cur.m || '';
+  var ml = h('label', null, t(X.month), m), box = h('div', { class: noDay ? 'd3 my' : 'd3' }, noDay ? [ml, y[0]] : [d[0], ml, y[0]]);
+  box.fill = function () { d[1].value = cur.d || ''; y[1].value = cur.y || ''; m.value = cur.m || ''; };
+  return box;
+}
+function evIso(d) { return iso({ y: d.y, m: d.m === '0' ? '' : d.m }); }
+function eventsField(fd, v, set, err) {
+  var all = v.events = v.events || {}, rows = {}, box = h('div', { class: 'f', 'data-f': fd.id, style: 'margin-top:14px' });
+  function chips(list, on, tap) { return h('div', { class: 'chips' }, list.map(function (o) { return h('button', { type: 'button', class: 'tap', 'data-v': o[0], 'aria-pressed': String(on === o[0]), on: { click: function () { tap(o[0]); } } }, t(o[1])); })); }
+  function draw(e) {
+    var k = e[0], x = all[k] || {}, id = 'ev-' + k, row = rows[k], d = x.d; row.textContent = '';
+    add(row, [h('b', { id: id + '-l' }, t(e[1])), h('p', { class: 'help' }, t(e[2])), chips(STATES, x.s, function (s) {
+      if (s === x.s) return; all[k] = s === 'happened' ? { s: s, d: {} } : { s: s };
+      /* no first one means no last one either; it stays open to change */
+      var l = LAST[k]; if (l && s === 'never' && !all[l]) all[l] = { s: 'never', auto: true }; else if (l && s !== 'never' && all[l] && all[l].auto) delete all[l];
+      set(all); draw(e); if (l) draw(EVENTS.filter(function (z) { return z[0] === l; })[0]); (row.querySelector('select') || row.querySelector('[aria-pressed="true"]')).focus();
+    })]);
+    if (x.s !== 'happened') return;
+    var m = h('select', { class: 'in', id: id + '-m', on: { change: function () { d.m = m.value; set(all); } } }, h('option', { value: '' }, t(X.choose)), h('option', { value: '0' }, t(T('nie pamiętam miesiąca', 'don\'t remember the month'))), MONTHN.map(function (n, i) { return h('option', { value: String(i + 1) }, L() === 'pl' ? n : MONTHS.en[i]); })); m.value = d.m || '';
+    var y = h('input', { class: 'in', id: id + '-y', type: 'text', inputmode: 'numeric', maxlength: 4, autocomplete: 'off', value: d.y || '', on: { input: function () { d.y = y.value.replace(/\D/g, ''); if (y.value !== d.y) y.value = d.y; set(all); } } });
+    var sure = h('div'), ask = function () { sure.textContent = ''; add(sure, [h('p', { class: 'sure' }, t(T('Jak pewna jest ta data?', 'How sure is that date?'))), chips(SURE, x.sure, function (s) { x.sure = s; set(all); ask(); sure.querySelector('[aria-pressed="true"]').focus(); })]); }; ask();
+    add(row, [h('div', { class: 'd3' }, h('label', null, t(X.month), m), h('label', null, t(X.year), y)), sure]);
+  }
+  EVENTS.forEach(function (e) { rows[e[0]] = h('div', { class: 'ev', 'data-ev': e[0], role: 'group', 'aria-labelledby': 'ev-' + e[0] + '-l' }); add(box, rows[e[0]]); draw(e); });
+  add(box, err); return box;
+}
+/* what is still wrong with the nine events: [which one, why] */
+function eventProblem(v) {
+  var all = v.events || {}, b = bornYM(v), n = new Date(), Y = n.getFullYear(), M = n.getMonth() + 1;
+  for (var i = 0; i < EVENTS.length; i++) {
+    var k = EVENTS[i][0], x = all[k], d = x && x.d; if (!x) return [k, T('wybierz jedną odpowiedź. Może to być „pomijam”.', 'choose one answer. “Skip” is fine too.')];
+    if (x.s !== 'happened') continue;
+    if (!d.m) return [k, T('wybierz miesiąc albo „nie pamiętam miesiąca”.', 'choose the month or “don\'t remember the month”.')];
+    if (!/^\d{4}$/.test(d.y || '')) return [k, T('podaj rok (cztery cyfry).', 'give the year (four digits).')];
+    if (+d.y > Y || (+d.y === Y && +d.m > M)) return [k, T('ta data jeszcze nie nadeszła.', 'that date is in the future.')];
+    if ((d.y - b.y) * 12 + (+d.m ? d.m - b.m : 11) < 192) return [k, T('ta data jest sprzed Twoich 16. urodzin. Podaj pierwsze takie wydarzenie po nich albo zaznacz „nie było”.', 'that date is before your 16th birthday. Give the first such event after it, or choose “didn\'t happen”.')];
+    if (!x.sure) return [k, T('zaznacz, jak pewna jest ta data.', 'mark how sure that date is.')];
+  }
+  for (k in LAST) { var a = all[k], z = all[LAST[k]], both = a.s === 'happened' && z.s === 'happened';
+    if (a.s === 'never' && (z.s === 'happened' || z.s === 'forgot')) return [LAST[k], T('przy pierwszym jest „nie było”, a tutaj było. Popraw jedno z dwóch.', 'the first one says “didn\'t happen”, but this one did. Please correct one of the two.')];
+    if (both && (+z.d.y < +a.d.y || (z.d.y === a.d.y && +a.d.m && +z.d.m && +z.d.m < +a.d.m))) return [LAST[k], T('ta data jest wcześniejsza niż przy pierwszym. Popraw jedną z dwóch.', 'that date is earlier than the first one. Please correct one of the two.')];
+    if (both && k !== 'child1' && evIso(a.d) === evIso(z.d) && +a.d.m) return [LAST[k], T('to ta sama data co przy pierwszym. Jeśli zdarzyło się to tylko raz, zaznacz tutaj „nie było”.', 'that\'s the same date as the first one. If it was only once, choose “didn\'t happen” here.')]; }
+  return null;
+}
+/* topic first, then the sentence closest to the matter */
+function kindField(fd, v, set, box, err, id) {
+  var body = h('div'); add(box, [body, err]);
+  function draw() {
+    var g = KINDS.filter(function (x) { return x[0] === v.topic; })[0]; body.textContent = '';
+    if (!g) { add(body, h('div', { class: 'chips' }, KINDS.map(function (x) { return h('button', { type: 'button', class: 'tap', on: { click: function () { v.topic = x[0]; delete v.picked; delete v.picked_whose; set(undefined); draw(); body.querySelector('button').focus(); } } }, t(x[1])); }))); return; }
+    if (way(v) !== 'yesno' && g[0] !== 'missing') { add(body, [h('p', { class: 'topic' }, h('b', null, t(g[1])), h('button', { type: 'button', class: 'linkbtn', on: { click: function () { delete v.topic; delete v.picked_whose; set(undefined); draw(); } } }, t(T('zmień temat', 'change topic')))), g[3] ? h('p', { class: 'note line', role: 'status' }, t(g[3])) : null]); return; }
+    add(body, [h('p', { class: 'topic' }, h('b', null, t(g[1])), h('button', { type: 'button', class: 'linkbtn', on: { click: function () { delete v.topic; delete v.picked_whose; set(undefined); draw(); } } }, t(T('zmień temat', 'change topic')))), g[3] ? h('p', { class: 'note line', role: 'status' }, t(g[3])) : null,
+      h('div', { class: 'chips col' }, (way(v) === 'yesno' ? g[2] : MISSING).map(function (k) { return h('label', { class: 'chip' }, h('input', { type: 'radio', name: id, value: k[0], checked: v.picked === k[0], on: { change: function () { if (k[2] === 'other' && v.picked_whose === 'me') delete v.picked_whose; set(k[0]); } } }), h('span', null, t(k[1]))); }))]);
+  }
+  draw(); return box;
+}
+function codeField(fd, v, set, help, err, id) {
+  var ask = fd.letter === 'Q', qs = S.mine.filter(function (m) { return m.form === (ask ? 'question' : 'birth'); }), box = h('div', { class: 'f', 'data-f': 'code' });
+  function draw() {
+    box.textContent = '';
+    if (v.nocode) { add(box, [h('label', { for: id }, t(T('Jakie to było pytanie?', 'What was your question?'))), h('p', { class: 'help' }, t(T('Napisz je własnymi słowami i podaj, kiedy mniej więcej padło.', 'In your own words, and roughly when you asked it.'))),
+        h('textarea', { class: 'in', id: id, maxlength: 300, rows: 3, value: v.question_hint || '', on: { input: function () { v.question_hint = this.value; set(v.code); } } }), err,
+        h('button', { type: 'button', class: 'linkbtn', on: { click: function () { v.nocode = false; set(v.code); draw(); } } }, t(T('Jednak mam kod', 'I do have the code')))]); return; }
+    var info = h('div'), show = function () { info.textContent = ''; var m = ask && known(v.code); if (m) add(info, h('div', { class: 'note' }, h('p', null, m.label), h('p', { class: 'help' }, m.way === 'where' ? t(T('Pytanie zadane: ', 'Asked from: ')) + [t(ASKED_AT.filter(function (x) { return x[0] === m.asked_at; })[0][1]), m.sent_place, longDate(m.asked_local.slice(0, 10))].join(', ') : m.way === 'direction' ? t(T('W dniu pytania ', 'On the day you asked ')) + '(' + m.about + '): ' + m.baseline : m.way === 'which' ? t(T('Możliwości: ', 'Possible outcomes: ')) + m.options.join(' / ') : t(T('„Tak” znaczyło: ', '“Yes” was supposed to mean: ')) + m.criterion))); };
+    var still = qs.filter(function (q) { return !q.settled; }); if (!v.code && !v.other && still.length === 1) { v.code = still[0].code; save(); }
+    var eg = fd.letter + '-7KMPX4', i = h('input', { class: 'in', id: id, type: 'text', maxlength: 12, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: T('np. ' + eg, 'e.g. ' + eg)[L()], 'aria-describedby': (help ? id + '-h ' : '') + id + '-e', value: v.code || '', on: { input: function () { set(i.value); show(); } } });
+    add(box, [h('label', { for: id }, t(fd.label)), help, qs.length > 1 ? h('div', { class: 'chips col', style: 'margin-bottom:4px' }, qs.map(function (q) { return h('button', { type: 'button', class: 'tap', on: { click: function () { i.value = q.code; set(q.code); show(); } } }, q.label || q.code); })) : null, i, err, info,
+      ask ? h('button', { type: 'button', class: 'linkbtn', on: { click: function () { v.nocode = true; set(v.code); draw(); box.querySelector('textarea').focus(); } } }, t(T('Nie mam już kodu', 'I no longer have the code'))) : null]); show();
+  }
+  draw(); return box;
+}
+/* too early: the date, a reminder, and one way on for a matter that is already settled */
+function earlyField(fd, v, err, onchange) {
+  var box = h('div', { class: 'f', 'data-f': fd.id }), m = askedHere(v); add(box, err); if (!m) return box;
+  add(box, h('div', { class: 'note back' }, h('h2', null, t(X.early)), h('p', { style: 'margin-top:6px' }, t(X.earlyP, { d: longDate(m.deadline) })), reminder(m),
+    m.way === 'direction' ? null : h('button', { type: 'button', class: 'linkbtn', on: { click: function () { v.already = m.code; save(); onchange('already'); var f = document.querySelector('[data-f="outcome"] input'); if (f) f.focus(); } } }, t(m.way === 'where' ? X.foundIt : X.already))));
+  return box;
+}
+function reminder(m) {
+  var st = h('p', { class: 'status', role: 'status' });
+  return [h('div', { class: 'go' }, h('button', { type: 'button', class: 'btn', on: { click: function () { download('liu-ren-' + m.code + '.ics', ics(m), 'text/calendar;charset=utf-8'); st.textContent = t(X.calOk, { d: longDate(dayAfter(m.deadline, 1)) }); } } }, t(X.cal))), st];
+}
+function dayAfter(d, n) { var a = d.split('-'), x = new Date(+a[0], a[1] - 1, +a[2] + n, 12); return x.getFullYear() + '-' + p2(x.getMonth() + 1) + '-' + p2(x.getDate()); }
+function problem(fd, v) {
+  if (fd.when && !fd.when(v)) return null; var x = v[fd.id]; if (fd.type === 'early') return X.early;
+  if (fd.type === 'code') { if (v.nocode) return String(v.question_hint || '').trim() ? null : X.need; if (!String(x || '').trim()) return X.need; var c = fd.letter === 'Q' ? askCode(v) : tidyCode(x, fd.letter); if (!c && (fd.letter === 'Q' ? tidyCode(x, 'B') : tidyAsk(x))) return fd.letter === 'Q' ? T('To kod danych urodzenia. Tu potrzebny jest kod pytania, zaczyna się od Q-, D-, W- albo G-.', 'That\'s the code of birth data. Here you need the code of a question, it starts with Q-, D-, W- or G-.') : T('To kod pytania. Tu potrzebny jest kod danych urodzenia, zaczyna się od B-.', 'That\'s the code of a question. Here you need the code of your birth data, it starts with B-.'); if (!c) return T('W tym kodzie jest pomyłka. Sprawdź go znak po znaku.', 'There is a mistake in this code. Check it character by character.'); if (fd.letter !== 'Q' || !bare(v)) v.code = c; return null; }
+  if (fd.type === 'events') { var w = eventProblem(v), e = w && EVENTS.filter(function (z) { return z[0] === w[0]; })[0]; fd.at = w && w[0]; return w ? T(e[1].pl + ': ' + w[1].pl, e[1].en + ': ' + w[1].en) : null; }
+  if (fd.type === 'kind') return kindOf(v) ? null : v.topic && way(v) !== 'yesno' ? T('Wybierz: osoba czy zwierzę.', 'Please choose: a person or an animal.') : v.topic ? T('Wybierz zdanie najbliższe Twojej sprawie.', 'Please pick the sentence closest to your matter.') : T('Wybierz temat.', 'Please pick a topic.');
+  if (fd.stop && fd.stop.when(v)) return fd.stop.text;
+  if (fd.type === 'options') { var c4 = choices(v), low = c4.map(function (s) { return s.toLowerCase(); }); return c4.length < 2 ? T('Podaj co najmniej dwie możliwości.', 'Please give at least two outcomes.') : low.some(function (s, i) { return low.indexOf(s) !== i; }) ? T('Dwie możliwości są takie same.', 'Two of the outcomes are the same.') : low.some(function (s) { return /^(co[śs] innego|something else)[.!]?$/.test(s); }) ? T('„Coś innego” już jest na liście. Podaj inną możliwość.', 'We add “something else” ourselves. Give another outcome here.') : null; }
+  if (fd.type === 'pick') { x = x || fd.first; return (!x || !optionsOf(fd, v).some(function (o) { return o[0] === x; }) || (fd.only && !fd.only(v, x))) && !fd.opt ? X.needPick : null; }
+  if (fd.type === 'date') { if (fd.opt && (!x || (!x.y && !x.m && !x.d))) return null; if (!x || !x.y || (!fd.loose && ((!x.d && !fd.monthly) || !x.m))) return fd.loose ? T('Podaj przynajmniej rok.', 'Please give at least the year.') : fd.monthly ? T('Podaj miesiąc i rok (cztery cyfry).', 'Please give the month and year (four digits).') : T('Podaj dzień, miesiąc i rok (cztery cyfry).', 'Please give the day, month and year (four digits).'); return fd.check ? fd.check(x, v) || null : null; }
+  x = String(x || '').trim(); if (fd.limit && x.length > fd.limit) return T('Tekst jest za długi o ' + (x.length - fd.limit) + ' zn. Skróć go, bo sami nic nie utniemy.', (x.length - fd.limit) + ' characters too many. Please shorten it; we never cut anything silently.'); return !x && !fd.opt ? X.need : fd.least && x.length < fd.least ? T('To zbyt krótkie.', 'That\'s too short.') : null;
+}
+function stepFields(st) { return (st.fields || []).concat(st.more ? st.more.fields : []); }
+/* the steps this person walks through, as numbers: one on which nothing would be asked (only possible once the topic is known) is left out and not counted */
+function walk(kind, v) { return FORMS[kind].steps.map(function (_, i) { return i + 1; }).filter(function (i) { var st = FORMS[kind].steps[i - 1]; return kind !== 'question' || i < 3 || st.review || !kindOf(v) || stepFields(st).some(function (fd) { return !fd.when || fd.when(v); }); }); }
+
+/* ---------- pages ---------- */
+function tabOf(kind) { return kind === 'opinion' ? 'outcome' : kind; }
+function shell(content, kind, first) {
+  var tabs = h('nav', { class: 'tabs', 'aria-label': t(T('Formularze', 'Forms')) }, X.tabs.map(function (x) { return h('a', { href: '#' + x[0] + (x[0] === 'outcome' ? '' : '/1'), 'aria-current': x[0] === tabOf(kind) ? 'page' : null }, zh(x[1]), t(x[2])); }));
+  return h('div', { class: 'wrap' }, first ? h('div', { class: 'band' }, board()) : null, h('div', { class: 'stage' }, h('div', { class: 'sheet' }, h('div', { class: 'in-frame' }, tabs, h('div', { class: 'form' }, content))),
+    h('aside', { class: 'side' }, h('figure', null, board(), h('figcaption', null, hourWords())))));
+}
+function trial() { return MAIL && PUBKEY && EVKEY ? null : h('div', { class: 'wrap' }, h('p', { class: 'trial' }, t(X.trial))); }
+function foot() { return h('footer', { class: 'wrap' }, h('div', { class: 'foot' }, h('a', { href: '#privacy' }, t(X.privacyLink)))); }
+/* what this browser still remembers: send again, tell how it ended, remove */
+function mine() {
+  return S.mine.length ? h('section', { class: 'mine' }, h('h2', null, t(X.mineH)), h('ul', null, S.mine.map(function (m) {
+    return h('li', null, h('span', { class: 'q' }, m.form === 'question' ? m.label : m.form === 'birth' ? t(X.mineBirth) : t(m.form === 'opinion' ? X.mineOpinion : X.mineOutcome) + ' ' + (m.about || '?')), m.form === 'question' && !m.settled ? h('b', { class: 'q due' }, due(m)) : null, h('span', { class: 'code' }, m.code), h('a', { href: '#done/' + m.code, class: 'linkbtn' }, t(X.mineSend)),
+      m.form === 'question' || m.form === 'birth' ? h('button', { type: 'button', class: 'linkbtn', on: { click: function () { fill(m.form === 'question' ? 'outcome' : 'opinion', { code: m.code }); } } }, t(m.form === 'question' ? X.mineOut : X.mineSay)) : null,
+      h('button', { type: 'button', class: 'linkbtn', on: { click: function () { if (confirm(t(X.confirmDel))) { S.mine = S.mine.filter(function (x) { return x !== m; }); save(); render(); } } } }, t(X.mineDel))); }))) : null;
+}
+function due(m) { return t(passed(m.deadline) ? X.duePast : X.due, { d: longDate(m.deadline) }); }
+function fill(kind, draft) { S.draft[kind] = draft; save(); location.hash = '#' + kind + '/1'; }
+/* the third tab: two ways, each with when to come */
+function pageBack() {
+  var qs = S.mine.filter(function (m) { return m.form === 'question' && !m.settled; }), tap = function (cls, words, go) { return h('button', { type: 'button', class: cls, on: { click: go } }, t(words)); };
+  var ways = [h('section', { class: 'way', 'data-way': 'question' }, h('h2', null, t(X.wayQ)), h('p', null, t(X.wayQP)),
+      qs.length ? h('ul', null, qs.map(function (m) { var d = passed(m.deadline); return h('li', { class: 'note' }, h('p', null, m.label), h('b', { class: 'due' }, due(m)), !d && m.way === 'direction' ? null : h('div', null, tap(d ? 'btn' : 'linkbtn', d ? X.mineOut : m.way === 'where' ? X.foundIt : X.already, function () { fill('outcome', d ? { code: m.code } : { code: m.code, already: m.code }); }))); })) : null,
+      h('div', { class: 'go' }, tap(qs.length ? 'linkbtn' : 'btn', X.byCode, function () { fill('outcome', { other: true }); }))),
+    h('section', { class: 'way', 'data-way': 'birth' }, h('h2', null, t(X.wayB)), h('p', null, t(X.wayBP)), h('div', { class: 'go' }, tap('btn', X.mineSay, function () { fill('opinion', {}); })))];
+  /* who gave birth data only finds them first */
+  if (!S.mine.some(function (m) { return m.form === 'question'; }) && S.mine.some(function (m) { return m.form === 'birth'; })) ways.reverse();
+  return [shell([h('div', { class: 'where' }, h('span', null, t(X.tabs[2][3]))), h('h1', { tabindex: '-1' }, t(X.waysH)), ways], 'outcome', true), foot()];
+}
+
+function show(fd, v) {
+  var x = v[fd.id]; if (fd.type === 'date') return longDate(iso(fd.monthly ? { y: x.y, m: x.m } : x)); if (fd.num) return x + '%'; if (fd.type === 'kind') return t(kindOf(v)[1]);
+  if (fd.type === 'pick') return t(optionsOf(fd, v).filter(function (o) { return o[0] === x; })[0][1]); if (fd.type === 'options') return listed(choices(v)).map(function (o) { return t(o[1]); }).join(' / '); if (fd.type === 'time') return timeWords(x);
+  return x;
+}
+function pageForm(kind, n) {
+  var F = FORMS[kind], v = S.draft[kind], on = walk(kind, v), at = on.indexOf(n), total = kind === 'outcome' ? 1 : on.length, isLast = function () { return kind === 'outcome' ? n === 2 || !asksReading(v) : n === F.steps.length; }, st = F.steps[n - 1], asked = kind === 'question' && v.asked_utc ? v : null, tab = X.tabs.filter(function (x) { return x[0] === tabOf(kind); })[0], own = function (x) { return typeof x === 'function' ? x(v) : x; }, msg = h('p', { class: 'err', role: 'alert' });
+  if (!v.begun) { v.begun = Date.now(); save(); }
+  var kids = [h('div', { class: 'where' }, h('span', null, total > 1 ? t(X.step) + ' ' + (at + 1) + ' ' + t(X.of) + ' ' + total : t(tab[3])), n > 1 ? kind === 'outcome' ? null : h('a', { class: 'linkbtn', href: '#' + kind + '/' + on[at - 1] }, t(X.back)) : total > 1 ? h('span', null, t(tab[3])) : h('a', { class: 'linkbtn', href: '#outcome' }, t(X.back)))];
+  if (total > 1) kids.push(h('div', { class: 'bar', 'aria-hidden': 'true' }, on.map(function (_, i) { return h('i', { class: i <= at ? 'on' : '' }); })));
+  if (asked) kids.push(h('div', { class: 'stamp' + (n === 2 ? ' fresh' : '') }, zh(BOARD.branches[doubleHour(v.asked_local)]), h('div', null, h('b', null, t(X.stampH)), h('span', null, when(v.asked_local) + ', ' + v.sent_place))));
+  kids.push(h('h1', { tabindex: '-1' }, t(own(st.title))), st.lede ? h('p', { class: st.strong ? 'lede strong' : 'lede' }, t(own(st.lede))) : null, kind === 'question' && n === 1 ? h('p', { class: 'lede', id: 'reading' }, t(READ.first)) : null);
+  if (X.how3[kind] && n === 1) kids.push(h('details', { class: 'how' }, h('summary', null, t(X.howH)), h('ol', null, X.how.concat([X.how3[kind]], kind === 'question' && READ.why ? [READ.why] : []).map(function (x) { return h('li', null, t(x)); }))));
+  var openQ = kind === 'question' && n === 1 && !asked && S.mine.filter(function (m) { return m.form === 'question' && !m.settled; });
+  if (openQ && openQ.length) kids.push(h('div', { class: 'note' }, h('p', null, t(openQ.length > 1 ? X.openQs : X.openQ)), openQ.map(function (m) { return h('p', null, h('span', { class: 'whole' }, m.code), ': ', h('b', null, due(m))); }), h('a', { class: 'linkbtn', href: '#outcome' }, t(X.tabs[2][2]))));
+  var btn, boxes = {}, changed = function (id) {
+    /* one person's consent says nothing about the next one's */
+    if (id === 'sought' && kind === 'question' && ((v.sought === 'person' && v.picked_whose === 'me') || v.sought === 'animal')) { delete v.picked_whose; save(); }
+    if (id === 'picked_whose' && v.ask_agreed) { delete v.ask_agreed; save(); }
+    /* another way to ask: the sentence, the person and the guess of the first one don't count for it */
+    if (id === 'way') { (v.way === 'where' ? ['topic'] : []).concat(['picked', 'picked_whose', 'own_estimate', 'own_guess', 'ask_agreed', 'sought']).forEach(function (k) { delete v[k]; }); save(); }
+    (st.fields || []).forEach(function (fd) { if (!boxes[fd.id]) return; if (fd.redo && fd.redo.indexOf(id) >= 0) { var nb = field(fd, v, changed); boxes[fd.id].replaceWith(nb); boxes[fd.id] = nb; } if (fd.when) boxes[fd.id].hidden = !fd.when(v); });
+    /* an answer with which the form ends: its note stays, what comes after it goes */
+    var ends = (st.fields || []).filter(function (fd) { return fd.stop; })[0], no = !!ends && !!boxes.stop && ends.stop.when(v);
+    if (boxes.stop) { boxes.stop.hidden = !no; st.fields.forEach(function (fd) { if (fd !== ends && fd.id.indexOf('ask_')) boxes[fd.id].hidden = no || (!!fd.when && !fd.when(v)); }); }
+    if (btn && kind === 'outcome') { btn.textContent = t(isLast() ? X.seal : X.next); lockNote.hidden = isLast(); }
+    if (btn) btn.parentNode.hidden = no || (kind === 'outcome' && before(v) === 'wait');
+  };
+  (st.fields || []).forEach(function (fd) { boxes[fd.id] = field(fd, v, changed); kids.push(boxes[fd.id]);
+    if (fd.stop) kids.push(boxes.stop = h('div', { class: 'note', role: 'status', hidden: true }, h('p', null, t(fd.stop.text)), h('button', { type: 'button', class: 'linkbtn', on: { click: function () { if (fd.stop.clear) { S.draft.question = {}; save(); } location.hash = '#question/1'; } } }, t(fd.stop.go)))); });
+  if (st.more) kids.push(h('details', null, h('summary', null, t(st.more.title)), h('div', null, st.more.fields.map(function (fd) { return (boxes[fd.id] = field(fd, v)); }))));
+  if (st.rules) kids.push(h('ul', { class: 'small' }, st.rules.map(function (x) { return h('li', null, t(x)); })));
+  if (st.after) kids.push(h('p', { class: 'help', style: 'margin-top:20px' }, t(st.after)));
+  if (st.review) {
+    v.ticks = v.ticks || [];
+    kids.push(h('dl', { class: 'sum' }, F.steps.slice(0, -1).map(function (s) { return stepFields(s).map(function (fd) { if (fd.type === 'events') return EVENTS.map(function (e) { var y = v.events[e[0]], of = function (list, k) { return t(list.filter(function (o) { return o[0] === k; })[0][1]); }; return h('div', null, h('dt', null, t(e[1])), h('dd', null, y.s === 'happened' ? longDate(evIso(y.d)) + ' (' + of(SURE, y.sure) + ')' : of(STATES, y.s))); }); return fd.quiet || v[fd.id] === undefined || v[fd.id] === '' || (fd.when && !fd.when(v)) ? null : h('div', null, h('dt', null, t(labelOf(fd, v))), h('dd', null, show(fd, v))); }); })));
+    boxes.ticks = h('fieldset', { class: 'f' }, h('legend', null, t(T('Zaznacz oba pola', 'Tick both boxes'))), h('div', { class: 'ticks' }, st.ticks.map(function (k) { return h('label', { class: 'tick1' }, h('input', { type: 'checkbox', checked: v.ticks.indexOf(k[0]) >= 0, on: { change: function () { v.ticks = v.ticks.filter(function (x) { return x !== k[0]; }); if (this.checked) v.ticks.push(k[0]); boxes.ticks.classList.remove('bad'); save(); } } }), h('span', null, t(k[1]))); })), h('p', { class: 'err', role: 'alert' }));
+    var wish = st.wish ? h('fieldset', { class: 'f', 'data-f': st.wish.id }, h('legend', null, t(st.wish.head), h('span', { class: 'optional' }, ' (' + t(X.optional) + ')')), h('div', { class: 'ticks' }, h('label', { class: 'tick1' }, h('input', { type: 'checkbox', checked: !!v[st.wish.id], 'aria-describedby': 'wish-help', on: { change: function () { v[st.wish.id] = this.checked; save(); } } }), h('span', null, t(st.wish.label)))), h('p', { class: 'help', id: 'wish-help' }, t(st.wish.help))) : null;
+    kids.push(boxes.ticks, h('p', { class: 'help', style: 'margin-top:12px' }, t(T('Zgodę możesz cofnąć w każdej chwili: napisz „usuń” i kod z następnego ekranu na adres {m}. Więcej: ', 'You can withdraw at any time: send “delete” and the code you\'ll get on the next screen to {m}. More: ')), h('a', { href: '#privacy' }, t(X.privacyLink)), '.'), wish, st.once ? h('p', { class: 'note', id: 'once' }, t(st.once)) : null);
+  }
+  function forward() {
+    var first = null, mark = function (box, m) { box.classList.remove('was'); box.classList.add('bad'); box.querySelector('.err').textContent = t(m); if (!first) first = box; };
+    stepFields(st).forEach(function (fd) { var m = problem(fd, v), at = null; if (m) { mark(boxes[fd.id], m); if (fd.type === 'events') { at = fd.at && boxes[fd.id].querySelector('[data-ev="' + fd.at + '"]'); var er = boxes[fd.id].querySelector('.err'); if (at) at.after(er); else boxes[fd.id].prepend(er); if (first === boxes[fd.id]) first = at || er; } } else boxes[fd.id].classList.remove('bad', 'was'); }); save();
+    if (st.review && v.ticks.length < st.ticks.length) mark(boxes.ticks, X.needAll);
+    if (first) { var d = first.closest('details'); if (d) d.open = true; first.scrollIntoView({ block: 'center' }); var i = first.querySelector('input,textarea,select,button') || first; if (first.matches('.err')) first.setAttribute('tabindex', '-1'); if (i) i.focus({ preventScroll: true }); return; }
+    if (kind === 'question' && n === 1 && !v.asked_utc) { var c = clock(); for (var k in c) v[k] = c[k]; save(); }
+    if (kind === 'outcome' && !isLast()) { v.locked = true; save(); location.replace('#outcome/2'); return; }
+    var next = kind !== 'outcome' && walk(kind, v).filter(function (i) { return i > n; })[0]; if (next) location.hash = '#' + kind + '/' + next; else seal();
+  }
+  function seal() {
+    if (!(window.crypto && crypto.subtle)) { msg.textContent = t(X.noCrypto); msg.style.display = 'block'; return; }
+    btn.disabled = true; btn.textContent = t(X.sealing); var o = pack(kind);
+    lock(o).then(function (token) {
+      S.mine = S.mine.concat([{ form: kind, code: o.packet, label: o.question || '', topic: v.topic || '', picked: o.picked || '', way: o.way || 'yesno', about: kind === 'outcome' || kind === 'opinion' ? o.code : o.about || null, baseline: o.baseline || '', went_well: o.went_well || '', options: o.options || [], sought: o.sought || '', asked_at: o.asked_at || '', sent_place: o.sent_place || '', asked_local: o.asked_local || '', open: o.outcome === 'open', criterion: o.criterion || '', deadline: o.deadline || '', yearly: o.yearly_list === 'yes', lang: L(), token: token }]);
+      if (kind === 'outcome' && o.outcome !== 'open') S.mine.forEach(function (m) { if (m.code === o.code) m.settled = true; });
+      S.draft[kind] = {}; save(); location.replace('#done/' + o.packet);
+    }).catch(function (e) { console.error(e); btn.disabled = false; btn.textContent = t(X.seal); msg.textContent = t(X.noCrypto); msg.style.display = 'block'; });
+  }
+  var isAsk = kind === 'question' && n === 1, label = isAsk && !asked ? T('Zadaję to pytanie teraz', 'This is my question now') : isLast() ? X.seal : X.next;
+  btn = h('button', { type: 'button', class: 'btn main', on: { click: forward } }, t(label));
+  if (isAsk && !asked) kids.push(h('p', { class: 'clock' }, t(X.nowIs) + ' ', h('span', { id: 'today' }, longDate(clock().asked_local.slice(0, 10))), h('b', { id: 'clock' }, ticking())));
+  var lockNote = kind === 'outcome' ? h('p', { class: 'help', style: 'margin-top:20px', hidden: true }, t(X.lockNote)) : null;
+  kids.push(lockNote, h('div', { class: 'go' }, btn)); changed();
+  if (isAsk && !asked) kids.push(h('p', { class: 'now' }, t(T('Liczy się chwila, w której naciśniesz ten przycisk, a nie otwarcie strony ani wysłanie maila.', 'What counts is the moment you press this button. Not when you opened the page, and not when you send the e-mail.'))));
+  if (isAsk && asked) kids.push(h('p', { class: 'now' }, t(X.lockedQ)), h('button', { type: 'button', class: 'linkbtn', on: { click: function () { if (confirm(t(X.anewAsk))) { S.draft.question = {}; save(); render(); } } } }, t(X.anew)));
+  kids.push(msg); if (n === 1 && tabOf(kind) !== 'outcome') kids.push(mine());
+  return [shell(kids, kind, n === 1), foot()];
+}
+function reach(kind, n) { var F = FORMS[kind], v = S.draft[kind]; if (kind === 'outcome') return v.locked ? 2 : 1; for (var i = 0; i < n - 1; i++) { if (stepFields(F.steps[i]).some(function (fd) { return problem(fd, v); }) || (kind === 'question' && !v.asked_utc)) return i + 1; } return n; }
+
+/* a code never breaks at its hyphen */
+function whole(s, code) { return s.split(code).map(function (x, i) { return i ? [h('span', { class: 'whole' }, code), x] : x; }); }
+function download(name, text, type) { var u = URL.createObjectURL(new Blob([text], { type: type })), a = h('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 8000); }
+function pageDone(code) {
+  var m = S.mine.filter(function (x) { return x.code === code; })[0]; if (!m) return null;
+  var text = t(X.msgLine, { c: code }) + '\n' + m.token, file = 'liu-ren-' + code + '.txt', st = h('p', { class: 'status', role: 'status' }), say = function (s, no) { st.textContent = s; st.classList.toggle('no', !!no); };
+  var area = h('textarea', { class: 'in msg', readonly: true, 'aria-label': t(X.seeMsg) }); area.value = text;
+  function copy() { var ok = function () { say(t(long ? X.longC : X.copied)); }, hand = function () { area.closest('details').open = true; area.focus(); area.select(); var k = false; try { k = document.execCommand('copy'); } catch (e) {} if (k) ok(); else say(t(X.cantCopy), true); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, hand); else hand(); }
+  function share() { navigator.share({ text: text }).then(function () { say(t(X.shared)); }, function (e) { if (e && e.name !== 'AbortError') copy(); }); }
+  var subject = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Liu Ren Test ' + code) + '&body=';
+  var can = !!navigator.share && matchMedia('(pointer: coarse)').matches, link = subject + encodeURIComponent(text.replace(/\n/g, '\r\n')), long = link.length >= 2000;
+  /* a link this long may be cut by phones and mail programs: then the text goes by copying, and the mail opens with its subject only */
+  if (long) link = subject + encodeURIComponent(t(X.longB) + '\r\n\r\n');
+  var ask = m.form === 'question', born = m.form === 'birth', tap = function (words, go) { return h('button', { type: 'button', class: 'btn', on: { click: go } }, t(words)); };
+  var send = h('li', null, h('h2', null, (ask || born ? '2. ' : '') + t(X.sendH)), h('p', null, t(X.sendP) + ' ', ask || born ? h('b', null, t(!ask ? X.aloneNone : unread(m) ? X.noReading : READ.last), ask && !unread(m) && soon(m.deadline, clock().asked_local.slice(0, 10)) ? ' ' + t(READ.soon) : '') : null), long ? [h('p', null, t(X.longP)), h('div', { class: 'go' }, h('button', { type: 'button', class: 'btn main', id: 'long-copy', on: { click: copy } }, t(X.long1))), st, h('div', { class: 'go' }, h('a', { class: 'btn', href: link }, t(X.long2))), h('p', { class: 'help' }, t(X.longM))]
+      : [h('div', { class: 'go' }, h('a', { class: 'btn main', href: link }, t(X.mail))), h('p', { class: 'help' }, t(X.mailP))],
+    h('details', null, h('summary', null, t(X.noMail)), h('div', null, h('p', null, t(X.chatP)), h('div', { class: 'go' }, tap(X.copy, copy), can ? tap(X.share, share) : null, tap(X.save, function () { download(file, text, 'text/plain;charset=utf-8'); say(t(X.saved, { f: file })); })), long ? null : st, h('p', null, t(X.seeP)), area)));
+  var last = ask ? h('li', { class: 'back' }, h('h2', null, t(X.backH)), h('p', { class: 'bigdate' }, longDate(m.deadline)), reminder(m), h('p', null, t(m.way === 'where' ? X.backPW : m.way === 'direction' ? X.backPD : X.backP)), h('p', null, whole(t(X.backC, { c: code }), code)))
+    : born ? h('li', null, h('h2', null, t(X.allH)), h('p', null, t(X.allP)), m.yearly ? h('p', null, t(X.allY)) : null, h('p', null, whole(t(X.allC, { c: code }), code))) : h('li', null, h('p', null, t(m.open ? X.thanksOpen : X.thanksO)), m.form === 'outcome' && !m.open && READ.told && !(known(m.about) && unread(known(m.about))) ? h('p', null, t(READ.told)) : null);
+  return [shell([h('h1', { tabindex: '-1' }, t(X.doneH)), h('p', { class: 'lede' }, t(X.doneL)), h('ol', { class: 'do' }, ask || born ? h('li', { class: 'ready' }, t(X.filled)) : null, send, last), h('div', { class: 'go' }, h('a', { class: 'linkbtn', href: '#' }, t(X.home)))], m.form, false), foot()];
+}
+/* the reminder comes on the day after the date, because only then the page takes the outcome without asking */
+function ics(m) { var day = function (n) { return dayAfter(m.deadline, n).replace(/-/g, ''); }, url = location.href.split('#')[0].split('?')[0] + (L() === 'en' ? '?lang=en' : '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Liu Ren Test//PL', 'BEGIN:VEVENT', 'UID:' + m.code + '@liu-ren-test', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + day(1), 'DTEND;VALUE=DATE:' + day(2), 'SUMMARY:' + t(X.icsSum, { c: m.code }), 'DESCRIPTION:' + url + '#outcome', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Liu Ren Test', 'TRIGGER:PT10H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n'); }
+function pagePrivacy() {
+  var st = h('p', { class: 'status', role: 'status' }, flash); flash = '';
+  return [shell([h('div', { class: 'where' }, h('span'), h('button', { type: 'button', class: 'linkbtn', on: { click: function () { if (history.length > 1) history.back(); else location.hash = '#'; } } }, t(X.back))), h('h1', { tabindex: '-1' }, t(PRIVACY.title)), h('div', { class: 'text' }, PRIVACY.parts.map(function (p) { return [h('h2', null, t(p[0]))].concat(p.slice(1).filter(Boolean).map(function (x) { return h('p', null, t(x)); })); })),
+    h('div', { class: 'go' }, h('button', { type: 'button', class: 'btn', on: { click: function () { if (confirm(t(X.wipe) + '?')) { S.draft = { question: {}, birth: {}, outcome: {}, opinion: {} }; S.mine = []; delete S.person; try { localStorage.removeItem(KEY); } catch (e) {} flash = t(X.wiped); render(true); } } } }, t(X.wipe))), st], null, false), foot()];
+}
+
+/* dark, until somebody presses the button; then this browser remembers it */
+function dress() {
+  var light = S.look === 'paper', b = document.getElementById('look'), word = t(light ? X.toDark : X.toLight);
+  if (light) document.documentElement.dataset.look = 'paper'; else delete document.documentElement.dataset.look;
+  document.querySelector('meta[name="color-scheme"]').content = light ? 'light' : 'dark'; document.querySelector('meta[name="theme-color"]').content = light ? '#e8dec9' : '#13100d';
+  b.querySelector('span').textContent = word; b.setAttribute('aria-label', word); b.title = word;
+}
+document.getElementById('look').addEventListener('click', function () { S.look = S.look === 'paper' ? 'ink' : 'paper'; save(); dress(); });
+
+/* ---------- routing ---------- */
+function render(keep) {
+  var r = location.hash.replace(/^#/, '').split('/'), page = null, y = scrollY;
+  document.documentElement.lang = L();
+  var lb = document.getElementById('lang'); lb.textContent = L() === 'pl' ? 'English' : 'Polski'; lb.lang = L() === 'pl' ? 'en' : 'pl'; document.getElementById('what').textContent = t(X.what); dress();
+  if (r[0] === 'outcome' && !r[1]) page = pageBack();
+  else if (FORMS[r[0]]) { var n = Math.min(Math.max(+r[1] || 1, 1), FORMS[r[0]].steps.length), k = reach(r[0], n); if (r[0] !== 'outcome') k = walk(r[0], S.draft[r[0]]).filter(function (i) { return i >= k; })[0]; if (k !== n) { location.replace('#' + r[0] + '/' + k); return; } page = pageForm(r[0], n); }
+  else if (r[0] === 'done') page = pageDone(r[1]); else if (r[0] === 'privacy') page = pagePrivacy();
+  $app.textContent = ''; add($app, [trial(), page || pageForm('question', 1)]);
+  if (keep === true) scrollTo(0, y); else { scrollTo(0, 0); var hd = $app.querySelector('h1'); if (hd && r[0]) hd.focus({ preventScroll: true }); }
+}
+document.getElementById('lang').addEventListener('click', function () { S.lang = S.chosen = L() === 'pl' ? 'en' : 'pl'; save(); if (want) { want = null; history.replaceState(null, '', location.pathname + location.hash); } render(true); });
+addEventListener('hashchange', render);
+function ticking() { var d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); }
+setInterval(function () { var c = document.getElementById('clock'), now = clock().asked_local; if (c) { c.textContent = ticking(); document.getElementById('today').textContent = longDate(now.slice(0, 10)); }
+  document.querySelectorAll('.board').forEach(function (b) { if (+b.getAttribute('data-hour') !== doubleHour(now)) { var f = b.parentNode.querySelector('figcaption'); b.replaceWith(board()); if (f) f.textContent = hourWords(); } }); }, 500);
+render();
+})();
+</script>
+</body>
+</html>
