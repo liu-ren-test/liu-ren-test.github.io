@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#13100d">
 <script>/* light only for those who pressed the button; set here, before anything is painted */ try { if (JSON.parse(localStorage.getItem('liu-ren-test-1')).look === 'paper') document.documentElement.dataset.look = 'paper'; } catch (e) {}</script>
@@ -237,6 +237,18 @@ details > div { padding-bottom: 18px; }
 .how ol { margin: 0; padding: 0 0 16px 22px; display: grid; gap: 6px; color: var(--ink-soft); font-size: 15px; }
 .do .ready { color: var(--ink-soft); margin-bottom: -12px; }
 
+/* where the reading goes: what was typed, once more and large */
+.bigto { margin-top: 12px; }
+.bigto span { display: block; color: var(--ink-soft); font-size: 15px; }
+.bigto b { display: block; font-size: clamp(22px, 6.6vw, 30px); line-height: 1.25; font-weight: 600; color: var(--bronze); overflow-wrap: anywhere; }
+/* after the button: one large line, everything else smaller and below */
+.form h1.one { font-size: clamp(38px, 11.4vw, 58px); margin-top: 12px; }
+.codeis { margin-top: 12px; font-size: 18px; }
+.calm h2 { font-size: 22px; }
+.calm .bigdate { font-size: 28px; }
+.to { font-size: 18px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.btn.big { width: 100%; min-height: 66px; font-size: 21px; }
+
 /* done */
 .do { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 28px; }
 .do h2 { font-size: 26px; }
@@ -285,6 +297,9 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 'use strict';
 /* Address and public key stand in settings.js. The private half of the key lies only on the PC of the person who runs the test. */
 var SET = window.LRT_SETTINGS || {}, MAIL = SET.mailName && SET.mailHost ? SET.mailName + '@' + SET.mailHost : '';
+/* where the last button delivers; empty: everybody sends the ready-made e-mail themselves. The page may reach that one address and no other, or none at all */
+var RECEIVER = SET.receiver || '';
+(function () { var c = document.createElement('meta'); c.httpEquiv = 'Content-Security-Policy'; c.content = 'connect-src ' + (RECEIVER ? RECEIVER + ' https://script.googleusercontent.com' : "'none'"); document.head.appendChild(c); })();
 var PUBKEY = SET.publicKey || '', KEYID = SET.keyNumber || '', EVKEY = SET.eventsKey || '', EVID = SET.eventsKeyNumber || '';
 
 /* when a reading comes: the wording stands in settings.js. None on health, pregnancy and a missing person */
@@ -390,6 +405,34 @@ var X = {
   openQ: T('Masz tu pytanie, które czeka na wynik. Zanim zadasz następne, najlepiej poczekaj na ten wynik i go podaj.', 'A question of yours is still waiting for its outcome. It\'s best to ask the next one once you\'ve told us that outcome.'),
   openQs: T('Masz tu pytania, które czekają na wyniki. Zanim zadasz następne, najlepiej poczekaj na te wyniki i je podaj.', 'Some of your questions are still waiting for their outcomes. It\'s best to ask the next one once you\'ve told us those outcomes.')
 };
+/* what the page says when its last button also sends; without a receiver none of this is shown */
+var both = function (o) { return RECEIVER ? T(o.pl.replace('mailem', 'mailem albo na Discordzie'), o.en.replace('by e-mail', 'by e-mail or on Discord')) : o; };
+var Y = {
+  send: { question: T('Wyślij pytanie', 'Send my question'), birth: T('Wyślij dane', 'Send my birth data'), outcome: T('Wyślij wynik', 'Send the outcome'), opinion: T('Wyślij opinię', 'Send my opinion') },
+  way: { question: T('Pytanie jest w drodze…', 'Your question is on its way…'), birth: T('Dane są w drodze…', 'Your birth data is on its way…'), outcome: T('Wynik jest w drodze…', 'The outcome is on its way…'), opinion: T('Opinia jest w drodze…', 'Your opinion is on its way…') },
+  wayP: T('Nie zamykaj jeszcze tej strony. Zwykle trwa to kilka sekund.', 'Please keep this page open. It usually takes a few seconds.'),
+  wayMore: T('Pierwsza próba się nie udała. Próbujemy dalej, to potrwa około minuty.', 'The first try didn\'t work. We keep trying for about a minute.'),
+  here: { question: T('Twoje pytanie doszło', 'Your question has arrived'), birth: T('Twoje dane doszły', 'Your birth data has arrived'), outcome: T('Twój wynik doszedł', 'Your outcome has arrived'), opinion: T('Twoja opinia doszła', 'Your opinion has arrived') },
+  hereP: T('Nic więcej nie musisz wysyłać.', 'There is nothing more to send.'), code: T('Twój kod:', 'Your code:'),
+  not: T('Jeszcze nie wysłane', 'Not sent yet'), again: T('Spróbuj jeszcze raz', 'Try again'), byMail: T('Albo wyślij to mailem', 'Or send it by e-mail'),
+  why: { odd: T('Nie mamy potwierdzenia, że wiadomość doszła. Możesz ją spokojnie wysłać jeszcze raz, dwa razy nie dojdzie.', 'We have no confirmation that it arrived. You can safely send it again: it won\'t arrive twice.'),
+    offline: T('Wygląda na to, że nie masz teraz internetu.', 'You seem to be offline.'),
+    full: T('Teraz nie przyjmiemy w ten sposób więcej wiadomości. Wyślij ją mailem (niżej) albo spróbuj jutro.', 'We can\'t take any more messages this way right now. Send it by e-mail (below) or try again tomorrow.'),
+    bad: T('Ta wiadomość nie przeszła tą drogą. Wyślij ją mailem, niżej jest jak.', 'The message didn\'t get through this way. Please send it by e-mail, as shown below.') },
+  kept: T('Nic nie przepadło: wiadomość czeka w tej przeglądarce. Spróbujemy też sami, gdy otworzysz tę stronę następnym razem.', 'Nothing is lost: the message waits in this browser. We\'ll also try by ourselves the next time you open this page.'),
+  arrived: T('Doszło.', 'Arrived.'), look: T('Zobacz', 'View'),
+  what: { question: T('Krótki odczyt', 'a short reading'), birth: T('Pełny odczyt', 'a full reading') }, week: T(', zwykle w ciągu tygodnia', ', usually within a week'),
+  to: { mail: [T('{w} wyślemy na ten adres{z}:', 'We\'ll send {w} to this address{z}:'), T('{w} wyślemy na podany adres{z}.', 'We\'ll send {w} to the address you gave{z}.')],
+    discord: [T('{w} dostaniesz na Discordzie{z}. Twoja nazwa:', 'You\'ll get {w} on Discord{z}. Your name there:'), T('{w} dostaniesz na Discordzie{z}.', 'You\'ll get {w} on Discord{z}.')] },
+  wrong: T('Jest w tym pomyłka? Napisz na {m} i podaj swój kod.', 'Is there a mistake in it? Write to {m} and give your code.'),
+  check: T('Sprawdź znak po znaku:', 'Check it character by character:'), mean: T('Czy chodziło o {a}?', 'Did you mean {a}?'), yes: T('Tak, popraw', 'Yes, change it'), no: T('Nie, mój adres jest dobry', 'No, my address is right')
+};
+if (RECEIVER) {
+  READ = Object.assign({}, READ, { first: both(READ.first) });
+  Object.assign(X, { how: [X.how[0], T('Na końcu naciśnij „Wyślij”. Reszta zrobi się sama.', 'At the end press “Send”. The rest happens by itself.')], longer: T('Dłuższy tekst też dojdzie.', 'A longer text gets through too.'), allY: both(X.allY), wayBP: both(X.wayBP),
+    noDayRead: T(X.noDayRead.pl.replace('Gdy mail przyjdzie', 'Gdy odczyt przyjdzie'), X.noDayRead.en.replace('When the e-mail comes', 'When it comes')) });
+  X.how3.birth = T('To już wszystko. Pełny odczyt dostaniesz mailem albo na Discordzie, a potem możesz napisać, co o nim myślisz.', 'That\'s all. You\'ll get a full reading by e-mail or on Discord, and then you can say what you think of it.');
+}
 var MONTHS = {
   pl: ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
@@ -605,6 +648,28 @@ var FOLLOW = ASKS.map(function (a) { return { id: 'ask_' + a[0], type: 'pick', l
 var NOYES = T('Bez zgody tej osoby nie możemy przyjąć tego pytania. Zapytaj ją najpierw o zgodę albo zadaj inne pytanie, na przykład o siebie.', 'We can\'t take this question without that person\'s yes, so please ask them first, or ask something else, for example about a matter of your own.');
 FOLLOW.filter(function (f) { return f.id === 'ask_agreed'; }).forEach(function (f) { f.stop = { when: function (v) { return !!v.ask_agreed && v.ask_agreed !== 'yes' && f.when(v); }, text: NOYES, go: T('Zadaj inne pytanie', 'Ask something else'), clear: true }; });
 
+/* where the reading goes. Slips are asked about, never corrected without a yes; for a question without a reading the address is optional */
+var HOSTS = 'gmail.com googlemail.com outlook.com hotmail.com live.com msn.com yahoo.com ymail.com aol.com icloud.com me.com mac.com mail.com email.com proton.me protonmail.com gmx.com gmx.net gmx.de web.de wp.pl o2.pl op.pl onet.pl onet.eu interia.pl interia.eu interia.com poczta.onet.pl poczta.fm tlen.pl vp.pl gazeta.pl int.pl outlook.pl yahoo.co.uk hotmail.co.uk live.co.uk btinternet.com sky.com'.split(' ');
+function steps(a, b) { /* how many slips lie between two words; two letters swapped count as one */
+  var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) d[i][j] = !i ? j : Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1]), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99); } return d[a.length][b.length]; }
+function meant(x) { /* the address somebody most likely meant, or nothing */
+  var at = x.lastIndexOf('@'), host = x.slice(at + 1).toLowerCase(); if (at < 1 || HOSTS.indexOf(host) >= 0) return '';
+  var near = /^gmail\./.test(host) ? 'gmail.com' : HOSTS.map(function (k) { return [steps(host, k), k]; }).filter(function (k) { return k[0] <= (host.length > 8 ? 2 : 1); }).sort(function (a, b) { return a[0] - b[0]; }).map(function (k) { return k[1]; })[0]; return near ? x.slice(0, at + 1) + near : ''; }
+function badMail(x) { return !x ? null : /\s/.test(x) ? T('W adresie jest spacja. Usuń ją.', 'There is a space in the address. Please take it out.') : x.indexOf('@') < 0 ? T('W adresie brakuje znaku @.', 'The @ is missing from the address.')
+  : /^[a-z0-9_][a-z0-9._%+'-]*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(x) && x.indexOf('..') < 0 && x.indexOf('.@') < 0 ? null : T('To nie jest pełny adres. Powinien wyglądać tak: anna@example.com.', 'This isn\'t a complete address. It should look like this: anna@example.com.'); }
+function badName(x) { x = x.replace(/^@/, ''); return !x || (/^[a-z0-9_.]{2,32}$/i.test(x) && x.indexOf('..') < 0) ? null : T('To nie jest nazwa użytkownika. Ma tylko litery bez ogonków, cyfry, kropki i podkreślenia.', 'This isn\'t a username. It has only the letters a to z, digits, full stops and underscores.'); }
+function checkMail(x, v) { return badMail(x) || (meant(x) && v.send_sure !== x ? T('Odpowiedz, czy adres jest dobry.', 'Please say whether the address is right.') : null); }
+var noRead = function (v) { return unread(v); }, hasRead = function (v) { return !unread(v); }, byOf = function (v) { return v.send_by || 'mail'; };
+var SENDTO = !RECEIVER ? undefined : [
+  { id: 'send_by', type: 'pick', first: 'mail', when: hasRead, label: T('Gdzie chcesz dostać odczyt?', 'Where would you like your reading?'), options: [['mail', T('mailem', 'by e-mail')], ['discord', T('na Discordzie', 'on Discord')]] },
+  { id: 'send_mail', type: 'to', when: function (v) { return hasRead(v) && byOf(v) === 'mail'; }, label: T('Twój adres mailowy', 'Your e-mail address'), help: T('Podaj tylko swój własny adres.', 'Only an address of your own, please.'), ph: T('np. anna@example.com', 'e.g. anna@example.com'), bad: badMail, check: checkMail },
+  { id: 'send_discord', type: 'to', when: function (v) { return hasRead(v) && byOf(v) === 'discord'; }, label: T('Twoja nazwa użytkownika na Discordzie', 'Your Discord username'), help: T('Stoi w Twoim profilu pod nazwą wyświetlaną. Napiszemy do Ciebie tylko wtedy, gdy mamy wspólny serwer.', 'It stands in your profile, below the display name. We can only write to you if we share a server.'), ph: T('np. anna.k', 'e.g. anna.k'), bad: badName, check: badName },
+  { id: 'send_opt', type: 'to', opt: true, when: noRead, label: T('Twój adres mailowy', 'Your e-mail address'), help: T('Przy takim pytaniu nie wysyłamy odczytu. Podaj swój adres tylko wtedy, gdy chcesz, żebyśmy mogli Ci odpisać.', 'We don\'t send a reading for this kind of question. Give your address only if you\'d like us to be able to write back.'), ph: T('np. anna@example.com', 'e.g. anna@example.com'), bad: badMail, check: checkMail }
+];
+function sendTo(kind, v) { /* what goes along inside the locked message: {by, at}, or nothing */
+  if (!RECEIVER || (kind !== 'question' && kind !== 'birth')) return null; var by = unread(v) ? 'mail' : byOf(v), at = String(v[unread(v) ? 'send_opt' : 'send_' + by] || '').trim();
+  return at ? { by: by, at: by === 'discord' ? at.replace(/^@/, '').toLowerCase() : at } : null; }
+
 var FORMS = {
   question: { letter: 'Q', name: T('Pytanie', 'Question'), steps: [
     { title: T('Jakie jest Twoje pytanie?', 'What is your question?'),
@@ -650,7 +715,7 @@ var FORMS = {
       ].concat(spot('guess', [T('W której stronie to jest według Ciebie?', 'In which direction do you think it is?'), T('Patrząc z miejsca, w którym zadajesz pytanie. Północ jest u góry, jak na mapie. Oceń na wyczucie.', 'From the place where you asked. North is at the top, as on a map. A feeling is enough.'), T('Jak daleko według Ciebie?', 'How far away do you think it is?'), null, T('W jakim miejscu według Ciebie?', 'In what sort of place, do you think?'), null], isWay('where')), [
         { id: 'prior_reading', type: 'pick', label: T('Czy ktoś Ci już na to odpowiedział (astrolog, tarot)?', 'Has anyone already answered this for you (astrologer, tarot)?'), options: [['no', T('nie', 'no')], ['yes', T('tak', 'yes')]] }
       ]) },
-    { title: T('Sprawdź i wyraź zgodę', 'Check and agree'), review: true,
+    { title: T('Sprawdź i wyraź zgodę', 'Check and agree'), review: true, fields: SENDTO,
       ticks: [
         ['sincere', T('Naprawdę chcę to wiedzieć, sprawa jeszcze trwa i nie znam wyniku. Napiszę, jak się skończyło, także gdy skończy się inaczej, niż chcę.', 'I really want to know, the matter is open and I don\'t know the outcome. I\'ll say how it ended, also if it\'s not what I hoped for.')],
         ['consent', T('Mam ukończone 18 lat i wyraźnie zgadzam się na użycie moich odpowiedzi, tych z formularza i tej późniejszej o wyniku, także gdy piszę w nich o zdrowiu, wierze, poglądach i życiu intymnym. Służą tylko do przygotowania odczytu i do sprawdzenia, jak często trafia horoskop.', 'I\'m 18 or older and explicitly agree to the use of my answers: these here and the later one about the outcome, including any about health, faith, political views and intimate life. They serve only to prepare the reading and to check how often a horoscope is right.')]
@@ -659,7 +724,7 @@ var FORMS = {
   birth: { letter: 'B', name: T('Dane urodzenia', 'Birth data'), steps: [
     { title: T('Godzina, data i miejsce urodzenia', 'Time, date and place of birth'),
       rules: [T('Chcesz sprawdzić godzinę? Jest w odpisie zupełnym aktu urodzenia i często w książeczce zdrowia dziecka. Wpisane odpowiedzi poczekają w tej przeglądarce.', 'Want to check the time? It\'s often in a baby book or in hospital papers. What you\'ve entered is kept in this browser.'),
-        T('Od 18 lat. Podaj tylko własne dane. Po wysłaniu formularza dostaniesz mailem pełny odczyt: o Tobie, miłości, pracy, pieniądzach i rodzinie, o najbliższym roku i o następnych dziesięciu latach.', 'Aged 18 or older, only your own data. Once you\'ve sent the form, you get a full reading by e-mail: about you, love, work, money and family, the year ahead and the next ten years.'),
+        both(T('Od 18 lat. Podaj tylko własne dane. Po wysłaniu formularza dostaniesz mailem pełny odczyt: o Tobie, miłości, pracy, pieniądzach i rodzinie, o najbliższym roku i o następnych dziesięciu latach.', 'Aged 18 or older, only your own data. Once you\'ve sent the form, you get a full reading by e-mail: about you, love, work, money and family, the year ahead and the next ten years.')),
         T('Kilku przepowiedni w nim nie będzie: zostawiamy je na potrzeby testu w zamkniętej kopercie i prześlemy Ci je, jeśli o nie poprosisz.', 'A few forecasts won\'t be in it: we keep them in a sealed envelope for the test and will send them to you if you ask.')],
       fields: [
         { id: 'knows_hour', type: 'pick', quiet: true, label: T('Czy znasz godzinę urodzenia?', 'Do you know your time of birth?'), help: T('Godzinę wyliczył astrolog? Wtedy zaznacz „nie”.', 'Was the time worked out by an astrologer? Then choose “no”.'), options: [['yes', T('tak', 'yes')], ['no', T('nie', 'no')]],
@@ -672,7 +737,7 @@ var FORMS = {
     { title: T('Daty z Twojego życia', 'Dates from your life'),
       lede: T('Pytamy o dziewięć wydarzeń po 16. urodzinach. Wystarczy miesiąc i rok. Nie pamiętasz miesiąca? Taka odpowiedź też jest na liście. Jeśli czegoś nie było, zaznacz „nie było”. Każde możesz pominąć.', 'Nine events after your 16th birthday. Month and year are enough. Don\'t remember the month? Choose that in the list. If something never happened, choose “didn\'t happen”. You can skip any of them.'),
       fields: [{ id: 'events', type: 'events', label: T('Wydarzenia', 'Events') }] },
-    { title: T('Sprawdź i wyraź zgodę', 'Check and agree'), review: true,
+    { title: T('Sprawdź i wyraź zgodę', 'Check and agree'), review: true, fields: SENDTO,
       ticks: [
         ['own_data', T('Podaję dane tylko o sobie.', 'I give details only about myself.')],
         ['consent', T('Mam ukończone 18 lat i wyraźnie zgadzam się na użycie tych danych i mojej późniejszej opinii, jeśli ją wyślę, także gdy napiszę w niej o zdrowiu, wierze, poglądach albo życiu intymnym. Służą tylko do przygotowania odczytu i do sprawdzenia, jak często trafia horoskop.', 'I\'m 18 or older and explicitly agree to the use of this data and of my later opinion, if I send one, also when I write in it about health, faith, political views or intimate life. They serve only to prepare the reading and to check how often a horoscope is right.')]
@@ -726,7 +791,7 @@ var FORMS = {
     { title: T('Co myślisz o odczycie?', 'What do you think of the reading?'),
       lede: T('Chodzi o odczyt z Twojej daty urodzenia. Tu nie trzeba czekać.', 'This is about a reading from your date of birth. No need to wait here.'),
       fields: [
-        { id: 'code', type: 'code', letter: 'B', label: T('Kod Twoich danych urodzenia', 'The code of your birth data'), help: T('Zaczyna się od B-. Znajdziesz go też w temacie maila z danymi urodzenia. Bez tego kodu nie możemy przyjąć opinii.', 'It starts with B-. It\'s also in the subject of the e-mail that took your birth data. We can\'t take an opinion without this code.') },
+        { id: 'code', type: 'code', letter: 'B', label: T('Kod Twoich danych urodzenia', 'The code of your birth data'), help: RECEIVER ? T('Zaczyna się od B-. Strona pokazuje go po wysłaniu danych urodzenia. Bez tego kodu nie możemy przyjąć opinii.', 'It starts with B-. The page shows it once your birth data is sent. We can\'t take an opinion without this code.') : T('Zaczyna się od B-. Znajdziesz go też w temacie maila z danymi urodzenia. Bez tego kodu nie możemy przyjąć opinii.', 'It starts with B-. It\'s also in the subject of the e-mail that took your birth data. We can\'t take an opinion without this code.') },
         { id: 'reading_month', type: 'date', monthly: true, label: T('Z kiedy jest odczyt?', 'When was the reading?'), help: T('Miesiąc i rok wystarczą.', 'Month and year are enough.'), check: checkPast },
         { id: 'how_much_right', type: 'pick', col: true, label: T('Ile się w nim zgadzało?', 'How much of it was right?'), options: [['almost_all', T('prawie wszystko', 'almost all of it')], ['most', T('większość', 'most of it')], ['half', T('mniej więcej połowa', 'about half')], ['little', T('niewiele', 'little of it')], ['almost_nothing', T('prawie nic', 'almost nothing')]] },
         { id: 'fitted_best', type: 'area', rows: 2, max: 300, opt: true, label: T('Co pasowało najlepiej?', 'What fitted best?') },
@@ -782,15 +847,17 @@ var PRIVACY = {
     [T('Po co wam moje dane?', 'What do you need my data for?'),
       T('Żeby przygotować odczyt i sprawdzić, jak często horoskop trafia. Do niczego innego ich nie używamy. Robimy to za Twoją wyraźną zgodą (art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO).', 'To prepare the reading and to check how often a horoscope is right. We use it for nothing else. We do this with your explicit consent (GDPR Art. 6(1)(a) and Art. 9(2)(a)).')],
     [T('Kto zobaczy moje odpowiedzi?', 'Who will see my answers?'),
-      T('Strona sama niczego nie wysyła. Układa z Twoich odpowiedzi zaszyfrowaną wiadomość, a wysyłasz ją Ty.', 'This page doesn\'t send anything by itself. It turns your answers into an encrypted message, and you are the one who sends it.'),
+      RECEIVER ? T('Nic nie wychodzi z tej przeglądarki, dopóki nie naciśniesz ostatniego przycisku, na przykład „Wyślij pytanie”. Wtedy strona szyfruje odpowiedzi razem z Twoim adresem i od razu je do nas wysyła. Jeśli się nie uda, próbuje jeszcze raz, także gdy otworzysz ją następnym razem.', 'Nothing leaves this browser until you press the last button, for example “Send my question”. Then the page encrypts your answers together with your address and sends them to us at once. If that fails, it tries again, also the next time you open it.') : T('Strona sama niczego nie wysyła. Układa z Twoich odpowiedzi zaszyfrowaną wiadomość, a wysyłasz ją Ty.', 'This page doesn\'t send anything by itself. It turns your answers into an encrypted message, and you are the one who sends it.'),
+      RECEIVER ? T('Wiadomość przyjmuje nasz mały program na serwerach Google i wkłada ją do naszej skrzynki. Nie może odczytać ani odpowiedzi, ani adresu, bo są zaszyfrowane. Widzi kod, język i godzinę. Kod i osiem znaków zaszyfrowanego tekstu pamięta zwykle przez 30 dni, żeby ta sama wiadomość nie przyszła dwa razy.', 'A small program of ours on Google\'s servers takes the message and puts it into our mailbox. It can\'t read your answers or your address, because they are encrypted. It sees the code, the language and the time. It usually remembers the code and eight characters of the encrypted text for 30 days, so that the same message doesn\'t arrive twice.') : null,
+      RECEIVER ? T('Google widzi przy tym adres IP Twojego urządzenia, tak jak każda strona, którą otwierasz. My go nie dostajemy. Jak długo Google go przechowuje, zależy od Google.', 'Google sees the IP address of your device while this happens, as every website you open does. We don\'t receive it. How long Google keeps it is up to Google.') : null,
       T('Wiadomość otwiera na swoim komputerze osoba, która prowadzi ten test. Korzysta przy tym z usług zewnętrznej firmy informatycznej. Ta firma dostaje odszyfrowaną treść, a Twoje dane mogą przy tym trafić poza Europę.', 'The person who runs this test opens the message on their own computer. They use the services of an outside IT company for this. That company receives the decrypted text, and your data may go outside Europe.'),
-      T('Jeśli wyślesz wiadomość mailem, zostanie ona w naszej skrzynce. Zostanie tam też Twój adres i nazwa nadawcy, a w niej często Twoje nazwisko. Skrzynkę prowadzi Google (Gmail), a dostęp do niej ma też ta sama firma informatyczna.', 'If you send the message by e-mail, it stays in our mailbox. Your address and sender name stay there too, and the sender name often includes your surname. The mailbox is run by Google (Gmail), and the same IT company has access to it.'),
-      T('W zapiskach testu nie ma ani Twojego adresu, ani nazwy nadawcy.', 'The test\'s records contain neither your address nor your sender name.'),
-      T('Poza tą firmą informatyczną i Google nikomu niczego nie przekazujemy.', 'Apart from that IT company and Google, we pass nothing on to anyone.')],
-    [T('Po co wam mój adres mailowy?', 'What do you need my e-mail address for?'),
-      T('Na ten adres wysyłamy odczyt. Sprawdzamy też po nim, czy ktoś nie wysłał danych urodzenia dwa razy. Potrzebujemy go również, gdy prosisz o coś w sprawie swoich danych, na przykład o ich usunięcie.', 'We send the reading to this address. We also use it to see whether somebody has sent birth data twice. And we need it for requests about your data, such as deleting it.'),
-      T('Jeśli zamówisz coroczną listę wydarzeń, ona też przyjdzie na ten adres. Do niczego więcej go nie używamy.', 'If you ask for the yearly list of events, it comes to this address too. We don\'t use the address for anything else.'),
-      T('Wysyłasz wiadomość inaczej niż mailem? Odczyt dostaniesz tą samą drogą.', 'Sending your message some other way? The reading comes back the same way.')],
+      RECEIVER ? T('Wiadomość zostaje w naszej skrzynce. Skrzynkę prowadzi Google (Gmail), a dostęp do niej ma też ta sama firma informatyczna. Gdy wysyłamy Ci odczyt mailem, zostaje tam też Twój adres. Jeśli wyślesz wiadomość własnym mailem, zostanie tam również nazwa nadawcy, a w niej często Twoje nazwisko.', 'The message stays in our mailbox. The mailbox is run by Google (Gmail), and the same IT company has access to it. When we send you the reading by e-mail, your address stays there too. If you send the message with your own e-mail, your sender name stays there as well, and it often includes your surname.') : T('Jeśli wyślesz wiadomość mailem, zostanie ona w naszej skrzynce. Zostanie tam też Twój adres i nazwa nadawcy, a w niej często Twoje nazwisko. Skrzynkę prowadzi Google (Gmail), a dostęp do niej ma też ta sama firma informatyczna.', 'If you send the message by e-mail, it stays in our mailbox. Your address and sender name stay there too, and the sender name often includes your surname. The mailbox is run by Google (Gmail), and the same IT company has access to it.'),
+      RECEIVER ? T('W zapiskach testu Twój adres albo nazwa na Discordzie jest na osobnej liście, tylko przy kodzie, nigdy przy pytaniu ani przy danych urodzenia. Nazwy nadawcy tam nie ma.', 'In the test\'s records your address or Discord name is on a separate list, beside the code only, never beside your question or your birth data. Your sender name isn\'t there.') : T('W zapiskach testu nie ma ani Twojego adresu, ani nazwy nadawcy.', 'The test\'s records contain neither your address nor your sender name.'),
+      RECEIVER ? T('Poza tą firmą informatyczną i Google nikomu niczego nie przekazujemy. Jeśli chcesz dostać odczyt na Discordzie, przejdzie on też przez Discorda.', 'Apart from that IT company and Google, we pass nothing on to anyone. If you want your reading on Discord, it goes through Discord too.') : T('Poza tą firmą informatyczną i Google nikomu niczego nie przekazujemy.', 'Apart from that IT company and Google, we pass nothing on to anyone.')],
+    [RECEIVER ? T('Po co wam mój adres albo nazwa na Discordzie?', 'What do you need my address or Discord name for?') : T('Po co wam mój adres mailowy?', 'What do you need my e-mail address for?'),
+      RECEIVER ? T('Tam wysyłamy odczyt. Sprawdzamy też, czy ktoś nie wysłał danych urodzenia dwa razy. Potrzebujemy ich również, gdy prosisz o coś w sprawie swoich danych, na przykład o ich usunięcie.', 'That\'s where we send the reading. We also use it to see whether somebody has sent birth data twice. And we need it for requests about your data, such as deleting it.') : T('Na ten adres wysyłamy odczyt. Sprawdzamy też po nim, czy ktoś nie wysłał danych urodzenia dwa razy. Potrzebujemy go również, gdy prosisz o coś w sprawie swoich danych, na przykład o ich usunięcie.', 'We send the reading to this address. We also use it to see whether somebody has sent birth data twice. And we need it for requests about your data, such as deleting it.'),
+      RECEIVER ? T('Jeśli zamówisz coroczną listę wydarzeń, ona też przyjdzie w to miejsce. Do niczego więcej ich nie używamy.', 'If you ask for the yearly list of events, it goes there too. We don\'t use them for anything else.') : T('Jeśli zamówisz coroczną listę wydarzeń, ona też przyjdzie na ten adres. Do niczego więcej go nie używamy.', 'If you ask for the yearly list of events, it comes to this address too. We don\'t use the address for anything else.'),
+      RECEIVER ? T('Gdy pytasz o coś, na co nie wysyłamy odczytu, adres możesz pominąć. Przy wyniku i opinii o niego nie pytamy.', 'For a question without a reading you can leave the address out. With an outcome or an opinion we don\'t ask for it.') : T('Wysyłasz wiadomość inaczej niż mailem? Odczyt dostaniesz tą samą drogą.', 'Sending your message some other way? The reading comes back the same way.')],
     [T('Czym jest odczyt?', 'What is the reading?'),
       T('Odczyt powstaje tradycyjną metodą, która jest w fazie testów. To nie porada: może być błędny, więc nie podejmuj na jego podstawie decyzji.', 'The reading comes from a traditional method that is still being tested. It is not advice: it may be wrong, so don\'t base decisions on it.'),
       T('Przy pytaniach o zdrowie, ciążę i zaginioną osobę odczytu nie wysyłamy.', 'For questions about health, pregnancy or a missing person we don\'t send a reading.'),
@@ -799,18 +866,18 @@ var PRIVACY = {
       T('Twoje odpowiedzi zapisujemy pod kodem. Strona pokaże Ci ten kod po wypełnieniu formularza.', 'We keep your answers under a code. The page shows you this code once you have filled in the form.'),
       T('W formularzu z danymi urodzenia pytamy też o wydarzenia z Twojego życia. Trzymamy je osobno od danych urodzenia i szyfrujemy drugim kluczem. Otwieramy je dopiero wtedy, gdy odczyty są już napisane.', 'The birth form also asks about events from your life. We keep these events apart from your birth data and lock them with a second key. We open them only once the readings are written down.')],
     [T('Kiedy moje dane znikną?', 'When will my data be gone?'),
-      T('Twoich danych używamy najdłużej do 14 maja 2028 r. Potem usuniemy wiadomości i zapiski.', 'We use your data until 14 May 2028 at the latest. Then we delete messages and records.'),
+      RECEIVER ? T('Twoich danych używamy najdłużej do 14 maja 2028 r. Potem usuniemy wiadomości i zapiski, także adresy i nazwy na Discordzie.', 'We use your data until 14 May 2028 at the latest. Then we delete messages and records, including addresses and Discord names.') : T('Twoich danych używamy najdłużej do 14 maja 2028 r. Potem usuniemy wiadomości i zapiski.', 'We use your data until 14 May 2028 at the latest. Then we delete messages and records.'),
       T('Twoja sprawa może potrwać dłużej. Odczyt zostaje wtedy u Ciebie, a o tym, jak stoi sprawa, możesz nam napisać najpóźniej 14 maja 2028 r.', 'Your matter may run longer. You then keep the reading, and you can tell us how things stand until 14 May 2028 at the latest.'),
-      T('Jest jeden wyjątek. Jeśli zamówisz coroczną listę wydarzeń, do 31 grudnia 2029 r. zachowamy Twój adres mailowy, formularz z danymi urodzenia, odczyt, opinię o nim i zaznaczenia na liście. Twoich pytań ten wyjątek nie obejmuje, usuniemy je po 14 maja 2028 r.', 'There is one exception. If you ask for the yearly list of events, we keep your e-mail address, the birth form, the reading, your opinion on it and what you tick on the list until 31 December 2029. This doesn\'t cover your questions: we delete them after 14 May 2028.'),
+      RECEIVER ? T('Jest jeden wyjątek. Jeśli zamówisz coroczną listę wydarzeń, do 31 grudnia 2029 r. zachowamy Twój adres albo nazwę na Discordzie, formularz z danymi urodzenia, odczyt, opinię o nim i zaznaczenia na liście. Twoich pytań ten wyjątek nie obejmuje, usuniemy je po 14 maja 2028 r.', 'There is one exception. If you ask for the yearly list of events, we keep your address or Discord name, the birth form, the reading, your opinion on it and what you tick on the list until 31 December 2029. This doesn\'t cover your questions: we delete them after 14 May 2028.') : T('Jest jeden wyjątek. Jeśli zamówisz coroczną listę wydarzeń, do 31 grudnia 2029 r. zachowamy Twój adres mailowy, formularz z danymi urodzenia, odczyt, opinię o nim i zaznaczenia na liście. Twoich pytań ten wyjątek nie obejmuje, usuniemy je po 14 maja 2028 r.', 'There is one exception. If you ask for the yearly list of events, we keep your e-mail address, the birth form, the reading, your opinion on it and what you tick on the list until 31 December 2029. This doesn\'t cover your questions: we delete them after 14 May 2028.'),
       T('Gdy zrezygnujesz z listy, usuniemy wszystko po 14 maja 2028 r., tak jak bez niej. Jeśli ten dzień już minął, usuniemy wszystko najpóźniej w ciągu miesiąca od rezygnacji.', 'If you stop the list, we delete everything after 14 May 2028, just as without it. If that day has already passed, we delete everything within a month of your e-mail at the latest.')],
     [T('Jak skasować moje dane wcześniej?', 'How do I get my data deleted sooner?'),
       T('Zgodę możesz cofnąć w każdej chwili. Napisz na adres {m} słowo „usuń” i swój kod. Najpóźniej w ciągu miesiąca usuniemy Twoje odpowiedzi i wiadomości i wyślemy Ci potwierdzenie.', 'You can withdraw your consent at any time. Write “delete” and your code to {m}. Within a month at the latest we delete your answers and messages and send you a confirmation.'),
-      T('Nie masz już kodu? Napisz z tego samego adresu, z którego poszła Twoja wiadomość.', 'No longer have the code? Write from the address you sent your message from.'),
+      RECEIVER ? T('Nie masz już kodu? Napisz z adresu, który był w formularzu. Jeśli był tam Discord, odpisz na wiadomość z odczytem.', 'No longer have the code? Write from the address you gave in the form. If you gave a Discord name, reply to the message with your reading.') : T('Nie masz już kodu? Napisz z tego samego adresu, z którego poszła Twoja wiadomość.', 'No longer have the code? Write from the address you sent your message from.'),
       T('Chcesz zrezygnować tylko z corocznej listy? Napisz to w jednym mailu, to wystarczy.', 'Want to stop only the yearly list? One e-mail saying so is enough.'),
       T('Możesz nas też poprosić o wgląd w swoje dane, o ich poprawienie albo przeniesienie. Możesz zażądać, żebyśmy ograniczyli ich używanie. Skargę możesz złożyć do Prezesa Urzędu Ochrony Danych Osobowych (UODO).', 'You can also ask to see, correct or transfer your data. You can ask us to restrict its use. You can complain to the Polish data protection office (UODO).')],
     [T('Co zostaje w tej przeglądarce?', 'What stays in this browser?'),
-      T('Przeglądarka pamięta Twój kod, treść i datę pytania oraz zaszyfrowaną wiadomość, żeby Ci je potem przypomnieć. Pamięta też wybrany język i tryb, jasny albo ciemny.', 'The browser keeps your code, your question, its date and the encrypted message, to remind you of them later. It also keeps the language and the mode you chose, light or dark.'),
-      T('Dane urodzenia i wydarzenia z życia znikają z przeglądarki, gdy tylko wiadomość jest gotowa.', 'Your birth data and life events disappear from the browser as soon as the message is ready.'),
+      RECEIVER ? T('Przeglądarka pamięta Twój kod, treść i datę pytania, zaszyfrowaną wiadomość i to, czy doszła, żeby Ci je potem przypomnieć. Pamięta też wybrany język i tryb, jasny albo ciemny.', 'The browser keeps your code, your question, its date, the encrypted message and whether it has arrived, to remind you of them later. It also keeps the language and the mode you chose, light or dark.') : T('Przeglądarka pamięta Twój kod, treść i datę pytania oraz zaszyfrowaną wiadomość, żeby Ci je potem przypomnieć. Pamięta też wybrany język i tryb, jasny albo ciemny.', 'The browser keeps your code, your question, its date and the encrypted message, to remind you of them later. It also keeps the language and the mode you chose, light or dark.'),
+      RECEIVER ? T('Dane urodzenia i wydarzenia z życia znikają z przeglądarki, gdy tylko wiadomość jest gotowa, a Twój adres najpóźniej wtedy, gdy potem zamkniesz tę stronę.', 'Your birth data and life events disappear from the browser as soon as the message is ready, and your address at the latest when you then close this page.') : T('Dane urodzenia i wydarzenia z życia znikają z przeglądarki, gdy tylko wiadomość jest gotowa.', 'Your birth data and life events disappear from the browser as soon as the message is ready.'),
       T('Przyciskiem poniżej skasujesz wszystko, co ta przeglądarka zapamiętała. Wiadomości już wysłanych do nas ten przycisk nie usunie.', 'The button below deletes everything this browser has kept. It doesn\'t delete messages you have already sent to us.')]
   ]
 };
@@ -984,6 +1051,7 @@ function pack(kind) {
   if (kind === 'birth') { o.sent = clock().asked_local.slice(0, 10); o.birth_date = iso(v.birth_date); o.consent = v.ticks; o.yearly_list = v.yearly ? 'yes' : 'no'; o.events = {}; ['birth_time', 'birth_place', 'sex'].forEach(function (k) { o[k] = tx(k); });
     EVENTS.forEach(function (e) { var x = v.events[e[0]]; o.events[e[0]] = x.s === 'happened' ? [evIso(x.d), x.sure] : x.s; }); }
   if (kind === 'opinion') { o.reading_month = iso({ y: v.reading_month.y, m: v.reading_month.m }); ['how_much_right', 'fitted_best', 'was_wrong'].forEach(function (k) { if (tx(k)) o[k] = tx(k); }); }
+  var goal = sendTo(kind, v); if (goal) { o.send_by = goal.by; o.send_to = goal.at; }
   if (kind === 'outcome') { if (asksReading(v)) { o.had_reading = v.had_reading; if (v.had_reading !== 'no') o.reading_fit = v.reading_fit; } o.before_date = before(v); var tw = told(v); if (tw !== 'yesno') o.way = tw; if (over(v) && tw === 'which' && v.outcome === 'named') o.outcome_words = tx('outcome_words'); if (over(v) && tw === 'direction') o.well_true = v.well_true; if (tw === 'where') { o.sought = sought(v); if (wasFound(v)) ['found_direction', 'found_distance', 'found_place'].concat(o.sought === 'thing' ? ['at_home'] : [], o.sought === 'person' ? [] : ['found_words']).forEach(function (k) { if (tx(k)) o[k] = tx(k); }); } ['outcome', 'question_hint'].concat(overNotWhere(v) ? ['decided_by', 'differently'].concat(tw === 'yesno' ? ['found_where'] : []) : []).forEach(function (k) { if (tx(k)) o[k] = tx(k); }); if (over(v) && tw !== 'direction' && v.outcome !== 'not_found' && iso(v.happened_on)) o.happened_on = iso(v.happened_on); if (v.nocode) o.code = ''; else delete o.question_hint; }
   return o;
 }
@@ -1017,6 +1085,7 @@ function field(fd, v, onchange) {
     box = h('fieldset', { class: 'f', 'data-f': fd.id }, h('legend', null, lab), help, [0, 1, 2, 3].map(function (i) { return h('input', { class: 'in one', id: id + '-' + (i + 1), type: 'text', maxlength: fd.max, autocomplete: 'off', 'aria-label': t(T('Możliwość', 'Outcome')) + ' ' + (i + 1), 'aria-describedby': desc, placeholder: (i + 1) + '. ' + t([T('np. przeprowadzka do miasta', 'e.g. we move to the city'), T('np. zostajemy, gdzie jesteśmy', 'e.g. we stay where we are'), X.optional, X.optional][i]), value: all4[i], on: { input: function () { all4[i] = this.value; set(all4); } } }); }), err);
   } else if (fd.type === 'events') box = eventsField(fd, v, set, err);
   else if (fd.type === 'code') box = codeField(fd, v, set, help, err, id);
+  else if (fd.type === 'to') box = toField(fd, v, set, lab, help, err, id);
   else if (fd.type === 'early') box = earlyField(fd, v, err, onchange);
   else if (fd.type === 'kind') box = kindField(fd, v, set, h('fieldset', { class: 'f', 'data-f': fd.id }, h('legend', null, lab), help), err, id);
   return box;
@@ -1118,6 +1187,17 @@ function codeField(fd, v, set, help, err, id) {
   }
   draw(); return box;
 }
+/* an address or a name: what was typed stands below once more, large; a likely slip is asked about */
+function toField(fd, v, set, lab, help, err, id) {
+  var name = fd.id === 'send_discord', big = h('p', { class: 'bigto', role: 'status' }), ask = h('div', { class: 'note', role: 'group', hidden: true });
+  var inp = h('input', { class: 'in', id: id, type: 'text', inputmode: name ? null : 'email', autocomplete: name ? 'off' : 'email', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', maxlength: 100, placeholder: t(fd.ph), 'aria-describedby': id + '-h ' + id + '-e', value: v[fd.id] || '', on: { input: function () { set(inp.value); draw(); } } });
+  function draw() {
+    var x = inp.value.trim(), fine = x && !fd.bad(x), other = fine && !name && v.send_sure !== x ? meant(x) : ''; big.textContent = ask.textContent = ''; ask.hidden = !other;
+    if (fine) add(big, [h('span', null, t(Y.check)), h('b', null, name ? x : [x.split('@')[0], h('wbr'), '@' + x.split('@')[1]])]);
+    if (other) add(ask, [h('p', null, t(Y.mean, { a: other })), h('div', { class: 'go', style: 'margin-top:10px' }, h('button', { type: 'button', class: 'btn', on: { click: function () { inp.value = other; set(other); draw(); inp.focus(); } } }, t(Y.yes)), h('button', { type: 'button', class: 'btn', on: { click: function () { v.send_sure = x; set(inp.value); draw(); inp.focus(); } } }, t(Y.no)))]);
+  }
+  draw(); return h('div', { class: 'f', 'data-f': fd.id }, h('label', { for: id }, lab), help, inp, err, big, ask);
+}
 /* too early: the date, a reminder, and one way on for a matter that is already settled */
 function earlyField(fd, v, err, onchange) {
   var box = h('div', { class: 'f', 'data-f': fd.id }), m = askedHere(v); add(box, err); if (!m) return box;
@@ -1158,7 +1238,7 @@ function foot() { return h('footer', { class: 'wrap' }, h('div', { class: 'foot'
 /* what this browser still remembers: send again, tell how it ended, remove */
 function mine() {
   return S.mine.length ? h('section', { class: 'mine' }, h('h2', null, t(X.mineH)), h('ul', null, S.mine.map(function (m) {
-    return h('li', null, h('span', { class: 'q' }, m.form === 'question' ? m.label : m.form === 'birth' ? t(X.mineBirth) : t(m.form === 'opinion' ? X.mineOpinion : X.mineOutcome) + ' ' + (m.about || '?')), m.form === 'question' && !m.settled ? h('b', { class: 'q due' }, due(m)) : null, h('span', { class: 'code' }, m.code), h('a', { href: '#done/' + m.code, class: 'linkbtn' }, t(X.mineSend)),
+    return h('li', null, h('span', { class: 'q' }, m.form === 'question' ? m.label : m.form === 'birth' ? t(X.mineBirth) : t(m.form === 'opinion' ? X.mineOpinion : X.mineOutcome) + ' ' + (m.about || '?')), m.form === 'question' && !m.settled ? h('b', { class: 'q due' }, due(m)) : null, RECEIVER && m.auto ? h('b', { class: 'q due' }, t(m.sent ? Y.arrived : GOING[m.code] ? Y.way[m.form] : Y.not)) : null, h('span', { class: 'code' }, m.code), h('a', { href: '#done/' + m.code, class: 'linkbtn' }, t(RECEIVER && m.auto && m.sent ? Y.look : X.mineSend)),
       m.form === 'question' || m.form === 'birth' ? h('button', { type: 'button', class: 'linkbtn', on: { click: function () { fill(m.form === 'question' ? 'outcome' : 'opinion', { code: m.code }); } } }, t(m.form === 'question' ? X.mineOut : X.mineSay)) : null,
       h('button', { type: 'button', class: 'linkbtn', on: { click: function () { if (confirm(t(X.confirmDel))) { S.mine = S.mine.filter(function (x) { return x !== m; }); save(); render(); } } } }, t(X.mineDel))); }))) : null;
 }
@@ -1193,7 +1273,7 @@ function pageForm(kind, n) {
   /* only a question with a near date is worth waiting for; one that runs for years holds nobody up */
   var openQ = kind === 'question' && n === 1 && !asked && S.mine.filter(function (m) { return m.form === 'question' && !m.settled && m.deadline && m.deadline <= dayAfter(clock().asked_local.slice(0, 10), 60); });
   if (openQ && openQ.length) kids.push(h('div', { class: 'note' }, h('p', null, t(openQ.length > 1 ? X.openQs : X.openQ)), openQ.map(function (m) { return h('p', null, h('span', { class: 'whole' }, m.code), ': ', h('b', null, due(m))); }), h('a', { class: 'linkbtn', href: '#outcome' }, t(X.tabs[2][2]))));
-  var btn, boxes = {}, changed = function (id) {
+  var sealWord = RECEIVER ? Y.send[kind] : X.seal, btn, boxes = {}, changed = function (id) {
     /* one person's consent says nothing about the next one's */
     if (id === 'sought' && kind === 'question' && ((v.sought === 'person' && v.picked_whose === 'me') || v.sought === 'animal')) { delete v.picked_whose; save(); }
     if (id === 'picked_whose' && v.ask_agreed) { delete v.ask_agreed; save(); }
@@ -1203,10 +1283,10 @@ function pageForm(kind, n) {
     /* an answer with which the form ends: its note stays, what comes after it goes */
     var ends = (st.fields || []).filter(function (fd) { return fd.stop; })[0], no = !!ends && !!boxes.stop && ends.stop.when(v);
     if (boxes.stop) { boxes.stop.hidden = !no; st.fields.forEach(function (fd) { if (fd !== ends && fd.id.indexOf('ask_')) boxes[fd.id].hidden = no || (!!fd.when && !fd.when(v)); }); }
-    if (btn && kind === 'outcome') { btn.textContent = t(isLast() ? X.seal : X.next); lockNote.hidden = isLast(); }
+    if (btn && kind === 'outcome') { btn.textContent = t(isLast() ? sealWord : X.next); lockNote.hidden = isLast(); }
     if (btn) btn.parentNode.hidden = no || (kind === 'outcome' && before(v) === 'wait');
   };
-  (st.fields || []).forEach(function (fd) { boxes[fd.id] = field(fd, v, changed); kids.push(boxes[fd.id]);
+  (st.fields || []).forEach(function (fd) { boxes[fd.id] = field(fd, v, changed); if (!st.review) kids.push(boxes[fd.id]);
     if (fd.stop) kids.push(boxes.stop = h('div', { class: 'note', role: 'status', hidden: true }, h('p', null, t(fd.stop.text)), h('button', { type: 'button', class: 'linkbtn', on: { click: function () { if (fd.stop.clear) { S.draft.question = {}; save(); } location.hash = '#question/1'; } } }, t(fd.stop.go)))); });
   if (st.more) kids.push(h('details', null, h('summary', null, t(st.more.title)), h('div', null, st.more.fields.map(function (fd) { return (boxes[fd.id] = field(fd, v)); }))));
   if (st.rules) kids.push(h('ul', { class: 'small' }, st.rules.map(function (x) { return h('li', null, t(x)); })));
@@ -1216,12 +1296,12 @@ function pageForm(kind, n) {
     kids.push(h('dl', { class: 'sum' }, F.steps.slice(0, -1).map(function (s) { return stepFields(s).map(function (fd) { if (fd.type === 'events') return EVENTS.map(function (e) { var y = v.events[e[0]], of = function (list, k) { return t(list.filter(function (o) { return o[0] === k; })[0][1]); }; return h('div', null, h('dt', null, t(e[1])), h('dd', null, y.s === 'happened' ? longDate(evIso(y.d)) + ' (' + of(SURE, y.sure) + ')' : of(STATES, y.s))); }); return fd.quiet || (fd.type !== 'ends' && (v[fd.id] === undefined || v[fd.id] === '')) || (fd.when && !fd.when(v)) ? null : h('div', null, h('dt', null, t(labelOf(fd, v))), h('dd', null, show(fd, v))); }); })));
     boxes.ticks = h('fieldset', { class: 'f' }, h('legend', null, t(T('Zaznacz oba pola', 'Tick both boxes'))), h('div', { class: 'ticks' }, st.ticks.map(function (k) { return h('label', { class: 'tick1' }, h('input', { type: 'checkbox', checked: v.ticks.indexOf(k[0]) >= 0, on: { change: function () { v.ticks = v.ticks.filter(function (x) { return x !== k[0]; }); if (this.checked) v.ticks.push(k[0]); boxes.ticks.classList.remove('bad'); save(); } } }), h('span', null, t(k[1]))); })), h('p', { class: 'err', role: 'alert' }));
     var wish = st.wish ? h('fieldset', { class: 'f', 'data-f': st.wish.id }, h('legend', null, t(st.wish.head), h('span', { class: 'optional' }, ' (' + t(X.optional) + ')')), h('div', { class: 'ticks' }, h('label', { class: 'tick1' }, h('input', { type: 'checkbox', checked: !!v[st.wish.id], 'aria-describedby': 'wish-help', on: { change: function () { v[st.wish.id] = this.checked; save(); } } }), h('span', null, t(st.wish.label)))), h('p', { class: 'help', id: 'wish-help' }, t(st.wish.help))) : null;
-    kids.push(boxes.ticks, h('p', { class: 'help', style: 'margin-top:12px' }, t(T('Zgodę możesz cofnąć w każdej chwili: napisz „usuń” i kod z następnego ekranu na adres {m}. Więcej: ', 'You can withdraw at any time: send “delete” and the code you\'ll get on the next screen to {m}. More: ')), h('a', { href: '#privacy' }, t(X.privacyLink)), '.'), wish, st.once ? h('p', { class: 'note', id: 'once' }, t(st.once)) : null);
+    kids.push(boxes.ticks, h('p', { class: 'help', style: 'margin-top:12px' }, t(T('Zgodę możesz cofnąć w każdej chwili: napisz „usuń” i kod z następnego ekranu na adres {m}. Więcej: ', 'You can withdraw at any time: send “delete” and the code you\'ll get on the next screen to {m}. More: ')), h('a', { href: '#privacy' }, t(X.privacyLink)), '.'), wish, st.once ? h('p', { class: 'note', id: 'once' }, t(st.once)) : null, (st.fields || []).map(function (fd) { return boxes[fd.id]; }));
   }
   function forward() {
     var first = null, mark = function (box, m) { box.classList.remove('was'); box.classList.add('bad'); box.querySelector('.err').textContent = t(m); if (!first) first = box; };
-    stepFields(st).forEach(function (fd) { var m = problem(fd, v), at = null; if (m) { mark(boxes[fd.id], m); if (fd.type === 'events') { at = fd.at && boxes[fd.id].querySelector('[data-ev="' + fd.at + '"]'); var er = boxes[fd.id].querySelector('.err'); if (at) at.after(er); else boxes[fd.id].prepend(er); if (first === boxes[fd.id]) first = at || er; } } else boxes[fd.id].classList.remove('bad', 'was'); }); save();
     if (st.review && v.ticks.length < st.ticks.length) mark(boxes.ticks, X.needAll);
+    stepFields(st).forEach(function (fd) { var m = problem(fd, v), at = null; if (m) { mark(boxes[fd.id], m); if (fd.type === 'events') { at = fd.at && boxes[fd.id].querySelector('[data-ev="' + fd.at + '"]'); var er = boxes[fd.id].querySelector('.err'); if (at) at.after(er); else boxes[fd.id].prepend(er); if (first === boxes[fd.id]) first = at || er; } } else boxes[fd.id].classList.remove('bad', 'was'); }); save();
     if (first) { var d = first.closest('details'); if (d) d.open = true; first.scrollIntoView({ block: 'center' }); var i = first.querySelector('input,textarea,select,button') || first; if (first.matches('.err')) first.setAttribute('tabindex', '-1'); if (i) i.focus({ preventScroll: true }); return; }
     if (kind === 'question' && n === 1 && !v.asked_utc) { var c = clock(); for (var k in c) v[k] = c[k]; save(); }
     if (kind === 'outcome' && !isLast()) { v.locked = true; save(); location.replace('#outcome/2'); return; }
@@ -1231,22 +1311,46 @@ function pageForm(kind, n) {
     if (!(window.crypto && crypto.subtle)) { msg.textContent = t(X.noCrypto); msg.style.display = 'block'; return; }
     btn.disabled = true; btn.textContent = t(X.sealing); var o = pack(kind);
     lock(o).then(function (token) {
-      S.mine = S.mine.concat([{ form: kind, code: o.packet, label: o.question || '', topic: v.topic || '', picked: o.picked || '', way: o.way || 'yesno', about: kind === 'outcome' || kind === 'opinion' ? o.code : o.about || null, baseline: o.baseline || '', went_well: o.went_well || '', options: o.options || [], sought: o.sought || '', asked_at: o.asked_at || '', sent_place: o.sent_place || '', asked_local: o.asked_local || '', open: o.outcome === 'open', criterion: o.criterion || '', deadline: o.deadline || '', yearly: o.yearly_list === 'yes', lang: L(), token: token }]);
+      var goal = sendTo(kind, v), item = { form: kind, code: o.packet, label: o.question || '', topic: v.topic || '', picked: o.picked || '', way: o.way || 'yesno', about: kind === 'outcome' || kind === 'opinion' ? o.code : o.about || null, baseline: o.baseline || '', went_well: o.went_well || '', options: o.options || [], sought: o.sought || '', asked_at: o.asked_at || '', sent_place: o.sent_place || '', asked_local: o.asked_local || '', open: o.outcome === 'open', criterion: o.criterion || '', deadline: o.deadline || '', yearly: o.yearly_list === 'yes', lang: L(), token: token };
+      if (RECEIVER) { item.auto = true; item.by = goal ? goal.by : ''; if (goal) TO[item.code] = goal.at; }
+      S.mine = S.mine.concat([item]);
       if (kind === 'outcome' && o.outcome !== 'open') S.mine.forEach(function (m) { if (m.code === o.code) m.settled = true; });
-      S.draft[kind] = {}; save(); location.replace('#done/' + o.packet);
-    }).catch(function (e) { console.error(e); btn.disabled = false; btn.textContent = t(X.seal); msg.textContent = t(X.noCrypto); msg.style.display = 'block'; });
+      S.draft[kind] = {}; save(); deliver(item); location.replace('#done/' + o.packet);
+    }).catch(function (e) { console.error(e); btn.disabled = false; btn.textContent = t(sealWord); msg.textContent = t(X.noCrypto); msg.style.display = 'block'; });
   }
-  var isAsk = kind === 'question' && n === 1, label = isAsk && !asked ? T('Zadaję to pytanie teraz', 'This is my question now') : isLast() ? X.seal : X.next;
+  var isAsk = kind === 'question' && n === 1, label = isAsk && !asked ? T('Zadaję to pytanie teraz', 'This is my question now') : isLast() ? sealWord : X.next;
   btn = h('button', { type: 'button', class: 'btn main', on: { click: forward } }, t(label));
   if (isAsk && !asked) kids.push(h('p', { class: 'clock' }, t(X.nowIs) + ' ', h('span', { id: 'today' }, longDate(clock().asked_local.slice(0, 10))), h('b', { id: 'clock' }, ticking())));
   var lockNote = kind === 'outcome' ? h('p', { class: 'help', style: 'margin-top:20px', hidden: true }, t(X.lockNote)) : null;
   kids.push(lockNote, h('div', { class: 'go' }, btn)); changed();
-  if (isAsk && !asked) kids.push(h('p', { class: 'now' }, t(T('Liczy się chwila, w której naciśniesz ten przycisk, a nie otwarcie strony ani wysłanie maila.', 'What counts is the moment you press this button. Not when you opened the page, and not when you send the e-mail.'))));
+  if (isAsk && !asked) kids.push(h('p', { class: 'now' }, t(RECEIVER ? T('Liczy się chwila, w której naciśniesz ten przycisk, a nie otwarcie strony ani wysłanie formularza.', 'What counts is the moment you press this button. Not when you opened the page, and not when you send the form.') : T('Liczy się chwila, w której naciśniesz ten przycisk, a nie otwarcie strony ani wysłanie maila.', 'What counts is the moment you press this button. Not when you opened the page, and not when you send the e-mail.'))));
   if (isAsk && asked) kids.push(h('p', { class: 'now' }, t(X.lockedQ)), h('button', { type: 'button', class: 'linkbtn', on: { click: function () { if (confirm(t(X.anewAsk))) { S.draft.question = {}; save(); render(); } } } }, t(X.anew)));
   kids.push(msg); if (n === 1 && tabOf(kind) !== 'outcome') kids.push(mine());
   return [shell(kids, kind, n === 1), foot()];
 }
 function reach(kind, n) { var F = FORMS[kind], v = S.draft[kind]; if (kind === 'outcome') return v.locked ? 2 : 1; for (var i = 0; i < n - 1; i++) { if (stepFields(F.steps[i]).some(function (fd) { return problem(fd, v); }) || (kind === 'question' && !v.asked_utc)) return i + 1; } return n; }
+
+/* ---------- sending: only after the last button, to the one address in settings.js. Arrived is only what the receiver itself confirms.
+   Four tries within about a minute; what is still here after that is tried again when the page is opened or the net comes back. TO: where the reading goes, kept only as long as the page is open ---------- */
+var GOING = {}, TO = {}, TRIES = [0, 5, 20, 40];
+function msgText(m) { return t(X.msgLine, { c: m.code }) + '\n' + m.token; }
+function deliver(m) {
+  if (!RECEIVER || !m.auto || m.sent || GOING[m.code]) return; var start = Date.now(), n = 0; GOING[m.code] = 1;
+  function once() {
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+    /* keepalive: goes on when somebody closes the page right after the press */
+    fetch(RECEIVER, { method: 'POST', body: msgText(m), credentials: 'omit', cache: 'no-store', keepalive: true, signal: stop.signal }).then(function (r) { return r.text(); }).then(function (x) { return x.trim(); }, function () { return navigator.onLine === false ? 'offline' : 'odd'; }).then(function (x) {
+      clearTimeout(timer);
+      if (x === 'ok' || x === 'again') { m.sent = new Date().toISOString().slice(0, 16) + 'Z'; delete m.no; }
+      else if (x !== 'full' && x !== 'bad' && ++n < TRIES.length) { GOING[m.code] = n + 1; if (n === 1) showNews(m); setTimeout(once, Math.max(0, start + TRIES[n] * 1000 - Date.now())); return; }
+      else m.no = Y.why[x] ? x : 'odd';
+      delete GOING[m.code]; save(); showNews(m);
+    });
+  }
+  once();
+}
+function showNews(m) { var old = document.querySelector('.mine'), now; if (location.hash === '#done/' + m.code) render(); else if (old && (now = mine())) old.replaceWith(now); }
+function deliverAll() { S.mine.forEach(deliver); }
 
 /* a code never breaks at its hyphen */
 function whole(s, code) { return s.split(code).map(function (x, i) { return i ? [h('span', { class: 'whole' }, code), x] : x; }); }
@@ -1255,7 +1359,9 @@ function download(name, text, type) { var u = URL.createObjectURL(new Blob([text
 function copyNow(text) { var was = document.activeElement, a = h('textarea', { readonly: true, 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;opacity:0;font-size:16px' }), ok = false; a.value = text; document.body.appendChild(a); a.focus({ preventScroll: true }); a.select(); a.setSelectionRange(0, text.length); try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); if (was && was.focus) was.focus({ preventScroll: true }); return ok; }
 function pageDone(code) {
   var m = S.mine.filter(function (x) { return x.code === code; })[0]; if (!m) return null;
-  var text = t(X.msgLine, { c: code }) + '\n' + m.token, file = 'liu-ren-' + code + '.txt', st = h('p', { class: 'status', role: 'status' }), say = function (s, no) { st.textContent = s; st.classList.toggle('no', !!no); };
+  var auto = RECEIVER && m.auto, arrived = auto && m.sent, step = function (o) { return auto ? t(o).replace(/^3\. /, '') : t(o); };
+  if (auto && GOING[code]) return [shell([h('h1', { class: 'one', tabindex: '-1' }, t(Y.way[m.form])), h('p', { class: 'lede', role: 'status' }, t(GOING[code] > 1 ? Y.wayMore : Y.wayP))], m.form, false), foot()];
+  var text = msgText(m), file = 'liu-ren-' + code + '.txt', st = h('p', { class: 'status', role: 'status' }), say = function (s, no) { st.textContent = s; st.classList.toggle('no', !!no); };
   var area = h('textarea', { class: 'in msg', readonly: true, 'aria-label': t(X.seeMsg) }); area.value = text;
   function copy() { var ok = function () { say(t(long ? X.longC : X.copied)); }, hand = function () { area.closest('details').open = true; area.focus(); area.select(); var k = false; try { k = document.execCommand('copy'); } catch (e) {} if (k) ok(); else say(t(X.cantCopy), true); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, hand); else hand(); }
   /* some mail apps drop the prepared text, and the page can't see that: so the button that opens the mail copies the text as well */
@@ -1267,14 +1373,23 @@ function pageDone(code) {
   /* a link this long may be cut by phones and mail programs: then the text goes by copying, and the mail opens with its subject only */
   if (long) link = subject + encodeURIComponent(t(X.longB) + '\r\n\r\n');
   var ask = m.form === 'question', born = m.form === 'birth', tap = function (words, go) { return h('button', { type: 'button', class: 'btn', on: { click: go } }, t(words)); };
-  var send = h('li', null, h('h2', null, (ask || born ? '2. ' : '') + t(X.sendH)), h('p', null, t(X.sendP) + ' ', ask || born ? h('b', null, t(!ask ? X.aloneNone : unread(m) ? X.noReading : READ.last), ask && !unread(m) && soon(m.deadline, clock().asked_local.slice(0, 10)) ? ' ' + t(READ.soon) : '') : null), long ? [h('p', null, t(X.longP)), h('div', { class: 'go' }, h('button', { type: 'button', class: 'btn main', id: 'long-copy', on: { click: copy } }, t(X.long1))), st, h('p', { class: 'help' }, h('b', null, t(X.mailNot)), ' ', t(X.longM)), h('div', { class: 'go' }, h('a', { class: 'btn', href: link, on: { click: mailTap } }, t(X.long2))), mailSt]
-      : [h('p', { class: 'help' }, h('b', null, t(X.mailNot)), ' ', t(X.mailP)), h('div', { class: 'go' }, h('a', { class: 'btn main', href: link, on: { click: mailTap } }, t(X.mail))), mailSt],
+  var early = ask && !unread(m) && soon(m.deadline, clock().asked_local.slice(0, 10)) ? t(READ.soon) : '', goes = function () {
+    if (!ask && !born) return null; if (ask && unread(m)) return h('p', null, t(X.noReading)); if (!m.by) return null;
+    var at = TO[code], r = { w: t(Y.what[m.form]), z: ask && SET.reading === 'now' ? t(Y.week) : '' };
+    return [h('p', null, t(Y.to[m.by][at ? 0 : 1], r)), at ? h('p', { class: 'to' }, at) : null, at ? h('p', null, t(Y.wrong)) : null, early ? h('p', null, early) : null];
+  };
+  var red = !auto || m.no === 'full' || m.no === 'bad' ? 'btn main' : 'btn'; /* one red button, unless the mail is the better way now */
+  var send = h('li', null, h('h2', null, auto ? t(Y.byMail) : (ask || born ? '2. ' : '') + t(X.sendH)), h('p', null, t(X.sendP) + ' ', (ask || born) && !auto ? h('b', null, t(!ask ? X.aloneNone : unread(m) ? X.noReading : READ.last), early ? ' ' + early : '') : null), long ? [h('p', null, t(X.longP)), h('div', { class: 'go' }, h('button', { type: 'button', class: red, id: 'long-copy', on: { click: copy } }, t(X.long1))), st, h('p', { class: 'help' }, h('b', null, t(X.mailNot)), ' ', t(X.longM)), h('div', { class: 'go' }, h('a', { class: 'btn', href: link, on: { click: mailTap } }, t(X.long2))), mailSt]
+      : [h('p', { class: 'help' }, h('b', null, t(X.mailNot)), ' ', t(X.mailP)), h('div', { class: 'go' }, h('a', { class: red, href: link, on: { click: mailTap } }, t(X.mail))), mailSt],
     h('details', null, h('summary', null, t(X.noMail)), h('div', null, h('p', null, t(X.chatP)), h('div', { class: 'go' }, tap(X.copy, copy), can ? tap(X.share, share) : null, tap(X.save, function () { download(file, text, 'text/plain;charset=utf-8'); say(t(X.saved, { f: file })); })), long ? null : st, h('p', null, t(X.seeP)), area)));
   var free = X.noDay[m.way] || X.noDay.yesno;
-  var last = ask && !m.deadline ? h('li', { class: 'back' }, h('h2', null, t(free[0])), free[1] ? h('p', null, t(free[1])) : null, unread(m) ? null : h('p', null, t(X.noDayRead)), h('p', null, t(X.noDayWait)), h('p', null, whole(t(X.backC, { c: code }), code)))
-    : ask ? h('li', { class: 'back' }, h('h2', null, t(X.backH)), h('p', { class: 'bigdate' }, longDate(m.deadline)), reminder(m), h('p', null, t(m.way === 'where' ? X.backPW : m.way === 'direction' ? X.backPD : X.backP)), h('p', null, whole(t(X.backC, { c: code }), code)))
-    : born ? h('li', null, h('h2', null, t(X.allH)), h('p', null, t(X.allP)), m.yearly ? h('p', null, t(X.allY)) : null, h('p', null, whole(t(X.allC, { c: code }), code))) : h('li', null, h('p', null, t(m.open ? X.thanksOpen : X.thanksO)), m.form === 'outcome' && !m.open && READ.told && !(known(m.about) && unread(known(m.about))) ? h('p', null, t(READ.told)) : null);
-  return [shell([h('h1', { tabindex: '-1' }, t(X.doneH)), h('p', { class: 'lede' }, t(X.doneL)), h('ol', { class: 'do' }, ask || born ? h('li', { class: 'ready' }, t(X.filled)) : null, send, last), h('div', { class: 'go' }, h('a', { class: 'linkbtn', href: '#' }, t(X.home)))], m.form, false), foot()];
+  var last = ask && !m.deadline ? h('li', { class: 'back' }, h('h2', null, step(free[0])), free[1] ? h('p', null, t(free[1])) : null, unread(m) ? null : h('p', null, t(X.noDayRead)), h('p', null, t(X.noDayWait)), h('p', null, whole(t(X.backC, { c: code }), code)))
+    : ask ? h('li', { class: 'back' }, h('h2', null, step(X.backH)), h('p', { class: 'bigdate' }, longDate(m.deadline)), reminder(m), h('p', null, t(m.way === 'where' ? X.backPW : m.way === 'direction' ? X.backPD : X.backP)), h('p', null, whole(t(X.backC, { c: code }), code)))
+    : born ? h('li', null, h('h2', null, step(X.allH)), h('p', null, t(X.allP)), m.yearly ? h('p', null, t(X.allY)) : null, h('p', null, whole(t(X.allC, { c: code }), code))) : h('li', null, h('p', null, t(m.open ? X.thanksOpen : X.thanksO)), m.form === 'outcome' && !m.open && READ.told && !(known(m.about) && unread(known(m.about))) ? h('p', null, t(READ.told)) : null);
+  var homeward = h('div', { class: 'go' }, h('a', { class: 'linkbtn', href: '#' }, t(X.home)));
+  if (arrived) return [shell([h('h1', { class: 'one', tabindex: '-1' }, t(Y.here[m.form])), h('p', { class: 'codeis' }, t(Y.code) + ' ', h('b', { class: 'code' }, code)), h('p', { class: 'lede' }, t(Y.hereP)), h('ol', { class: 'do calm' }, ask || born ? h('li', null, goes()) : null, last), homeward], m.form, false), foot()];
+  if (auto) return [shell([h('h1', { class: 'one', tabindex: '-1' }, t(Y.not)), h('p', { class: 'lede' }, t(Y.why[m.no || 'odd'])), m.no === 'bad' ? null : h('div', { class: 'go' }, h('button', { type: 'button', class: m.no === 'full' ? 'btn big' : 'btn main big', id: 'again', on: { click: function () { deliver(m); render(); } } }, t(Y.again))), h('p', { class: 'help', style: 'margin-top:12px' }, t(Y.kept)), h('ol', { class: 'do calm' }, send, last), homeward], m.form, false), foot()];
+  return [shell([h('h1', { tabindex: '-1' }, t(X.doneH)), h('p', { class: 'lede' }, t(X.doneL)), h('ol', { class: 'do' }, ask || born ? h('li', { class: 'ready' }, t(X.filled)) : null, send, last), homeward], m.form, false), foot()];
 }
 /* the reminder comes on the day after the date, because only then the page takes the outcome without asking */
 function ics(m) { var day = function (n) { return dayAfter(m.deadline, n).replace(/-/g, ''); }, url = location.href.split('#')[0].split('?')[0] + (L() === 'en' ? '?lang=en' : '');
@@ -1306,11 +1421,11 @@ function render(keep) {
   if (keep === true) scrollTo(0, y); else { scrollTo(0, 0); var hd = $app.querySelector('h1'); if (hd && r[0]) hd.focus({ preventScroll: true }); }
 }
 document.getElementById('lang').addEventListener('click', function () { S.lang = S.chosen = L() === 'pl' ? 'en' : 'pl'; save(); if (want) { want = null; history.replaceState(null, '', location.pathname + location.hash); } render(true); });
-addEventListener('hashchange', render);
+addEventListener('hashchange', render); addEventListener('online', deliverAll);
 function ticking() { var d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); }
 setInterval(function () { var c = document.getElementById('clock'), now = clock().asked_local; if (c) { c.textContent = ticking(); document.getElementById('today').textContent = longDate(now.slice(0, 10)); }
   document.querySelectorAll('.board').forEach(function (b) { if (+b.getAttribute('data-hour') !== doubleHour(now)) { var f = b.parentNode.querySelector('figcaption'); b.replaceWith(board()); if (f) f.textContent = hourWords(); } }); }, 500);
-render();
+deliverAll(); render();
 })();
 </script>
 </body>

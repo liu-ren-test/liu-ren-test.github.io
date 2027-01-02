@@ -10,6 +10,8 @@
 var LRT_SETTINGS = {
   mailName: 'genjokodharma',
   mailHost: 'gmail.com',
+  /* the address of the receiver, ending in /exec: with it the last button sends the message by itself. Empty: everybody sends the ready-made e-mail, as before */
+  receiver: '',
   responsible: 'Mingmei',
   fullNameOnRequest: false,
   firstSentence: 'B',
