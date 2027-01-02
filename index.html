@@ -663,7 +663,7 @@ var FORMS = {
           stop: { when: function (v) { return v.knows_hour === 'no'; }, text: T('Dziękujemy, ale bez godziny nie możemy przyjąć danych urodzenia. Szukaj jej w odpisie zupełnym aktu urodzenia. Wróć tu, gdy ją znajdziesz, albo zadaj pytanie, bo do tego godzina urodzenia nie jest potrzebna.', 'Thank you, but without the time we can\'t take birth data. It often stands in the full copy of a birth certificate, in a baby book or in hospital papers. Come back when you\'ve found it, or ask a question: that needs no time of birth.'), go: T('Zadaj pytanie', 'Ask a question') } },
         { id: 'birth_time', type: 'time', when: hourKnown, label: T('Godzina urodzenia', 'Time of birth'), help: T('Od tej godziny zależy odczyt. Jeśli jest błędna, odczyt też będzie błędny. Wpisz ją tak, jak ją znasz. Nie przeliczaj jej na czas letni ani zimowy.', 'The reading depends on this hour. If it\'s wrong, the reading will be wrong too. Enter it as you know it. Don\'t convert it for summer or winter time.') },
         { id: 'birth_date', type: 'date', when: hourKnown, label: T('Data urodzenia', 'Date of birth'), check: checkBirth },
-        { id: 'birth_place', type: 'text', max: 80, least: 2, when: hourKnown, label: T('Miejsce urodzenia: miejscowość i kraj', 'Place of birth: town and country'), help: T('Tam, gdzie był szpital albo dom, a nie tam, gdzie teraz mieszkasz. Jeśli miejscowość jest mała, dopisz najbliższe miasto.', 'Where you were born, not where you live now. If the town is small, add the nearest city.'), ph: T('np. Warszawa, Polska', 'e.g. Leeds, England') },
+        { id: 'birth_place', type: 'text', max: 80, least: 2, when: hourKnown, label: T('Miejsce urodzenia: miejscowość i kraj', 'Place of birth: town and country'), help: T('Tam, gdzie był szpital albo dom, a nie tam, gdzie teraz mieszkasz. Jeśli miejscowość jest mała, dopisz najbliższe miasto.', 'Where you were born, not where you live now. If the town is small, add the nearest city.'), ph: T('np. Warszawa, Polska', 'e.g. Leeds, England'), check: checkBirthPlace },
         { id: 'sex', type: 'pick', when: hourKnown, label: T('Płeć', 'Sex'), options: [['female', T('kobieta', 'woman')], ['male', T('mężczyzna', 'man')], ['not_given', T('nie podaję', 'I\'d rather not say')]] }
       ] },
     { title: T('Daty z Twojego życia', 'Dates from your life'),
@@ -900,6 +900,7 @@ function noTown(x) {
 }
 /* once the minute is taken the field is locked, so a form begun earlier is not held up there */
 function checkPlace(x, v) { if (!v.asked_utc && (countryOnly(x) || noTown(x))) return T('Dopisz miasto lub wieś. Sam kraj nie wystarczy do odczytu.', 'Please add your town or village. A country alone isn\'t enough for a reading.'); }
+function checkBirthPlace(x) { if (countryOnly(x) || noTown(x)) return T('Dopisz miasto lub wieś, gdzie był szpital albo dom. Sam kraj nie wystarczy do odczytu.', 'Please add the town or village where you were born. A country alone isn\'t enough for a reading.'); }
 function checkEnds(v, all) {
   var d = real(v); if (!d) return X.badDate;
   var from = all.asked_local ? new Date(all.asked_local.slice(0, 10) + 'T12:00') : dayOnly(new Date()), days = Math.round((d - from) / 864e5);
