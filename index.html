@@ -882,8 +882,24 @@ function countryOnly(x) {
   var parts = String(x).split(/[,;\/()]/).filter(function (s) { return placeKey(s); }).map(of);
   return parts.length > 0 && parts.every(function (c) { return c && c === parts[0]; });
 }
+/* "N/A", "none" or "brak" in place of a town, alone or beside a country. None in Italy and Brak in Libya are towns, so these pass. */
+var NO_TOWN = ['na', 'none', 'unknown', 'not known', 'not applicable', 'no town', 'no city', 'no village', 'rather not say', 'prefer not to say', 'brak', 'nie dotyczy', 'nie wiem', 'nie podaje', 'nieznane', 'nieznana', 'zadne', 'zadna'];
+function noTown(x) {
+  if (!String(x).trim()) return false;
+  if (!String(x).replace(/[\s.,;:\/\\()?!*_'"\-–—]+/g, '')) return true;
+  var m = landNames || (landNames = lands()), hit = '', codes = [];
+  var parts = String(x).replace(/(^|[\s,;(\/])n\s*[\/\\.]\s*a\.?(?=$|[\s,;)\/])/gi, '$1na').split(/[,;\/()]/).map(placeKey).filter(Boolean);
+  return parts.every(function (p) {
+    if (m[' ' + p]) return codes.push(m[' ' + p]);
+    return NO_TOWN.some(function (n) {
+      var c = p.indexOf(n + ' ') === 0 ? m[' ' + p.slice(n.length + 1)] : p.slice(-n.length - 1) === ' ' + n ? m[' ' + p.slice(0, -n.length - 1)] : '';
+      if (p !== n && !c) return false;
+      hit = n; if (c) codes.push(c); return true;
+    });
+  }) && !!hit && !(hit === 'none' && codes.indexOf('IT') >= 0) && !(hit === 'brak' && codes.indexOf('LY') >= 0);
+}
 /* once the minute is taken the field is locked, so a form begun earlier is not held up there */
-function checkPlace(x, v) { if (!v.asked_utc && countryOnly(x)) return T('Dopisz miasto lub wieś. Sam kraj nie wystarczy do odczytu.', 'Please add your town or village. A country alone isn\'t enough for a reading.'); }
+function checkPlace(x, v) { if (!v.asked_utc && (countryOnly(x) || noTown(x))) return T('Dopisz miasto lub wieś. Sam kraj nie wystarczy do odczytu.', 'Please add your town or village. A country alone isn\'t enough for a reading.'); }
 function checkEnds(v, all) {
   var d = real(v); if (!d) return X.badDate;
   var from = all.asked_local ? new Date(all.asked_local.slice(0, 10) + 'T12:00') : dayOnly(new Date()), days = Math.round((d - from) / 864e5);
