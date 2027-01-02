@@ -866,8 +866,8 @@ if (S.words !== 4) { for (var dk in S.draft) delete S.draft[dk].ticks; S.words =
 (function (q) { if (q.deadline) { if (!q.ends && (q.deadline.d || q.deadline.m || q.deadline.y)) { q.ends_known = true; q.ends_day = q.deadline; } delete q.deadline; } })(S.draft.question);
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 var want = (location.search.match(/[?&]lang=(pl|en)/) || [])[1];
-/* always Polish, until somebody presses the button; then this browser remembers it. ?lang=en opens English once. */
-S.lang = want || S.chosen || 'pl';
+/* Polish where the phone or computer lists Polish among its languages, English everywhere else, until somebody presses the button; then this browser remembers it. ?lang=en or ?lang=pl opens that one once. */
+S.lang = want || S.chosen || (/(^|,)pl\b/i.test(String(navigator.languages && navigator.languages.length ? navigator.languages : navigator.language || 'pl')) ? 'pl' : 'en');
 var L = function () { return S.lang; };
 var t = function (o, r) { var s = typeof o === 'string' ? o : o[S.lang]; for (var k in r || {}) s = s.split('{' + k + '}').join(r[k]); return s.split('{m}').join(MAIL || (S.lang === 'pl' ? '[tu będzie adres]' : '[the address will be here]')).split('{r}').join(SET.responsible || ''); };
 var $app = document.getElementById('app'), flash = '';
