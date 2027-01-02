@@ -328,7 +328,10 @@ var X = {
   sendH: T('Wyślij gotowy mail', 'Send the ready-made e-mail'),
   sendP: T('Wiadomość jest zaszyfrowana: otworzy ją tylko odbiorca.', 'The message is encrypted: only the receiver can open it.'),
   mail: T('Otwórz gotowy mail', 'Open the ready-made e-mail'),
-  mailP: T('Otworzy się Twoja poczta, a w niej gotowy mail na adres {m}. Naciśnij „Wyślij”. Treści nie zmieniaj, bo nie da się jej wtedy odczytać.', 'Your mail app opens with a ready-made e-mail to {m}. Press “Send” there. Don\'t change the text, because then it can\'t be read.'),
+  mailP: T('Otworzy się Twoja poczta, a w niej gotowy mail na adres {m}. Naciśnij w nim „Wyślij”. Jeśli mail jest pusty, wklej w nim tekst: ten przycisk także go kopiuje. Treści nie zmieniaj, bo nie da się jej wtedy odczytać.', 'Your mail app opens with a ready-made e-mail to {m}. Press “Send” there. If the e-mail is empty, paste the text into it: this button copies it too. Don\'t change the text, because then it can\'t be read.'),
+  mailNot: T('Samo otwarcie maila jeszcze nic nie wysyła.', 'Opening the e-mail doesn\'t send it yet.'),
+  mailEmpty: T('Jeśli mail jest pusty, wklej w nim tekst. Jest już skopiowany.', 'If the e-mail is empty, paste the text into it. It\'s already copied.'),
+  mailNoCopy: T('Jeśli mail jest pusty, przytrzymaj tekst poniżej, skopiuj go i wklej do maila. Przycisk nie mógł go skopiować.', 'If the e-mail is empty, press and hold the text below, copy it and paste it into the e-mail. The button couldn\'t copy it.'),
   noMail: T('Mail się nie otwiera?', 'The e-mail doesn\'t open?'),
   chatP: T('Skopiuj tekst, wklej go do maila i wyślij na {m}. Możesz też zapisać plik i wysłać go w załączniku.', 'Copy the text and paste it into an e-mail to {m}, or save the file and attach it to one.'),
   trial: T('Wersja próbna: brakuje jeszcze adresu mailowego albo klucza. Nie rozsyłać.', 'Trial version: the e-mail address or a key is still missing. Don\'t hand this out.'),
@@ -341,7 +344,7 @@ var X = {
   long1: T('1. Skopiuj wiadomość', '1. Copy the message'), long2: T('2. Otwórz mail i wklej', '2. Open the e-mail and paste'),
   longC: T('Skopiowano. Teraz otwórz mail, wklej tekst i naciśnij „Wyślij”.', 'Copied. Now open the e-mail, paste the text and press “Send”.'),
   longB: T('Tu wklej skopiowaną wiadomość:', 'Paste the copied message here:'),
-  longM: T('Otworzy się prawie pusty mail na adres {m}. Przytrzymaj palec w miejscu na tekst i wybierz „Wklej”.', 'The e-mail to {m} opens almost empty. Press and hold in the message body and choose “Paste”.'),
+  longM: T('Otworzy się prawie pusty mail na adres {m}. Przytrzymaj palec w miejscu na tekst i wybierz „Wklej”. Potem naciśnij „Wyślij”.', 'The e-mail to {m} opens almost empty. Press and hold in the message body and choose “Paste”. Then press “Send”.'),
   seeMsg: T('Zobacz tę wiadomość', 'See the message'),
   seeP: T('Tekst wygląda dziwnie, bo jest zaszyfrowany. Wyślij go w całości.', 'It looks like a jumble of characters because it is encrypted. Send all of it.'),
   backH: T('3. Wróć po', '3. Come back after'),
@@ -1248,19 +1251,24 @@ function reach(kind, n) { var F = FORMS[kind], v = S.draft[kind]; if (kind === '
 /* a code never breaks at its hyphen */
 function whole(s, code) { return s.split(code).map(function (x, i) { return i ? [h('span', { class: 'whole' }, code), x] : x; }); }
 function download(name, text, type) { var u = URL.createObjectURL(new Blob([text], { type: type })), a = h('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 8000); }
+/* copies at once, before anything else can open */
+function copyNow(text) { var was = document.activeElement, a = h('textarea', { readonly: true, 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;opacity:0;font-size:16px' }), ok = false; a.value = text; document.body.appendChild(a); a.focus({ preventScroll: true }); a.select(); a.setSelectionRange(0, text.length); try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); if (was && was.focus) was.focus({ preventScroll: true }); return ok; }
 function pageDone(code) {
   var m = S.mine.filter(function (x) { return x.code === code; })[0]; if (!m) return null;
   var text = t(X.msgLine, { c: code }) + '\n' + m.token, file = 'liu-ren-' + code + '.txt', st = h('p', { class: 'status', role: 'status' }), say = function (s, no) { st.textContent = s; st.classList.toggle('no', !!no); };
   var area = h('textarea', { class: 'in msg', readonly: true, 'aria-label': t(X.seeMsg) }); area.value = text;
   function copy() { var ok = function () { say(t(long ? X.longC : X.copied)); }, hand = function () { area.closest('details').open = true; area.focus(); area.select(); var k = false; try { k = document.execCommand('copy'); } catch (e) {} if (k) ok(); else say(t(X.cantCopy), true); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, hand); else hand(); }
+  /* some mail apps drop the prepared text, and the page can't see that: so the button that opens the mail copies the text as well */
+  var mailSt = h('p', { class: 'status', role: 'status', style: 'min-height:0' });
+  function mailTap() { var said = function (ok) { mailSt.textContent = t(ok ? X.mailEmpty : X.mailNoCopy); mailSt.classList.toggle('no', !ok); if (!ok) area.closest('details').open = true; }; if (copyNow(text)) said(true); else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { said(true); }, function () { said(false); }); else said(false); }
   function share() { navigator.share({ text: text }).then(function () { say(t(X.shared)); }, function (e) { if (e && e.name !== 'AbortError') copy(); }); }
   var subject = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Liu Ren Test ' + code) + '&body=';
   var can = !!navigator.share && matchMedia('(pointer: coarse)').matches, link = subject + encodeURIComponent(text.replace(/\n/g, '\r\n')), long = link.length >= 2000;
   /* a link this long may be cut by phones and mail programs: then the text goes by copying, and the mail opens with its subject only */
   if (long) link = subject + encodeURIComponent(t(X.longB) + '\r\n\r\n');
   var ask = m.form === 'question', born = m.form === 'birth', tap = function (words, go) { return h('button', { type: 'button', class: 'btn', on: { click: go } }, t(words)); };
-  var send = h('li', null, h('h2', null, (ask || born ? '2. ' : '') + t(X.sendH)), h('p', null, t(X.sendP) + ' ', ask || born ? h('b', null, t(!ask ? X.aloneNone : unread(m) ? X.noReading : READ.last), ask && !unread(m) && soon(m.deadline, clock().asked_local.slice(0, 10)) ? ' ' + t(READ.soon) : '') : null), long ? [h('p', null, t(X.longP)), h('div', { class: 'go' }, h('button', { type: 'button', class: 'btn main', id: 'long-copy', on: { click: copy } }, t(X.long1))), st, h('div', { class: 'go' }, h('a', { class: 'btn', href: link }, t(X.long2))), h('p', { class: 'help' }, t(X.longM))]
-      : [h('div', { class: 'go' }, h('a', { class: 'btn main', href: link }, t(X.mail))), h('p', { class: 'help' }, t(X.mailP))],
+  var send = h('li', null, h('h2', null, (ask || born ? '2. ' : '') + t(X.sendH)), h('p', null, t(X.sendP) + ' ', ask || born ? h('b', null, t(!ask ? X.aloneNone : unread(m) ? X.noReading : READ.last), ask && !unread(m) && soon(m.deadline, clock().asked_local.slice(0, 10)) ? ' ' + t(READ.soon) : '') : null), long ? [h('p', null, t(X.longP)), h('div', { class: 'go' }, h('button', { type: 'button', class: 'btn main', id: 'long-copy', on: { click: copy } }, t(X.long1))), st, h('p', { class: 'help' }, h('b', null, t(X.mailNot)), ' ', t(X.longM)), h('div', { class: 'go' }, h('a', { class: 'btn', href: link, on: { click: mailTap } }, t(X.long2))), mailSt]
+      : [h('p', { class: 'help' }, h('b', null, t(X.mailNot)), ' ', t(X.mailP)), h('div', { class: 'go' }, h('a', { class: 'btn main', href: link, on: { click: mailTap } }, t(X.mail))), mailSt],
     h('details', null, h('summary', null, t(X.noMail)), h('div', null, h('p', null, t(X.chatP)), h('div', { class: 'go' }, tap(X.copy, copy), can ? tap(X.share, share) : null, tap(X.save, function () { download(file, text, 'text/plain;charset=utf-8'); say(t(X.saved, { f: file })); })), long ? null : st, h('p', null, t(X.seeP)), area)));
   var free = X.noDay[m.way] || X.noDay.yesno;
   var last = ask && !m.deadline ? h('li', { class: 'back' }, h('h2', null, t(free[0])), free[1] ? h('p', null, t(free[1])) : null, unread(m) ? null : h('p', null, t(X.noDayRead)), h('p', null, t(X.noDayWait)), h('p', null, whole(t(X.backC, { c: code }), code)))
